@@ -220,7 +220,7 @@ export default function Dashboard() {
 
         {/* 섹션 제목 — H1(히어로) 아래 H2로 문서 개요를 세운다 (design-17 ③) */}
         <h2 className="col-span-12 tick text-[14px] sm:text-[18px] tracking-widest border-b border-[var(--border)] pb-2">
-          ◢ LIVE PANELS <span className="dim text-[10px] sm:text-[12px]">// 실시간 실행 패널</span>
+          ◢ LIVE PANELS <span className="dim text-[10px] sm:text-[12px]">· 실시간 실행 패널</span>
         </h2>
 
         {/* ⚡ QUICK STATUS BAR - 3초 파악 */}
