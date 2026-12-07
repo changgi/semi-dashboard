@@ -230,7 +230,7 @@ function EarningsCard({ w }: { w: EarningsWatch }) {
 
   return (
     <div
-      className="border-l-4 rounded-r p-3 hover:bg-[rgba(255,255,255,0.02)] transition-all cursor-pointer"
+      className="border-l-4 rounded-r p-3 hover:bg-[rgba(255,255,255,0.02)] transition cursor-pointer"
       style={{
         borderLeftColor: impactColor,
         background: urgency === "today" || urgency === "immediate" ? `${urgencyColor}08` : "transparent",

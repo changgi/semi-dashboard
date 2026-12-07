@@ -199,7 +199,7 @@ function FilterTab({ label, active, onClick }: { label: string; active: boolean;
   return (
     <button
       onClick={onClick}
-      className={`text-[9px] px-2 py-1 border-b-2 transition-all kr ${
+      className={`text-[9px] px-2 py-1 border-b-2 transition kr ${
         active
           ? "border-[var(--amber)] text-[var(--amber)] font-bold"
           : "border-transparent dim hover:text-[var(--amber)]"
@@ -231,7 +231,7 @@ function NotificationCard({ notification: n }: { notification: AlertNotification
 
   return (
     <div
-      className="border-l-4 rounded-r p-3 hover:bg-[rgba(255,255,255,0.02)] transition-all"
+      className="border-l-4 rounded-r p-3 hover:bg-[rgba(255,255,255,0.02)] transition"
       style={{
         borderLeftColor: sevCfg.color,
         background: sevCfg.bg,

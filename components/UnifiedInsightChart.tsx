@@ -137,7 +137,7 @@ export function UnifiedInsightChart() {
           <button
             key={s}
             onClick={() => setSymbol(s)}
-            className={`text-[9px] px-2 py-1 border transition-all ${
+            className={`text-[9px] px-2 py-1 border transition ${
               symbol === s
                 ? "border-[var(--amber)] bg-[var(--amber)] text-[#111] font-bold"
                 : "border-[var(--border)] dim hover:border-[var(--amber-dim)]"
@@ -278,7 +278,7 @@ function DecisionCard({ data }: { data: InsightData }) {
           </div>
           <div className="w-20 h-1.5 bg-[var(--border)] rounded overflow-hidden mt-1">
             <div
-              className="h-full transition-all"
+              className="h-full transition-[width]"
               style={{ width: `${d.confidence}%`, background: d.color }}
             />
           </div>

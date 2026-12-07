@@ -239,7 +239,7 @@ function PendingAlertRow({
         <div className="mt-1.5">
           <div className="h-1 bg-[var(--border)] rounded overflow-hidden">
             <div
-              className={`h-full transition-all ${
+              className={`h-full transition-[width] ${
                 alert.progress > 80 ? "bg-[#ff8844]" :
                 alert.progress > 50 ? "bg-[var(--amber)]" :
                 "bg-[#00aaff]"

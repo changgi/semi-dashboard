@@ -132,7 +132,7 @@ export function SectorScannerPanel() {
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`text-[10px] px-3 py-1.5 border-b-2 transition-all ${
+              className={`text-[10px] px-3 py-1.5 border-b-2 transition ${
                 tab === t.id
                   ? "border-[var(--amber)] text-[var(--amber)] font-bold"
                   : "border-transparent dim hover:text-[var(--amber)]"

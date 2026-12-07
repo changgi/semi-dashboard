@@ -262,7 +262,7 @@ function TabBtn({ label, active, onClick }: { label: string; active: boolean; on
   return (
     <button
       onClick={onClick}
-      className={`text-[10px] px-3 py-1.5 border-b-2 transition-all kr ${
+      className={`text-[10px] px-3 py-1.5 border-b-2 transition kr ${
         active
           ? "border-[var(--amber)] text-[var(--amber)] font-bold"
           : "border-transparent dim hover:text-[var(--amber)]"
@@ -586,7 +586,7 @@ function TrendTab({ trend }: { trend: Array<{ date: string; value: number; gainP
                 <span className="text-[9px] dim w-20">{(t.date ?? "").slice(5)}</span>
                 <div className="flex-1 h-4 bg-[var(--border)] rounded overflow-hidden relative">
                   <div
-                    className="h-full transition-all"
+                    className="h-full transition-[width]"
                     style={{ width: `${barWidth}%`, background: gainColor }}
                   />
                 </div>

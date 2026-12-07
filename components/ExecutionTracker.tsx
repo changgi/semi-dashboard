@@ -189,7 +189,7 @@ export function ExecutionTracker() {
         
         <div className="h-2 bg-black/40 rounded overflow-hidden">
           <div
-            className="h-full transition-all"
+            className="h-full transition-[width]"
             style={{
               width: `${progress}%`,
               background: progress === 100 
@@ -288,7 +288,7 @@ function ExecutionCard({
   
   return (
     <div
-      className="border rounded transition-all overflow-hidden"
+      className="border rounded transition overflow-hidden"
       style={{
         borderColor: c.border,
         background: c.bg,

@@ -890,7 +890,7 @@ export default function Dashboard() {
       </div>
 
       {/* Footer */}
-      <div className="border-t border-[var(--border-bright)] px-3 sm:px-6 py-3 flex items-center justify-between text-[8px] sm:text-[10px]">
+      <footer className="border-t border-[var(--border-bright)] px-3 sm:px-6 py-3 flex items-center justify-between text-[8px] sm:text-[10px]">
         <div className="flex items-center gap-4 flex-wrap">
           <span className="tick">◢ EOF</span>
           <span className="dim">│</span>
@@ -904,7 +904,7 @@ export default function Dashboard() {
           <span className="dim">NOT FINANCIAL ADVICE</span>
           <span className="tick">◤ END</span>
         </div>
-      </div>
+      </footer>
 
       {selectedRow && (
         <StockDrawer row={selectedRow} onClose={() => setSelectedSymbol(null)} />

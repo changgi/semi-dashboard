@@ -246,7 +246,7 @@ function CategoryBadge({
   return (
     <button
       onClick={onClick}
-      className="border rounded p-2 text-center hover:brightness-110 transition-all"
+      className="border rounded p-2 text-center hover:brightness-110 transition"
       style={{
         borderColor: `${color}40`,
         background: count > 0 ? `${color}10` : "transparent",
@@ -294,7 +294,7 @@ function EventCard({ event: e }: { event: EconomicEvent }) {
 
   return (
     <div
-      className="border-l-4 rounded-r p-3 hover:bg-[rgba(255,255,255,0.02)] transition-all cursor-pointer"
+      className="border-l-4 rounded-r p-3 hover:bg-[rgba(255,255,255,0.02)] transition cursor-pointer"
       style={{
         borderLeftColor: cat.color,
         background: e.daysUntil <= 3 && e.importance >= 4 ? `${urgencyColor}08` : "transparent",

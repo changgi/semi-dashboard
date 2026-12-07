@@ -266,7 +266,7 @@ export default function PostEarningsScenarioPanel({ event = DEFAULT_EVENT }: Pro
           return (
             <div
               key={sc.id}
-              className={`rounded-xl border-2 overflow-hidden transition-all ${
+              className={`rounded-xl border-2 overflow-hidden transition ${
                 isSelected ? colorMap[sc.color] + " scale-[1.01]" : "border-slate-700 bg-slate-800/30 opacity-70 hover:opacity-100"
               }`}
             >

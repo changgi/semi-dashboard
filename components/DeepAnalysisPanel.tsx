@@ -82,7 +82,7 @@ export default function DeepAnalysisPanel({ initialSymbol = "ORCL" }: Props) {
           <button
             key={s}
             onClick={() => setSymbol(s)}
-            className={`text-xs px-3 py-1.5 rounded-lg border transition-all ${
+            className={`text-xs px-3 py-1.5 rounded-lg border transition ${
               symbol === s
                 ? "bg-blue-500 text-white border-blue-400"
                 : "bg-slate-800 text-slate-300 border-slate-700 hover:border-blue-500"

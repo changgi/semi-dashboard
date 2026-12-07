@@ -181,7 +181,7 @@ export function DashboardSettings() {
       {/* 설정 버튼 (플로팅) */}
       <button
         onClick={() => setOpen(true)}
-        className="fixed left-4 bottom-4 sm:left-6 sm:bottom-6 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-[var(--amber-dim)] bg-[var(--bg)] hover:bg-[rgba(255,176,0,0.1)] text-[var(--amber)] text-[14px] sm:text-[16px] flex items-center justify-center shadow-xl transition-all hover:scale-105"
+        className="fixed left-4 bottom-4 sm:left-6 sm:bottom-6 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-[var(--amber-dim)] bg-[var(--bg)] hover:bg-[rgba(255,176,0,0.1)] text-[var(--amber)] text-[14px] sm:text-[16px] flex items-center justify-center shadow-xl transition hover:scale-105"
         title="대시보드 설정"
       >
         ⚙️
@@ -271,7 +271,7 @@ export function DashboardSettings() {
                             key={section.id}
                             onClick={() => !locked && toggle(section.id)}
                             disabled={locked}
-                            className={`flex items-start gap-2 p-2 border rounded text-left transition-all ${
+                            className={`flex items-start gap-2 p-2 border rounded text-left transition ${
                               locked
                                 ? "border-[var(--amber-dim)] bg-[rgba(255,176,0,0.05)] cursor-not-allowed"
                                 : visible

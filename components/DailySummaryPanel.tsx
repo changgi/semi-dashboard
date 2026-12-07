@@ -1,6 +1,7 @@
 "use client";
 
 import useSWR from "swr";
+import { useMounted } from "@/lib/use-mounted";
 import { SkeletonBar, SkeletonCards } from "./Skeleton";
 
 import { safeFetcher } from "@/lib/swr-config";
@@ -71,6 +72,7 @@ interface SummaryData {
 // 메인 컴포넌트
 // ═══════════════════════════════════════════════════════════
 export function DailySummaryPanel() {
+  const mounted = useMounted();
   const { data, isLoading } = useSWR<SummaryData>("/api/daily-summary", fetcher, {
     refreshInterval: 300000, // 5분
   });
@@ -381,7 +383,7 @@ export function DailySummaryPanel() {
           🔗 매크로 · AI 에이전트 · 옵션 · 선물 · 환율 · 예측 통합 분석
         </div>
         <div>
-          마지막 업데이트: {new Date().toLocaleTimeString("ko-KR")}
+          마지막 업데이트: {mounted ? new Date().toLocaleTimeString("ko-KR") : "—"}
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { Component, ReactNode } from "react";
+import Link from "next/link";
 
 // ═══════════════════════════════════════════════════════════
 // Global App Error Boundary
@@ -152,7 +153,7 @@ export class GlobalErrorBoundary extends Component<Props, State> {
               >
                 🔄 캐시 삭제 + 새로고침
               </button>
-              <a
+              <Link
                 href="/"
                 style={{
                   padding: "10px 20px",
@@ -166,7 +167,7 @@ export class GlobalErrorBoundary extends Component<Props, State> {
                 }}
               >
                 🏠 홈으로
-              </a>
+              </Link>
             </div>
 
             <div style={{

@@ -186,7 +186,7 @@ export function DailyBriefingPanel() {
             </div>
             <div className="w-24 h-2 bg-[var(--border)] rounded overflow-hidden mt-1">
               <div
-                className="h-full transition-all"
+                className="h-full transition-[width]"
                 style={{ width: `${exec.confidence}%`, background: exec.actionColor }}
               />
             </div>

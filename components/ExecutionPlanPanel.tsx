@@ -232,7 +232,7 @@ export function ExecutionPlanPanel() {
               <div className="text-[9px] dim kr mb-1">진행률</div>
               <div className="h-2 bg-[var(--border)] rounded overflow-hidden">
                 <div
-                  className="h-full bg-[var(--amber)] transition-all"
+                  className="h-full bg-[var(--amber)] transition"
                   style={{
                     width: `${(checkedOrders.size / orders.length) * 100}%`,
                   }}
@@ -326,7 +326,7 @@ function OrderCard({
 
   return (
     <div
-      className={`border-l-4 rounded-r p-3 transition-all ${
+      className={`border-l-4 rounded-r p-3 transition ${
         checked ? "opacity-50" : "hover:bg-[rgba(255,255,255,0.02)]"
       }`}
       style={{
@@ -339,7 +339,7 @@ function OrderCard({
         <div className="flex items-center gap-3 flex-wrap">
           <button
             onClick={onToggle}
-            className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${
+            className={`w-5 h-5 rounded border-2 flex items-center justify-center transition ${
               checked
                 ? "bg-[var(--amber)] border-[var(--amber)] text-[#111]"
                 : "border-[var(--border)] hover:border-[var(--amber)]"

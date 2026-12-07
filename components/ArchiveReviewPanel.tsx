@@ -320,7 +320,7 @@ function ListView({ snapshots, onDateSelect, selectedDate }: { snapshots: any[];
           <div
             key={s.id}
             onClick={() => onDateSelect(s.snapshot_date)}
-            className="p-2 border rounded cursor-pointer transition-all"
+            className="p-2 border rounded cursor-pointer transition"
             style={{
               borderColor: selectedDate === s.snapshot_date ? "var(--amber)" : "var(--border)",
               background: selectedDate === s.snapshot_date ? "rgba(255,176,0,0.08)" : "var(--bg-card, #141414)",

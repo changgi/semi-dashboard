@@ -180,7 +180,7 @@ function OpportunityCard({ opp, rank }: { opp: Opportunity; rank: number }) {
   
   return (
     <div
-      className="border rounded bg-[var(--bg-card,#141414)] overflow-hidden transition-all hover:border-[var(--border-bright)]"
+      className="border rounded bg-[var(--bg-card,#141414)] overflow-hidden transition hover:border-[var(--border-bright)]"
       style={{ borderColor: opp.inPortfolio ? "rgba(126,200,255,0.4)" : "var(--border)" }}
     >
       {/* 헤더 라인 */}

@@ -161,7 +161,7 @@ export function PortfolioRiskPanel() {
         <div className="mt-3">
           <div className="relative h-3 bg-[var(--border)] rounded-full overflow-hidden">
             <div
-              className="absolute top-0 left-0 h-full transition-all"
+              className="absolute top-0 left-0 h-full transition-[width]"
               style={{
                 width: `${data.overallRiskScore}%`,
                 background: `linear-gradient(90deg, #00ff88 0%, #ffcc00 30%, #ffaa44 50%, #ff3860 80%)`,

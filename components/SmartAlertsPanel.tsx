@@ -305,7 +305,7 @@ export function SmartAlertsPanel() {
           return (
             <div
               key={a.id}
-              className="border rounded overflow-hidden transition-all cursor-pointer"
+              className="border rounded overflow-hidden transition cursor-pointer"
               style={{
                 borderColor: sev.color + "60",
                 background: sev.bg,

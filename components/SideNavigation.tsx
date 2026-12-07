@@ -152,7 +152,7 @@ export function SideNavigation() {
       {/* 상단 이동 버튼 */}
       <button
         onClick={scrollToTop}
-        className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-[var(--amber-dim)] bg-[var(--bg)]/80 backdrop-blur hover:bg-[rgba(255,176,0,0.1)] text-[var(--amber)] text-[10px] flex items-center justify-center shadow transition-all mb-2"
+        className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-[var(--amber-dim)] bg-[var(--bg)]/80 backdrop-blur hover:bg-[rgba(255,176,0,0.1)] text-[var(--amber)] text-[10px] flex items-center justify-center shadow transition mb-2"
         title="최상단으로"
       >
         ↑
@@ -166,7 +166,7 @@ export function SideNavigation() {
             <button
               key={section.id}
               onClick={() => scrollToSection(section.id)}
-              className={`group flex items-center gap-2 w-full text-left px-2 py-1 border-l-2 transition-all ${
+              className={`group flex items-center gap-2 w-full text-left px-2 py-1 border-l-2 transition ${
                 isActive
                   ? `${groupColors[section.group]} bg-[rgba(255,176,0,0.1)]`
                   : "border-l-transparent hover:bg-[rgba(255,176,0,0.05)]"
@@ -176,7 +176,7 @@ export function SideNavigation() {
               <span className="text-[12px] flex-shrink-0">{section.icon}</span>
               {/* 호버시 레이블 표시 */}
               <span
-                className={`text-[9px] kr whitespace-nowrap transition-all overflow-hidden ${
+                className={`text-[9px] kr whitespace-nowrap transition overflow-hidden ${
                   expanded ? "w-auto opacity-100 max-w-[120px]" : "w-0 opacity-0 max-w-0"
                 } ${isActive ? "text-[var(--amber)] font-bold" : "dim"}`}
               >

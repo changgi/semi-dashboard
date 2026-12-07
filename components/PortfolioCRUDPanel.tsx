@@ -479,7 +479,7 @@ export function PortfolioCRUDPanel() {
               <button
                 onClick={handleAdd}
                 disabled={!form.shares || !form.avg_cost || isSubmitting}
-                className="w-full text-[14px] px-4 py-3 border-2 border-[var(--amber)] bg-[var(--amber)] text-[#111] rounded-lg kr font-bold disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                className="w-full text-[14px] px-4 py-3 border-2 border-[var(--amber)] bg-[var(--amber)] text-[#111] rounded-lg kr font-bold disabled:opacity-50 disabled:cursor-not-allowed transition"
               >
                 {isSubmitting ? "⏳ 추가 중..." : "＋ 포트폴리오에 추가"}
               </button>

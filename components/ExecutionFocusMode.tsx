@@ -321,7 +321,7 @@ export function ExecutionFocusMode({ isOpen, onClose }: Props) {
             {/* 진행률 */}
             <div className="h-1.5 bg-black/40 rounded overflow-hidden mb-3">
               <div
-                className="h-full transition-all"
+                className="h-full transition-[width]"
                 style={{
                   width: `${progress}%`,
                   background: progress === 100 ? "#00ff88" : "var(--amber)",
@@ -338,7 +338,7 @@ export function ExecutionFocusMode({ isOpen, onClose }: Props) {
                   <div
                     key={key}
                     onClick={() => toggleStep(key)}
-                    className="flex items-center gap-3 p-2.5 rounded border cursor-pointer transition-all"
+                    className="flex items-center gap-3 p-2.5 rounded border cursor-pointer transition"
                     style={{
                       borderColor: checked ? "rgba(0,255,136,0.3)" : "var(--border)",
                       background: checked ? "rgba(0,255,136,0.05)" : "rgba(0,0,0,0.3)",

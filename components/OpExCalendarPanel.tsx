@@ -180,7 +180,7 @@ export function OpExCalendarPanel() {
           <button
             key={f.key}
             onClick={() => setFilterType(f.key as "all" | "major" | "this_month")}
-            className={`text-[9px] px-2 py-1 border transition-all kr ${
+            className={`text-[9px] px-2 py-1 border transition kr ${
               filterType === f.key
                 ? "border-[var(--amber)] bg-[var(--amber)] text-[#111] font-bold"
                 : "border-[var(--border)] dim hover:border-[var(--amber-dim)]"
@@ -345,7 +345,7 @@ function ExpirationEventRow({
   return (
     <button
       onClick={onClick}
-      className={`w-full text-left border-l-2 ${style.border} ${style.bg} rounded-r p-2 transition-all hover:bg-[rgba(255,255,255,0.03)] ${
+      className={`w-full text-left border-l-2 ${style.border} ${style.bg} rounded-r p-2 transition hover:bg-[rgba(255,255,255,0.03)] ${
         isSelected ? "ring-1 ring-[var(--amber)]" : ""
       }`}
     >

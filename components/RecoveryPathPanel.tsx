@@ -130,7 +130,7 @@ export function RecoveryPathPanel() {
             <div
               key={p.strategy}
               onClick={() => setSelectedStrategy(isSelected ? null : p.strategy)}
-              className="p-3 border rounded cursor-pointer transition-all"
+              className="p-3 border rounded cursor-pointer transition"
               style={{
                 borderColor: isSelected ? "var(--amber)" :
                              isRecommended ? "var(--amber)" : "var(--border)",

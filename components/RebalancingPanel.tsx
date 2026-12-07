@@ -65,7 +65,7 @@ export default function RebalancingPanel() {
           <button
             key={s.id}
             onClick={() => setStrategy(s.id)}
-            className={`p-2.5 rounded-lg border text-left transition-all ${
+            className={`p-2.5 rounded-lg border text-left transition ${
               strategy === s.id
                 ? "bg-blue-500/10 border-blue-500 text-white"
                 : "bg-slate-800/40 border-slate-700 text-slate-400 hover:border-blue-500/50"
@@ -163,7 +163,7 @@ export default function RebalancingPanel() {
                   <button
                     key={p}
                     onClick={() => setPhase(p as 1 | 2 | 3)}
-                    className={`flex-1 py-2.5 rounded-lg border text-xs font-bold transition-all ${
+                    className={`flex-1 py-2.5 rounded-lg border text-xs font-bold transition ${
                       phase === p
                         ? "bg-amber-500/20 border-amber-500 text-amber-400"
                         : "bg-slate-800/40 border-slate-700 text-slate-500 hover:border-slate-600"

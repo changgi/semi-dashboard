@@ -230,7 +230,7 @@ function GuideCard({ guide: g, index }: { guide: Guide; index: number }) {
 
   return (
     <div
-      className="border-l-4 rounded-r p-3 hover:bg-[rgba(255,255,255,0.02)] transition-all"
+      className="border-l-4 rounded-r p-3 hover:bg-[rgba(255,255,255,0.02)] transition"
       style={{
         borderLeftColor: urgency.color,
         background: g.urgency === "immediate" ? `${urgency.color}10` : "transparent",

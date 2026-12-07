@@ -152,7 +152,7 @@ export function PortfolioPanel() {
           <div className="flex border border-[var(--border)] rounded overflow-hidden">
             <button
               onClick={() => setViewMode("detail")}
-              className={`px-2 py-1 text-[9px] kr transition-all ${
+              className={`px-2 py-1 text-[9px] kr transition ${
                 viewMode === "detail"
                   ? "bg-[var(--amber)] text-[#111] font-bold"
                   : "dim hover:bright"
@@ -163,7 +163,7 @@ export function PortfolioPanel() {
             </button>
             <button
               onClick={() => setViewMode("consolidated")}
-              className={`px-2 py-1 text-[9px] kr transition-all border-l border-[var(--border)] ${
+              className={`px-2 py-1 text-[9px] kr transition border-l border-[var(--border)] ${
                 viewMode === "consolidated"
                   ? "bg-[var(--amber)] text-[#111] font-bold"
                   : "dim hover:bright"

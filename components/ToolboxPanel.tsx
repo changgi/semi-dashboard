@@ -62,7 +62,7 @@ function TabBtn({ label, active, onClick }: { label: string; active: boolean; on
   return (
     <button
       onClick={onClick}
-      className={`text-[10px] px-3 py-1.5 border-b-2 transition-all kr ${
+      className={`text-[10px] px-3 py-1.5 border-b-2 transition kr ${
         active
           ? "border-[var(--amber)] text-[var(--amber)] font-bold"
           : "border-transparent dim hover:text-[var(--amber)]"
@@ -452,7 +452,7 @@ function ExportCard({
   onClick: () => void;
 }) {
   return (
-    <div className="border border-[var(--border)] rounded p-3 hover:border-[var(--amber)] hover:bg-[rgba(255,176,0,0.03)] transition-all">
+    <div className="border border-[var(--border)] rounded p-3 hover:border-[var(--amber)] hover:bg-[rgba(255,176,0,0.03)] transition">
       <div className="flex items-start justify-between gap-2 mb-2">
         <div className="flex items-center gap-2">
           <span className="text-[18px]">{icon}</span>

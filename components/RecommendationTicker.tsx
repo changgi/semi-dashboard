@@ -120,7 +120,7 @@ export function RecommendationTicker() {
               <a
                 key={`${item.symbol}-${i}`}
                 href={`/stock/${encodeURIComponent(item.symbol)}`}
-                className="flex items-center gap-2 flex-shrink-0 hover:brightness-125 transition-all"
+                className="flex items-center gap-2 flex-shrink-0 hover:brightness-125 transition"
                 onClick={(e) => {
                   if (item.symbol === "ACTION") e.preventDefault();
                 }}

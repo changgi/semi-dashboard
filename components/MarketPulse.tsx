@@ -24,7 +24,9 @@ interface Data {
 }
 
 export function MarketPulse() {
-  const [now, setNow] = useState(new Date());
+  // 서버 렌더 시각과 브라우저 시각이 달라 하이드레이션이 어긋나지 않도록
+  // 첫 렌더는 자리표시자로 두고, 마운트 후에만 실제 시각을 넣는다.
+  const [now, setNow] = useState<Date | null>(null);
   
   const { data } = useSWR<Data>(
     "/api/daily-briefing-v2",
@@ -34,6 +36,7 @@ export function MarketPulse() {
   
   // 매초 현재 시간 업데이트
   useEffect(() => {
+    setNow(new Date());
     const timer = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
@@ -51,8 +54,8 @@ export function MarketPulse() {
   const nextEvent = sortedEvents[0];
   
   // 시장 상태
-  const isOpenUS = isUSMarketOpen(now);
-  const isOpenKR = isKRMarketOpen(now);
+  const isOpenUS = now ? isUSMarketOpen(now) : false;
+  const isOpenKR = now ? isKRMarketOpen(now) : false;
   
   // 환율 추정 (간단)
   const fxUsdKrw = 1472;
@@ -69,10 +72,14 @@ export function MarketPulse() {
             className="text-[24px] leading-none font-bold"
             style={{ fontFamily: "'Bebas Neue', sans-serif", color: "var(--amber-bright)" }}
           >
-            {now.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false })}
+            {now
+              ? now.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false })
+              : "--:--:--"}
           </div>
           <div className="text-[9px] dim mt-1 kr">
-            {now.toLocaleDateString("ko-KR", { year: "numeric", month: "short", day: "numeric", weekday: "short" })}
+            {now
+              ? now.toLocaleDateString("ko-KR", { year: "numeric", month: "short", day: "numeric", weekday: "short" })
+              : "—"}
           </div>
           <div className="flex gap-2 mt-2">
             <div

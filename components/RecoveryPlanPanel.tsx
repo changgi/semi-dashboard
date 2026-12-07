@@ -195,7 +195,7 @@ export function RecoveryPlanPanel() {
           </div>
           <div className="h-2 bg-black/40 rounded overflow-hidden">
             <div
-              className="h-full transition-all"
+              className="h-full transition-[width]"
               style={{
                 width: `${progress.overallPct}%`,
                 background: progress.overallPct === 100
@@ -356,7 +356,7 @@ export function RecoveryPlanPanel() {
               {/* 주차 진행률 바 */}
               <div className="h-1 bg-black/40 rounded overflow-hidden mt-2">
                 <div
-                  className="h-full transition-all"
+                  className="h-full transition-[width]"
                   style={{
                     width: `${weekPct}%`,
                     background: weekPct === 100 ? "#00ff88" : theme.border,
@@ -376,7 +376,7 @@ export function RecoveryPlanPanel() {
                   return (
                     <div
                       key={t.id}
-                      className="flex items-start gap-3 p-2 rounded border transition-all"
+                      className="flex items-start gap-3 p-2 rounded border transition"
                       style={{
                         borderColor: t.status === "completed" ? "rgba(0,255,136,0.3)" : "var(--border)",
                         background: t.status === "completed" ? "rgba(0,255,136,0.04)" : "rgba(0,0,0,0.3)",
@@ -391,7 +391,7 @@ export function RecoveryPlanPanel() {
                             updateTaskStatus(t.id, next);
                           }}
                           disabled={isUpdating}
-                          className="w-6 h-6 border-2 rounded flex items-center justify-center transition-all"
+                          className="w-6 h-6 border-2 rounded flex items-center justify-center transition"
                           style={{
                             borderColor: status.color,
                             background: t.status === "completed" ? "rgba(0,255,136,0.15)" : "transparent",

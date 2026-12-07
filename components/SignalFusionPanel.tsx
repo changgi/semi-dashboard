@@ -131,7 +131,7 @@ export default function SignalFusionPanel() {
               <button
                 key={t.id}
                 onClick={() => setFilter(t.id)}
-                className={`text-[11px] px-3 py-1.5 rounded-lg whitespace-nowrap transition-all ${
+                className={`text-[11px] px-3 py-1.5 rounded-lg whitespace-nowrap transition ${
                   filter === t.id
                     ? "bg-blue-500 text-white"
                     : "bg-slate-800 text-slate-400 hover:text-slate-200"
@@ -162,7 +162,7 @@ export default function SignalFusionPanel() {
                 return (
                   <div
                     key={s.symbol}
-                    className={`bg-slate-800/40 border rounded-xl overflow-hidden transition-all ${
+                    className={`bg-slate-800/40 border rounded-xl overflow-hidden transition ${
                       pc?.alreadyHeld ? "border-blue-500/30" : "border-slate-700"
                     }`}
                   >

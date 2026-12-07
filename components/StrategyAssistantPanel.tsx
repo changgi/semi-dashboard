@@ -110,7 +110,7 @@ export function StrategyAssistantPanel() {
               key={q.id}
               onClick={() => askQuestion(q.id)}
               disabled={loading !== null}
-              className={`border rounded p-3 text-left transition-all ${
+              className={`border rounded p-3 text-left transition ${
                 isActive
                   ? "border-[var(--amber)] bg-[rgba(255,176,0,0.05)]"
                   : "border-[var(--border)] hover:border-[var(--amber-dim)] hover:bg-[rgba(255,255,255,0.02)]"

@@ -126,7 +126,7 @@ export function TradeIdeasPanel() {
         {completedCount > 0 && (
           <div className="mt-2 h-1 bg-black/40 rounded overflow-hidden">
             <div
-              className="h-full bg-[var(--amber)] transition-all"
+              className="h-full bg-[var(--amber)] transition"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -143,7 +143,7 @@ export function TradeIdeasPanel() {
         return (
           <div
             key={idea.id}
-            className="border rounded bg-[var(--bg-card,#141414)] overflow-hidden transition-all"
+            className="border rounded bg-[var(--bg-card,#141414)] overflow-hidden transition"
             style={{
               borderLeftColor: actionColor,
               borderLeftWidth: "4px",
@@ -273,7 +273,7 @@ export function TradeIdeasPanel() {
                   </a>
                   <button
                     onClick={() => toggleComplete(idea.id)}
-                    className="flex-1 text-center text-[9px] px-2 py-1.5 border rounded kr transition-all"
+                    className="flex-1 text-center text-[9px] px-2 py-1.5 border rounded kr transition"
                     style={{
                       borderColor: isCompleted ? "#00ff88" : "var(--amber)",
                       color: isCompleted ? "#00ff88" : "var(--amber-bright)",

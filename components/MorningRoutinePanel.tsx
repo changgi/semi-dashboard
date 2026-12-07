@@ -219,7 +219,7 @@ export function MorningRoutinePanel() {
           </div>
           <div className="h-2 bg-black/40 rounded overflow-hidden">
             <div
-              className="h-full transition-all"
+              className="h-full transition-[width]"
               style={{
                 width: `${progress}%`,
                 background: progress === 100 
@@ -240,7 +240,7 @@ export function MorningRoutinePanel() {
           return (
             <div
               key={task.id}
-              className="flex items-center gap-3 p-2 rounded border transition-all"
+              className="flex items-center gap-3 p-2 rounded border transition"
               style={{
                 borderColor: isChecked ? "rgba(0,255,136,0.3)" : "var(--border)",
                 background: isChecked ? "rgba(0,255,136,0.04)" : "var(--bg-card, #141414)",
@@ -250,7 +250,7 @@ export function MorningRoutinePanel() {
               {/* 체크박스 */}
               <button
                 onClick={() => toggle(task.id)}
-                className="w-6 h-6 border-2 rounded flex items-center justify-center flex-shrink-0 transition-all"
+                className="w-6 h-6 border-2 rounded flex items-center justify-center flex-shrink-0 transition"
                 style={{
                   borderColor: isChecked ? "#00ff88" : "var(--border)",
                   background: isChecked ? "rgba(0,255,136,0.15)" : "transparent",

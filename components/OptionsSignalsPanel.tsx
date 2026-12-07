@@ -130,7 +130,7 @@ export default function OptionsSignalsPanel() {
               return (
                 <div
                   key={a.symbol}
-                  className={`border rounded-xl overflow-hidden transition-all ${
+                  className={`border rounded-xl overflow-hidden transition ${
                     sig.netSignal === "bearish" ? "border-rose-500/40 bg-rose-500/5" :
                     sig.netSignal === "bullish" ? "border-emerald-500/40 bg-emerald-500/5" :
                     "border-slate-700 bg-slate-800/30"

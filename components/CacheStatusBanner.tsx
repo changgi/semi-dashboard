@@ -65,7 +65,7 @@ export function CacheStatusBanner() {
 
   return (
     <div
-      className={`fixed top-1 right-1 sm:top-2 sm:right-2 z-50 text-[8px] sm:text-[9px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded border backdrop-blur-sm transition-all max-w-[calc(100vw-0.5rem)] ${
+      className={`fixed top-1 right-1 sm:top-2 sm:right-2 z-50 text-[8px] sm:text-[9px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded border backdrop-blur-sm transition max-w-[calc(100vw-0.5rem)] ${
         cacheRecoveryCount > 0
           ? "bg-[rgba(255,170,68,0.15)] border-[#ffaa44]/50 text-[#ffaa44]"
           : errorCount > 0

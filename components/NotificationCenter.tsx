@@ -122,7 +122,7 @@ export function NotificationCenter() {
       {/* 플로팅 버튼 (우측 하단 고정) */}
       <button
         onClick={() => setOpen(!open)}
-        className={`fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-40 w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-xl border flex items-center justify-center transition-all hover:scale-105 ${
+        className={`fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-40 w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-xl border flex items-center justify-center transition hover:scale-105 ${
           open
             ? "bg-[var(--bg)] border-[var(--amber)] text-[var(--amber)]"
             : urgentCount > 0

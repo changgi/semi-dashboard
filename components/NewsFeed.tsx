@@ -103,7 +103,7 @@ export function NewsFeed({ symbol }: { symbol?: string }) {
                 href={n.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block bg-slate-900/50 hover:bg-slate-800/60 border border-slate-800 hover:border-amber-500/40 rounded-lg p-3 transition-all cursor-pointer group"
+                className="block bg-slate-900/50 hover:bg-slate-800/60 border border-slate-800 hover:border-amber-500/40 rounded-lg p-3 transition cursor-pointer group"
               >
                 {/* Title row: [SYMBOL] Title */}
                 <div className="flex items-start gap-2 mb-1">

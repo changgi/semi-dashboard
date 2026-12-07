@@ -2,6 +2,7 @@
 
 import useSWR from "swr";
 import { safeFetcher } from "@/lib/swr-config";
+import { useMounted } from "@/lib/use-mounted";
 import { SymbolDisplay } from "@/components/SymbolDisplay";
 
 const fetcher = safeFetcher;
@@ -25,6 +26,7 @@ interface Data {
 
 // ═══════════════════════════════════════════════════════════
 export function MorningBriefPanel() {
+  const mounted = useMounted();
   const { data, isLoading } = useSWR<Data>(
     "/api/morning-brief",
     fetcher,
@@ -49,7 +51,10 @@ export function MorningBriefPanel() {
 
   const now = new Date();
   const hour = now.getHours();
-  const greeting = hour < 6 ? "🌙 새벽이에요" : hour < 12 ? "☀️ 좋은 아침이에요" : hour < 18 ? "🌤️ 오후에요" : "🌆 저녁이에요";
+  // 서버(UTC)와 브라우저(KST)의 시각이 달라 인사말이 어긋나지 않도록 마운트 후에만 계산한다.
+  const greeting = !mounted
+    ? "👋 안녕하세요"
+    : hour < 6 ? "🌙 새벽이에요" : hour < 12 ? "☀️ 좋은 아침이에요" : hour < 18 ? "🌤️ 오후에요" : "🌆 저녁이에요";
 
   return (
     <div className="panel p-3 sm:p-5">

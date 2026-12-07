@@ -1,6 +1,7 @@
 "use client";
 
 import { use } from "react";
+import Link from "next/link";
 import useSWR from "swr";
 import {
   ResponsiveContainer,
@@ -51,12 +52,12 @@ export default function StockDetailPage({
             ❌ {symbol} 데이터를 불러올 수 없습니다
           </div>
           <div className="text-[10px] dim kr mb-4">{data?.error ?? "알 수 없는 오류"}</div>
-          <a
+          <Link
             href="/"
             className="inline-block px-4 py-2 border border-[var(--amber)] text-[var(--amber)] text-[11px]"
           >
             ← 대시보드로 돌아가기
-          </a>
+          </Link>
         </div>
       </div>
     );
@@ -87,12 +88,12 @@ export default function StockDetailPage({
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
       {/* 상단 네비 */}
       <div className="border-b border-[var(--border)] px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
-        <a
+        <Link
           href="/"
           className="text-[10px] dim hover:text-[var(--amber)] kr"
         >
           ← 대시보드
-        </a>
+        </Link>
         <div className="text-[9px] tick">◢ STOCK DETAIL</div>
       </div>
 

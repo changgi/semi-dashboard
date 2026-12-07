@@ -162,20 +162,21 @@ vercel --prod
 openssl rand -base64 32
 ```
 
-### GitHub Actions 자동 배포
+### GitHub Actions
 
-리포지토리 Secrets 설정:
-- `VERCEL_TOKEN` (https://vercel.com/account/tokens)
-- `VERCEL_ORG_ID`
-- `VERCEL_PROJECT_ID`
-- `SUPABASE_ACCESS_TOKEN`
-- `SUPABASE_PROJECT_REF`
-- `SUPABASE_DB_PASSWORD`
+워크플로는 세 개이고 역할이 겹치지 않습니다.
 
-`.github/workflows/deploy.yml`이 자동으로:
-- PR 생성 시: 프리뷰 배포 + PR에 코멘트
-- main 푸시 시: 프로덕션 배포
-- 마이그레이션 푸시 시: Supabase DB 동기화
+| 파일 | 언제 | 하는 일 |
+|---|---|---|
+| `deploy-prebuilt.yml` | push (main) | GitHub 러너에서 `vercel build` → `vercel deploy --prebuilt` (**현재 실제 배포 경로**, Vercel 빌드 머신 미사용, 배포 후 200 확인) |
+| `deploy.yml` | push·PR (main) | `lint-typecheck` 잡은 CI 게이트로 동작. 아래 배포 잡은 저장소 Secrets(`VERCEL_ORG_ID`·`VERCEL_PROJECT_ID`)가 있을 때만 성공하며, `deploy-prebuilt.yml`과 역할이 겹칩니다 |
+| `migrate.yml` | `supabase/migrations/**` 변경 | `supabase db push` |
+
+리포지토리 Secrets: `VERCEL_TOKEN`(이 프로젝트만 범위 지정), `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF`, `SUPABASE_DB_PASSWORD`.
+`VERCEL_ORG_ID`·`VERCEL_PROJECT_ID`는 비밀이 아니라 `deploy-prebuilt.yml` 안에 상수로 들어 있습니다.
+
+Vercel 프로젝트의 **Settings → Build and Deployment → Ignored Build Step** 을 "Don't build anything"(exit 0)으로 두면
+Git push 때 Vercel이 중복 빌드하지 않고 위 워크플로의 prebuilt 산출물만 배포됩니다.
 
 ---
 
@@ -217,7 +218,8 @@ semi-dashboard/
 │   ├── seed.ts                    # TS 시드
 │   └── seed.py                    # Python 시드
 ├── .github/workflows/
-│   ├── deploy.yml                 # Vercel 배포
+│   ├── deploy.yml                 # lint · type-check (+ 레거시 배포 잡)
+│   ├── deploy-prebuilt.yml        # GitHub 빌드 → Vercel prebuilt 배포 (실배포)
 │   └── migrate.yml                # DB 마이그레이션
 ├── .env.example
 ├── package.json
@@ -245,6 +247,17 @@ semi-dashboard/
 ---
 
 ## 🔧 개발 팁
+
+### 검사 명령
+
+```bash
+npm run lint        # eslint . (ESLint 9 flat config: eslint.config.mjs)
+npm run type-check  # tsc --noEmit
+npm run build       # next build
+```
+
+`next lint`는 Next 16에서 제거되므로 ESLint CLI를 직접 씁니다. 한글 카피의 따옴표 표기는
+`react/no-unescaped-entities`를 꺼서 허용하고, `<a href="/">` 같은 실제 문제만 오류로 남깁니다.
 
 ### 수동 데이터 수집
 

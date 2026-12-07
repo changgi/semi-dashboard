@@ -1,5 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
+
 import { fetchYahooQuotes } from "@/lib/yahoo";
+
+// CBOE CDN은 Referer 없는 요청을 403으로 막는다(2026-12 확인). 브라우저와 같은 헤더를 보낸다.
+const CBOE_HEADERS = {
+  "User-Agent":
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+  Accept: "application/json, text/plain, */*",
+  Referer: "https://www.cboe.com/",
+};
 
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
@@ -58,7 +67,7 @@ async function fetchCboe(symbol: string): Promise<{
     const res = await fetch(
       `https://cdn.cboe.com/api/global/delayed_quotes/options/${symbol}.json`,
       {
-        headers: { "User-Agent": "Mozilla/5.0" },
+        headers: CBOE_HEADERS,
         signal: AbortSignal.timeout(10000),
       }
     );

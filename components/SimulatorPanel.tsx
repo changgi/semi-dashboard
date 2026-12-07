@@ -180,7 +180,7 @@ export function SimulatorPanel() {
               <button
                 key={s.value}
                 onClick={() => toggleSymbol(s.value)}
-                className={`text-[9px] px-2.5 py-1 border rounded kr transition-all ${
+                className={`text-[9px] px-2.5 py-1 border rounded kr transition ${
                   symbols.includes(s.value)
                     ? "border-[var(--amber)] bg-[rgba(255,176,0,0.15)] text-[var(--amber)] font-bold"
                     : "border-[var(--border)] dim hover:text-[var(--amber)]"
