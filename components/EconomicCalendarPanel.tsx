@@ -310,7 +310,7 @@ function EventCard({ event: e }: { event: EconomicEvent }) {
                 {e.title}
               </span>
               {e.importance === 5 && (
-                <span className="text-[7px] px-1.5 py-0.5 bg-[#ff3860] text-white rounded kr font-bold">
+                <span className="text-[7px] px-1.5 py-0.5 bg-[#e11d48] text-white rounded kr font-bold">
                   최고
                 </span>
               )}

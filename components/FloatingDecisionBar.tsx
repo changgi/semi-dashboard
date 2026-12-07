@@ -189,7 +189,7 @@ export function FloatingDecisionBar() {
                 ({insight.symbol})
               </span>
               {dec.priority === "high" && (
-                <span className="text-[8px] px-1.5 py-0.5 bg-[#ff3860] text-white rounded kr animate-pulse font-bold">
+                <span className="text-[8px] px-1.5 py-0.5 bg-[#e11d48] text-white rounded kr animate-pulse font-bold">
                   ⚡ 긴급
                 </span>
               )}

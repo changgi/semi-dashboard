@@ -339,7 +339,7 @@ function ExpirationEventRow({
     낮음: "bg-[#aaccff]",
     보통: "bg-[#00ff88]",
     높음: "bg-[var(--amber)]",
-    극심: "bg-[#ff3860]",
+    극심: "bg-[#e11d48]",
   }[event.expectedImpact.volatilityLevel];
 
   return (

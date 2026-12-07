@@ -243,7 +243,7 @@ function NewsList({ title, news, color, emptyMsg }: { title: string; news: any[]
               target="_blank"
               rel="noopener noreferrer"
               className="block text-[9px] leading-relaxed hover:bright kr"
-              style={{ color: `${color}cc` }}
+              style={{ color }}
             >
               <div><strong>[{n.symbol}]</strong> {n.title?.slice(0, 80)}</div>
               {(n.source || n.relativeTime) && (

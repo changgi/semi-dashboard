@@ -211,7 +211,7 @@ export function PortfolioRiskPanel() {
                     <span className="text-[9px] dim">→</span>
                     <span className="text-[10px] tick font-bold">{a.target}</span>
                     {a.priority === "high" && (
-                      <span className="text-[8px] px-1.5 py-0.5 bg-[#ff3860] text-white rounded kr animate-pulse">
+                      <span className="text-[8px] px-1.5 py-0.5 bg-[#e11d48] text-white rounded kr animate-pulse">
                         긴급
                       </span>
                     )}

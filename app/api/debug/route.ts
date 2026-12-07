@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
 
 export const revalidate = 0;
@@ -12,7 +12,19 @@ interface TableStatus {
   sample?: unknown;
 }
 
-export async function GET() {
+/**
+ * 진단 엔드포인트는 service role(RLS 우회)로 각 테이블의 샘플 행까지 돌려준다.
+ * 누구나 열람할 수 있으면 안 되므로 /api/backfill 과 같은 CRON_SECRET 키로만 연다.
+ */
+export async function GET(req: NextRequest) {
+  const secret = process.env.CRON_SECRET;
+  const url = new URL(req.url);
+  const key = url.searchParams.get("key") || "";
+  const bearer = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  if (!secret || (key !== secret && bearer !== secret)) {
+    // 비밀 키가 없거나 틀리면 존재 여부까지 감춘다
+    return NextResponse.json({ error: "not found" }, { status: 404 });
+  }
   const supabase = createAdmin();
   const tables = [
     "tickers",

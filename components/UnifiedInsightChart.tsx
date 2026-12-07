@@ -635,7 +635,7 @@ function SignalTimeline({
               </div>
               <div className="flex items-center gap-2 flex-shrink-0">
                 {sig.urgency === "now" && (
-                  <span className="text-[8px] px-1.5 py-0.5 bg-[#ff3860] text-white rounded kr animate-pulse">
+                  <span className="text-[8px] px-1.5 py-0.5 bg-[#e11d48] text-white rounded kr animate-pulse">
                     NOW
                   </span>
                 )}

@@ -249,7 +249,7 @@ function NotificationCard({ notification: n }: { notification: AlertNotification
                 {n.title}
               </span>
               {n.severity === "critical" && (
-                <span className="text-[7px] px-1.5 py-0.5 bg-[#ff3860] text-white rounded kr animate-pulse">
+                <span className="text-[7px] px-1.5 py-0.5 bg-[#e11d48] text-white rounded kr animate-pulse">
                   긴급
                 </span>
               )}

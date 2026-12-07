@@ -46,8 +46,13 @@ export async function GET(req: NextRequest) {
     
     // 검색 쿼리 (심볼 or 한글명 or 영문명)
     if (query) {
-      const escaped = query.replace(/[%_]/g, "\\$&");
-      sb = sb.or(`symbol.ilike.%${escaped}%,name_ko.ilike.%${escaped}%,name_en.ilike.%${escaped}%`);
+      // PostgREST or() 필터에 그대로 들어간다 — 콤마·괄호·마침표·별표·역슬래시를 지워
+      // 필터를 다른 조건으로 바꿔치기하는 주입을 막는다 (%, _ 는 와일드카드로 이스케이프)
+      const cleaned = query.slice(0, 40).replace(/[(),*.\\%_]/g, " ");
+      const escaped = cleaned.replace(/[%_]/g, "\\$&");
+      if (escaped.trim()) {
+        sb = sb.or(`symbol.ilike.%${escaped}%,name_ko.ilike.%${escaped}%,name_en.ilike.%${escaped}%`);
+      }
     }
     
     // 정렬: 반도체 우선 → 인덱스 멤버십 → 심볼순

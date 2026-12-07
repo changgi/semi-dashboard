@@ -89,7 +89,7 @@ export function MemflationPanel() {
               className="w-full relative"
               style={{
                 height: `${d.h}%`,
-                background: "linear-gradient(to top, var(--amber-dim), var(--amber))",
+                background: "linear-gradient(to top, #a87500, var(--amber))",
               }}
             >
               {d.h === 100 && (
@@ -158,7 +158,7 @@ export function RevenueGrowthPanel() {
                 className="w-full"
                 style={{
                   height: `${heightPct}%`,
-                  background: "linear-gradient(to top, var(--amber-dim), var(--amber))",
+                  background: "linear-gradient(to top, #a87500, var(--amber))",
                   minHeight: 4,
                 }}
               />

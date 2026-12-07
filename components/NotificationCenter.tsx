@@ -126,7 +126,7 @@ export function NotificationCenter() {
           open
             ? "bg-[var(--bg)] border-[var(--amber)] text-[var(--amber)]"
             : urgentCount > 0
-            ? "bg-[#ff3860] border-[#ff3860] text-white animate-pulse"
+            ? "bg-[#e11d48] border-[#ff3860] text-white animate-pulse"
             : "bg-[var(--amber)] border-[var(--amber)] text-[#111]"
         }`}
         title={open ? "알림 닫기" : `알림 ${urgentCount}개`}

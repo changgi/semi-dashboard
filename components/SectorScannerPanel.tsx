@@ -244,7 +244,7 @@ function SectorSentimentBar({ data }: { data: ScannerData }) {
           {neutralPct > 10 && `${neutralPct.toFixed(0)}%`}
         </div>
         <div
-          className="bg-[#ff3860] flex items-center justify-center text-[8px] text-white font-bold"
+          className="bg-[#e11d48] flex items-center justify-center text-[8px] text-white font-bold"
           style={{ width: `${bearishPct}%` }}
         >
           {bearishPct > 10 && `${bearishPct.toFixed(0)}%`}
@@ -448,7 +448,7 @@ function BuySellList({
                     </span>
                   )}
                   {r.category === "strong_sell" && (
-                    <span className="text-[8px] px-2 py-0.5 bg-[#ff3860] text-white rounded kr font-bold animate-pulse">
+                    <span className="text-[8px] px-2 py-0.5 bg-[#e11d48] text-white rounded kr font-bold animate-pulse">
                       STRONG SELL
                     </span>
                   )}

@@ -434,7 +434,7 @@ function PredictionCard({ data }: { data: ImpactData }) {
           <div className="w-16 h-1 bg-[var(--border)] rounded overflow-hidden">
             <div
               className={`h-full ${
-                isUp ? "bg-[#00ff88]" : isDown ? "bg-[#ff3860]" : "bg-[var(--amber)]"
+                isUp ? "bg-[#00ff88]" : isDown ? "bg-[#e11d48]" : "bg-[var(--amber)]"
               }`}
               style={{ width: `${p.confidence}%` }}
             />

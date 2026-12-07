@@ -154,7 +154,7 @@ function DecisionPanel({ result }: { result: AgentResult }) {
           {c.buy > 0 && <div className="bg-[#88dd99]" style={{ width: `${(c.buy/total)*100}%` }} title={`매수 ${c.buy}`} />}
           {c.hold > 0 && <div className="bg-[var(--amber)]" style={{ width: `${(c.hold/total)*100}%` }} title={`보유 ${c.hold}`} />}
           {c.sell > 0 && <div className="bg-[#ff8888]" style={{ width: `${(c.sell/total)*100}%` }} title={`매도 ${c.sell}`} />}
-          {c.strongSell > 0 && <div className="bg-[#ff3860]" style={{ width: `${(c.strongSell/total)*100}%` }} title={`강력매도 ${c.strongSell}`} />}
+          {c.strongSell > 0 && <div className="bg-[#e11d48]" style={{ width: `${(c.strongSell/total)*100}%` }} title={`강력매도 ${c.strongSell}`} />}
         </div>
         <div className="flex items-center justify-between text-[7px] sm:text-[8px] mt-1">
           <span className="text-[#00ff88]">매수 {c.strongBuy + c.buy}</span>

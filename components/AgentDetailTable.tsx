@@ -175,7 +175,7 @@ export function AgentDetailTable() {
               )}
               {result.decision.agentConsensus.strongSell > 0 && (
                 <div
-                  className="bg-[#ff3860]"
+                  className="bg-[#e11d48]"
                   style={{ width: `${(result.decision.agentConsensus.strongSell / 19) * 100}%` }}
                   title={`강력매도 ${result.decision.agentConsensus.strongSell}`}
                 />

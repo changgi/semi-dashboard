@@ -212,7 +212,7 @@ function OverviewTab({ data }: { data: WeeklyData }) {
                 <span style={{ color: cat.color }}>{cat.icon}</span>
                 <span className="font-bold tick">D-{e.daysUntil}</span>
                 <span className="dim">{e.date} ({e.dayName})</span>
-                {e.importance >= 5 && <span className="bg-[#ff3860] text-white text-[8px] px-1 rounded">★5</span>}
+                {e.importance >= 5 && <span className="bg-[#e11d48] text-white text-[8px] px-1 rounded">★5</span>}
               </div>
               <div className="mt-1">
                 <strong>{e.title}</strong> ({e.time})

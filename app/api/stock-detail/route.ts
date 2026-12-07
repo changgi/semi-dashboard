@@ -21,7 +21,11 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ success: false, error: "symbol required" }, { status: 400 });
     }
 
-    const upperSym = symbol.toUpperCase();
+    // 기호는 영문·숫자·.·- 만 — PostgREST 필터 문자열에 그대로 들어가기 때문
+    const upperSym = symbol.trim().toUpperCase();
+    if (!/^[A-Z0-9.\-]{1,12}$/.test(upperSym)) {
+      return NextResponse.json({ success: false, error: "invalid symbol" }, { status: 400 });
+    }
     const supabase = createAdmin();
 
     // ─────────────────────────────────────────────

@@ -273,7 +273,7 @@ function ExposureCard({ label, pct, color, good }: { label: string; pct: number;
   const bgMap: Record<string, string> = {
     emerald: "bg-emerald-500",
     rose: "bg-rose-500",
-    blue: "bg-blue-500",
+    blue: "bg-blue-600",
     slate: "bg-slate-500",
   };
   // 경고 표시

@@ -164,7 +164,7 @@ export function DailyBriefingPanel() {
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[9px] dim kr">오늘의 결정</span>
               {exec.urgency === "critical" && (
-                <span className="text-[8px] px-2 py-0.5 bg-[#ff3860] text-white rounded kr animate-pulse">
+                <span className="text-[8px] px-2 py-0.5 bg-[#e11d48] text-white rounded kr animate-pulse">
                   ⚡ 긴급
                 </span>
               )}
