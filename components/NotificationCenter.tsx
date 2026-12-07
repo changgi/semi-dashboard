@@ -141,10 +141,12 @@ export function NotificationCenter() {
         )}
       </button>
 
-      {/* 사이드 드로어 */}
+      {/* 사이드 드로어 — 닫힘 상태의 상자가 화면 밖에 있어도 문서 스크롤 폭을 늘리지 않도록
+          fixed inset-0 래퍼로 감싸 잘라낸다(모바일 390px 가로 넘침 0). */}
+      <div className="fixed inset-0 z-50 pointer-events-none overflow-hidden sm:overflow-visible">
       <div
-        className={`fixed right-0 top-0 h-full w-full sm:w-[420px] bg-[var(--bg)] border-l-2 border-[var(--amber-dim)] z-50 transition-transform duration-300 ${
-          open ? "translate-x-0" : "translate-x-full"
+        className={`absolute right-0 top-0 h-full w-full sm:w-[420px] bg-[var(--bg)] border-l-2 border-[var(--amber-dim)] transition-transform duration-300 ${
+          open ? "translate-x-0 pointer-events-auto" : "translate-x-full"
         } overflow-y-auto shadow-2xl`}
       >
         {/* 헤더 */}
@@ -313,6 +315,7 @@ export function NotificationCenter() {
             </div>
           )}
         </div>
+      </div>
       </div>
 
       {/* 오버레이 (모바일) */}

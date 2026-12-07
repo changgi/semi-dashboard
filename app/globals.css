@@ -11,7 +11,7 @@
   --border: #1f2a20;
   --border-bright: #2d3d2f;
   --text: #c8d4c9;
-  --text-dim: #6b7a6c;
+  --text-dim: #7f9080; /* WCAG AA 4.5:1 이상 (기존 #6b7a6c는 4.28:1) */
   --text-bright: #ffffff;
   --amber: #ffb000;
   --amber-dim: #8f6400;
@@ -41,6 +41,13 @@ html {
   outline: 2px solid var(--amber);
   outline-offset: 2px;
   border-radius: 2px;
+}
+
+/* flex 행 안의 입력 요소가 고유 최소폭(min-width:auto) 때문에 가로로 넘치지 않게 (모바일 390px) */
+input,
+select,
+textarea {
+  min-width: 0;
 }
 
 /* 터치 입력 요소는 지연 없이 반응 */
