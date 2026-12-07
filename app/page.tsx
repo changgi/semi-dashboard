@@ -899,8 +899,18 @@ export default function Dashboard() {
           <span className="dim">STORE: SUPABASE (SEOUL)</span>
           <span className="dim">│</span>
           <span className="dim">HOST: VERCEL</span>
+          <span className="dim">│</span>
+          <a
+            href="https://github.com/changgi/semi-dashboard"
+            target="_blank"
+            rel="noopener"
+            className="dim hover:text-[var(--amber)] underline-offset-2 hover:underline"
+          >
+            GITHUB
+          </a>
         </div>
         <div className="flex items-center gap-4">
+          <span className="dim">© 2026 송창기</span>
           <span className="dim">NOT FINANCIAL ADVICE</span>
           <span className="tick">◤ END</span>
         </div>
