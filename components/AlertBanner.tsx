@@ -153,7 +153,7 @@ export function AlertBanner() {
         </div>
       )}
       
-      <style jsx>{`
+      <style>{`
         @keyframes pulse-slow {
           0%, 100% { box-shadow: 0 0 0 0 transparent; }
           50% { box-shadow: 0 0 20px 0 ${cfg.border}33; }

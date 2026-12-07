@@ -60,7 +60,7 @@ export function BriefingExportModal({ isOpen, onClose }: Props) {
         backdropFilter: "blur(8px)",
       }}
     >
-      <style jsx global>{`
+      <style>{`
         @media print {
           body { background: white !important; color: black !important; }
           .no-print { display: none !important; }

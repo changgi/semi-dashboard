@@ -99,7 +99,7 @@ function ReportContent() {
 
   return (
     <div className="min-h-screen bg-gray-100 py-8 print:bg-white print:py-0">
-      <style jsx global>{`
+      <style>{`
         @media print {
           @page { size: A4; margin: 12mm 12mm; }
           body {

@@ -164,7 +164,7 @@ export function MarketPulse() {
         </div>
       </div>
       
-      <style jsx>{`
+      <style>{`
         @keyframes pulse-dot {
           0%, 100% { opacity: 1; }
           50% { opacity: 0.4; }

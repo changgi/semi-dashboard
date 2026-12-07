@@ -580,3 +580,106 @@ body::after {
     scroll-behavior: auto !important;
   }
 }
+
+/* ════════════════════════════════════════════════════════════════════════
+   2026-12-08 가독성 레이어 — 밀도는 숫자·라벨에, 읽기는 산문에
+   ────────────────────────────────────────────────────────────────────────
+   터미널 룩은 라틴 라벨·숫자·배지의 미세 활자로 유지하고,
+   한국어 산문(문단·목록·표 설명)은 15px 바닥선까지 올린다.
+   9px 본문은 1920px에서도 읽기 어려워 기록관리 담당자가 인용·복기하기 힘들었다.
+   ════════════════════════════════════════════════════════════════════════ */
+:root {
+  --fs-prose: 15px;      /* 한국어 산문 바닥선 */
+  --fs-prose-lh: 1.55;   /* 줄 간격 — 밀도 보상 */
+}
+
+/* 산문: 문단·목록·정의·인용·표 캡션 */
+p, li, dd, blockquote, figcaption {
+  font-size: var(--fs-prose) !important;
+  line-height: var(--fs-prose-lh) !important;
+}
+
+/* 한국어 표 설명 셀 — 숫자 셀(.tick)은 tabular 그대로 두어 정렬을 지킨다 */
+td.kr, th.kr {
+  font-size: var(--fs-prose) !important;
+  line-height: 1.45 !important;
+}
+
+/* 소제목이 본문보다 작아 보이지 않게 위계를 되세운다 (H1 ≫ H2 > H3 > 본문) */
+h3 {
+  font-size: 16px !important;
+}
+h2 {
+  font-size: 19px !important;
+}
+
+/* 긴 URL·티커·에러 메시지가 컬럼을 밀어내지 않도록 */
+p, li, dd, td, th, figcaption, .kr {
+  overflow-wrap: anywhere;
+}
+
+/* CSS 그리드 자식의 기본 min-width:auto 때문에 카드가 뷰포트를 밀어내는 현상 방지 */
+[class*="col-span-"], .grid > * {
+  min-width: 0;
+}
+
+/* 마퀴(티커)는 자기 트랙 안에서만 흐르게 — 넘침 후보 0 (design-17 ①) */
+.ticker-scroll {
+  max-width: 100%;
+}
+div:has(> .ticker-scroll) {
+  overflow: hidden;
+}
+
+/* 표는 좁은 화면에서 카드 안에서만 가로 스크롤 */
+.table-scroll, table {
+  max-width: 100%;
+}
+
+/* ── 모바일(390px) 터치 타겟 44×44 — design-17 ⑥ ────────────────────── */
+@media (max-width: 767px) {
+  button,
+  [role="button"],
+  summary,
+  select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* 아이콘 버튼은 시각 크기는 유지하고 히트 영역만 44px로 */
+  button > svg,
+  button > span {
+    pointer-events: none;
+  }
+
+  /* 슬라이더: 트랙(4px)은 그대로, 히트 영역만 44px */
+  input[type="range"] {
+    min-height: 44px;
+    padding-block: 20px;
+    background-clip: content-box;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input:not([type="hidden"]):not([type="range"]),
+  textarea {
+    min-height: 44px;
+  }
+
+  /* 헤더·푸터의 짧은 텍스트 링크도 44px 탭 영역 */
+  a.tap-inline,
+  footer a,
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* ── 카드/패널 내부 여백을 조금 줄여 15px 본문이 늘어난 높이를 상쇄 ── */
+@media (min-width: 768px) {
+  .dense-tight {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+}
