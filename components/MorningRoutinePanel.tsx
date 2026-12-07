@@ -106,7 +106,10 @@ const STORAGE_KEY = "semi_routine_";
 export function MorningRoutinePanel() {
   const [timeOfDay, setTimeOfDay] = useState<"morning" | "evening">("morning");
   const [checked, setChecked] = useState<Set<string>>(new Set());
-  const [currentDate] = useState(new Date().toISOString().split("T")[0]);
+  // 서버(UTC)와 브라우저(KST)의 날짜·시간대가 달라 하이드레이션 텍스트가 어긋나던 문제(React #418).
+  // 현재 날짜·인사말·시간대는 마운트 후에만 계산한다.
+  const [currentDate, setCurrentDate] = useState("");
+  const [todayLabel, setTodayLabel] = useState("");
   
   const { data: focusData } = useSWR(
     "/api/todays-focus",
@@ -114,14 +117,17 @@ export function MorningRoutinePanel() {
     { refreshInterval: 5 * 60 * 1000 }
   );
   
-  // 시간대 자동 감지
+  // 시간대·오늘 날짜 자동 감지 (마운트 후 — 서버 시각으로 그리지 않는다)
   useEffect(() => {
-    const hour = new Date().getHours();
-    setTimeOfDay(hour >= 17 ? "evening" : "morning");
+    const now = new Date();
+    setTimeOfDay(now.getHours() >= 17 ? "evening" : "morning");
+    setCurrentDate(now.toISOString().split("T")[0]);
+    setTodayLabel(now.toLocaleDateString("ko-KR", { weekday: "long", month: "short", day: "numeric" }));
   }, []);
   
   // localStorage에서 오늘 체크 상태 로드
   useEffect(() => {
+    if (!currentDate) return;
     try {
       const key = `${STORAGE_KEY}${timeOfDay}_${currentDate}`;
       const stored = localStorage.getItem(key);
@@ -176,7 +182,7 @@ export function MorningRoutinePanel() {
               {timeOfDay === "morning" ? "☀️ 아침 5분 루틴" : "🌙 저녁 체크업"}
             </div>
             <div className="text-[9px] dim kr mt-0.5">
-              {new Date().toLocaleDateString("ko-KR", { weekday: "long", month: "short", day: "numeric" })}
+              {todayLabel || "—"}
             </div>
           </div>
           <div className="flex gap-1">

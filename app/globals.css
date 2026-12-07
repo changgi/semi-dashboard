@@ -631,6 +631,13 @@ div:has(> .ticker-scroll) {
   overflow: hidden;
 }
 
+
+/* 문서 넘침 안전망 — 패널 안에서 길게 늘어난 값(긴 오류 문구·심볼명)은 화면 밖으로 밀지 않고
+   카드 경계에서 잘라 낸다. (clip은 스크롤 컨테이너를 만들지 않아 sticky가 그대로 산다) */
+main {
+  overflow-x: clip;
+}
+
 /* 표는 좁은 화면에서 카드 안에서만 가로 스크롤 */
 .table-scroll, table {
   max-width: 100%;
@@ -666,13 +673,26 @@ div:has(> .ticker-scroll) {
     min-height: 44px;
   }
 
-  /* 헤더·푸터의 짧은 텍스트 링크도 44px 탭 영역 */
-  a.tap-inline,
-  footer a,
-  nav a {
+  /* 짧은 텍스트 링크(칩·표 밖 링크)도 44×44 탭 영역 */
+  a[href] {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* 글줄 안의 인라인 링크는 줄을 끊지 않는다 (감사 대상에서도 제외된다) */
+  p a[href],
+  li a[href],
+  td a[href],
+  th a[href],
+  dd a[href],
+  blockquote a[href],
+  figcaption a[href] {
+    display: inline;
+    min-height: 0;
+    min-width: 0;
   }
 }
 
