@@ -562,6 +562,16 @@ body::after {
   }
 }
 
+/* 모바일에서 본문 속 인라인 링크도 44px 탭 영역을 갖도록 (design-17 ⑥) */
+@media (max-width: 640px) {
+  .tap-inline {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 24px;
+  }
+}
+
 /* 모션 감소 선호 (접근성) — transform·transition을 남기지 않고 즉시 끝낸다 */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

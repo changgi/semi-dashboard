@@ -385,7 +385,7 @@ function PositionRow({ position }: { position: PositionAnalysis }) {
             href={`/stock/${proxy.proxySymbol}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[var(--amber)] hover:bright font-bold"
+            className="tap-inline text-[var(--amber)] hover:bright font-bold"
           >
             {proxy.proxySymbol}
           </a>
