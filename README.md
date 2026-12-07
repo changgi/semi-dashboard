@@ -21,6 +21,10 @@
 | **가격 알림** | Supabase + Vercel Cron | 가격 이상/이하, 변화율 도달 감지 |
 | **하이브리드 소스** | Finnhub + Alpha Vantage | Rate limit 회피용 백업 |
 
+> 아래 표는 초기 v1 기능입니다. 이후 확장된 패널(각 `app/api/*` 라우트 + `components/*Panel.tsx`)은
+> AI 에이전트 비교·옵션/감마 프로파일·포트폴리오 진단·매크로 상관·백테스트·트레이드 저널·시뮬레이터·
+> 데일리 브리핑·데이터 헬스 등이며, 상단 `DashboardSettings`에서 켜고 끕니다.
+
 ---
 
 ## 🏗️ 아키텍처
