@@ -47,7 +47,7 @@ export default function OptionsSignalsPanel() {
             📈 Options Signals Engine
           </div>
           <h3 className="text-lg font-bold text-white mt-1">옵션 시장 시그널</h3>
-          <div className="text-[11px] text-slate-500 mt-1">
+          <div className="text-[11px] text-slate-400 mt-1">
             P/C Ratio · IV Skew · Max Pain · Unusual Activity
           </div>
         </div>
@@ -68,7 +68,7 @@ export default function OptionsSignalsPanel() {
       </div>
 
       {isLoading && (
-        <div className="text-center py-12 text-slate-500">
+        <div className="text-center py-12 text-slate-400">
           <div className="inline-block animate-pulse">📊</div>
           <div className="text-sm mt-2">옵션 체인 교차 분석 중...</div>
         </div>
@@ -82,15 +82,15 @@ export default function OptionsSignalsPanel() {
           {summary && (
             <div className="grid grid-cols-3 gap-2 mb-4">
               <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-2 text-center">
-                <div className="text-[10px] text-slate-500">🚀 강세</div>
+                <div className="text-[10px] text-slate-400">🚀 강세</div>
                 <div className="text-xl font-bold text-emerald-400">{summary.bullish}</div>
               </div>
               <div className="bg-slate-500/10 border border-slate-500/30 rounded-lg p-2 text-center">
-                <div className="text-[10px] text-slate-500">⚖️ 중립</div>
+                <div className="text-[10px] text-slate-400">⚖️ 중립</div>
                 <div className="text-xl font-bold text-slate-300">{summary.neutral}</div>
               </div>
               <div className="bg-rose-500/10 border border-rose-500/30 rounded-lg p-2 text-center">
-                <div className="text-[10px] text-slate-500">🚨 약세</div>
+                <div className="text-[10px] text-slate-400">🚨 약세</div>
                 <div className="text-xl font-bold text-rose-400">{summary.bearish}</div>
               </div>
             </div>
@@ -144,7 +144,7 @@ export default function OptionsSignalsPanel() {
                       <div className="flex items-center gap-2">
                         <span className="text-xl">{signalEmoji[sig.netSignal]}</span>
                         <span className="font-bold text-white text-base">{a.symbol}</span>
-                        <span className="text-[10px] text-slate-500">
+                        <span className="text-[10px] text-slate-400">
                           ${a.underlyingPrice?.toFixed(2)}
                         </span>
                         {a.nearestExpiration && (
@@ -157,7 +157,7 @@ export default function OptionsSignalsPanel() {
                         <span className={`text-xs font-bold px-2 py-0.5 rounded bg-${color}-500 text-white`}>
                           {sig.netSignal === "bullish" ? "강세" : sig.netSignal === "bearish" ? "약세" : "중립"}
                         </span>
-                        <span className="text-[11px] text-slate-500">
+                        <span className="text-[11px] text-slate-400">
                           {isExpanded ? "▲" : "▼"}
                         </span>
                       </div>
@@ -166,14 +166,14 @@ export default function OptionsSignalsPanel() {
                     {/* 미니 지표 */}
                     <div className="grid grid-cols-4 gap-2 text-[10px]">
                       <div>
-                        <div className="text-slate-500">P/C Ratio</div>
+                        <div className="text-slate-400">P/C Ratio</div>
                         <div className={`font-bold ${sentimentColor[a.putCallRatio.sentiment]}`}>
                           {a.putCallRatio.volumeRatio.toFixed(2)}
                         </div>
                       </div>
                       {a.ivSkew && (
                         <div>
-                          <div className="text-slate-500">IV Skew</div>
+                          <div className="text-slate-400">IV Skew</div>
                           <div className={`font-bold ${
                             a.ivSkew.totalSkew > 0.08 ? "text-rose-400" :
                             a.ivSkew.totalSkew < 0 ? "text-emerald-400" :
@@ -185,7 +185,7 @@ export default function OptionsSignalsPanel() {
                       )}
                       {a.maxPain && (
                         <div>
-                          <div className="text-slate-500">Max Pain</div>
+                          <div className="text-slate-400">Max Pain</div>
                           <div className={`font-bold ${
                             a.maxPain.distanceFromSpot > 3 ? "text-emerald-400" :
                             a.maxPain.distanceFromSpot < -3 ? "text-rose-400" :
@@ -196,7 +196,7 @@ export default function OptionsSignalsPanel() {
                         </div>
                       )}
                       <div>
-                        <div className="text-slate-500">이상 활동</div>
+                        <div className="text-slate-400">이상 활동</div>
                         <div className="font-bold text-amber-400">{a.unusualActivity.length}건</div>
                       </div>
                     </div>
@@ -255,7 +255,7 @@ export default function OptionsSignalsPanel() {
                                   </span>
                                   <span className="text-slate-400">Vol/OI {u.volOIRatio.toFixed(1)}x</span>
                                 </div>
-                                <div className="text-slate-500 text-[10px] mt-0.5">{u.interpretation}</div>
+                                <div className="text-slate-400 text-[10px] mt-0.5">{u.interpretation}</div>
                               </div>
                             ))}
                           </div>

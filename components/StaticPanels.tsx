@@ -1,5 +1,7 @@
 "use client";
 
+import type { CSSProperties } from "react";
+
 // =========================================
 // 05 · Forward P/E Valuation
 // =========================================
@@ -31,7 +33,7 @@ export function ValuationPanel() {
               <div className="bar-track flex-1">
                 <div
                   className={`bar-fill ${d.cls || ""}`}
-                  style={{ width: `${w}%` }}
+                  style={{ "--bar-p": Math.min(w, 100) / 100 } as CSSProperties}
                 />
               </div>
               <span

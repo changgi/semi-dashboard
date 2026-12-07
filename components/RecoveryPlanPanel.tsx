@@ -195,9 +195,9 @@ export function RecoveryPlanPanel() {
           </div>
           <div className="h-2 bg-black/40 rounded overflow-hidden">
             <div
-              className="h-full transition-[width]"
+              className="h-full w-full origin-left transition-transform duration-300"
               style={{
-                width: `${progress.overallPct}%`,
+                transform: `scaleX(${Math.min(progress.overallPct, 100) / 100})`,
                 background: progress.overallPct === 100
                   ? "#00ff88"
                   : "linear-gradient(90deg, #ff3860, #ffd93d, #00ff88)",
@@ -356,9 +356,9 @@ export function RecoveryPlanPanel() {
               {/* 주차 진행률 바 */}
               <div className="h-1 bg-black/40 rounded overflow-hidden mt-2">
                 <div
-                  className="h-full transition-[width]"
+                  className="h-full w-full origin-left transition-transform duration-300"
                   style={{
-                    width: `${weekPct}%`,
+                    transform: `scaleX(${Math.min(weekPct, 100) / 100})`,
                     background: weekPct === 100 ? "#00ff88" : theme.border,
                   }}
                 />

@@ -258,7 +258,7 @@ function DailyTab({ days }: { days: WeekDay[] }) {
               <span className="text-[12px] kr font-bold">{d.date} ({d.dayName})</span>
               <span
                 className="text-[9px] px-2 py-0.5 rounded font-bold kr"
-                style={{ background: vol.color, color: "white" }}
+                style={{ background: vol.color, color: "#111" }}
               >
                 {vol.emoji} 변동성 {vol.label}
               </span>
@@ -335,7 +335,7 @@ function ScenariosTab({ scenarios }: { scenarios: Scenario[] }) {
             <div className="flex items-center justify-between mb-2 flex-wrap gap-2">
               <div className="flex items-center gap-2">
                 <span className="text-[14px] font-bold kr" style={{ color }}>{s.name}</span>
-                <span className="text-[9px] px-2 py-0.5 rounded kr" style={{ background: color, color: "white" }}>
+                <span className="text-[9px] px-2 py-0.5 rounded kr" style={{ background: color, color: "#111" }}>
                   확률 {s.probability}
                 </span>
               </div>
@@ -395,13 +395,13 @@ function ActionsTab({ actions }: { actions: TopAction[] }) {
             <div className="flex items-center gap-3 flex-wrap">
               <div
                 className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-[14px] flex-shrink-0"
-                style={{ background: urgencyColor, color: "white" }}
+                style={{ background: urgencyColor, color: "#111" }}
               >
                 #{a.priority}
               </div>
               <span
                 className="text-[9px] px-2 py-0.5 rounded kr font-bold"
-                style={{ background: urgencyColor, color: "white" }}
+                style={{ background: urgencyColor, color: "#111" }}
               >
                 {urgencyLabel}
               </span>

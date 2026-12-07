@@ -278,8 +278,8 @@ function DecisionCard({ data }: { data: InsightData }) {
           </div>
           <div className="w-20 h-1.5 bg-[var(--border)] rounded overflow-hidden mt-1">
             <div
-              className="h-full transition-[width]"
-              style={{ width: `${d.confidence}%`, background: d.color }}
+              className="h-full w-full origin-left transition-transform duration-300"
+              style={{ transform: `scaleX(${Math.min(d.confidence, 100) / 100})`, background: d.color }}
             />
           </div>
         </div>

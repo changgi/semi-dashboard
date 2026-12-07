@@ -280,8 +280,11 @@ body::after {
 }
 .bar-fill {
   height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--bar-p, 0));
   background: linear-gradient(90deg, var(--amber-dim), var(--amber));
-  transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .bar-fill.green {
   background: linear-gradient(90deg, var(--green-dim), var(--green));
@@ -421,14 +424,16 @@ body::after {
   }
 }
 
-/* 모바일 터치 최적화 - 최소 터치 영역 44x44 */
+/* 모바일 터치 최적화 - 최소 터치 영역 44x44 (WCAG 2.2 / design-17 ⑥) */
 @media (max-width: 640px) {
   button,
   a,
   select,
+  summary,
+  [role="button"],
   input[type="button"],
   input[type="submit"] {
-    min-height: 36px;  /* 접근성 권장 44px, 밀집도 고려 36px */
+    min-height: 44px;
   }
 
   /* 모바일에서 overflow-x 컨테이너에 smooth 스크롤 + 터치 관성 */
@@ -557,17 +562,11 @@ body::after {
   }
 }
 
-/* 모션 감소 선호 (접근성) */
+/* 모션 감소 선호 (접근성) — transform·transition을 남기지 않고 즉시 끝낸다 */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  .pulse-dot,
-  .blink,
-  .ticker-scroll,
-  .scan::after {
     animation: none !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
   }
 }

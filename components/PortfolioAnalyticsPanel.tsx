@@ -51,10 +51,10 @@ export default function PortfolioAnalyticsPanel() {
         </button>
       </div>
 
-      {isLoading && <div className="text-center py-12 text-slate-500">분석 중... (몬테카를로 3000회 + 상관 계산)</div>}
+      {isLoading && <div className="text-center py-12 text-slate-400">분석 중... (몬테카를로 3000회 + 상관 계산)</div>}
       {error && <div className="text-center py-12 text-rose-400">로드 실패</div>}
       {data?.success === false && <div className="text-center py-12 text-rose-400">실패: {data?.error}</div>}
-      {data?.empty && <div className="text-center py-12 text-slate-500">포트폴리오가 비어있습니다</div>}
+      {data?.empty && <div className="text-center py-12 text-slate-400">포트폴리오가 비어있습니다</div>}
 
       {data?.success && !data.empty && (
         <>
@@ -114,7 +114,7 @@ export default function PortfolioAnalyticsPanel() {
                 key={t.id}
                 onClick={() => setTab(t.id as any)}
                 className={`text-xs px-3 py-2 whitespace-nowrap ${
-                  tab === t.id ? "text-blue-400 border-b-2 border-blue-400" : "text-slate-500 hover:text-slate-300"
+                  tab === t.id ? "text-blue-400 border-b-2 border-blue-400" : "text-slate-400 hover:text-slate-300"
                 }`}
               >
                 {t.label}
@@ -135,7 +135,7 @@ export default function PortfolioAnalyticsPanel() {
                           {p.leverage}x
                         </span>
                       )}
-                      <span className="text-[11px] text-slate-500">← {p.underlying}</span>
+                      <span className="text-[11px] text-slate-400">← {p.underlying}</span>
                     </div>
                     <div className="text-right">
                       <div className="text-sm font-bold text-white">{fmtUsd(p.marketValue)}</div>
@@ -146,20 +146,20 @@ export default function PortfolioAnalyticsPanel() {
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-[10px]">
                     <div>
-                      <div className="text-slate-500">비중</div>
+                      <div className="text-slate-400">비중</div>
                       <div className="text-white font-bold">{(p.weight * 100).toFixed(1)}%</div>
                       <div className="h-1 bg-slate-700 rounded-full mt-0.5 overflow-hidden">
                         <div className="h-full bg-blue-500" style={{ width: `${p.weight * 100}%` }} />
                       </div>
                     </div>
                     <div>
-                      <div className="text-slate-500">연환산 변동성</div>
+                      <div className="text-slate-400">연환산 변동성</div>
                       <div className={`font-bold ${p.annualVol > 60 ? "text-rose-400" : p.annualVol > 40 ? "text-amber-400" : "text-emerald-400"}`}>
                         {p.annualVol?.toFixed(1)}%
                       </div>
                     </div>
                     <div>
-                      <div className="text-slate-500">리스크 기여도</div>
+                      <div className="text-slate-400">리스크 기여도</div>
                       <div className={`font-bold ${p.riskContribution > 0.4 ? "text-rose-400" : "text-white"}`}>
                         {(p.riskContribution * 100).toFixed(1)}%
                       </div>
@@ -306,7 +306,7 @@ export default function PortfolioAnalyticsPanel() {
                   <div className="text-2xl font-bold text-rose-400">{(mc.probLoss10 * 100).toFixed(0)}%</div>
                 </div>
               </div>
-              <div className="mt-2 text-[11px] text-slate-500 text-center">
+              <div className="mt-2 text-[11px] text-slate-400 text-center">
                 기대 평가액: <b className="text-white">{fmtUsd(mc.expectedValue)}</b>
                 {" · "}
                 현재 대비 {mc.expectedValue >= mc.currentValue ? "+" : ""}{((mc.expectedValue / mc.currentValue - 1) * 100).toFixed(1)}%
@@ -326,15 +326,15 @@ export default function PortfolioAnalyticsPanel() {
                 <div className="text-xs font-bold text-slate-300 mb-2">현재 상태</div>
                 <div className="grid grid-cols-3 gap-3 text-[11px]">
                   <div>
-                    <div className="text-slate-500">평가액</div>
+                    <div className="text-slate-400">평가액</div>
                     <div className="font-bold text-white text-base">{fmtUsd(port?.totalValue)}</div>
                   </div>
                   <div>
-                    <div className="text-slate-500">연환산 변동성</div>
+                    <div className="text-slate-400">연환산 변동성</div>
                     <div className="font-bold text-rose-400 text-base">{port?.annualVol?.toFixed(1)}%</div>
                   </div>
                   <div>
-                    <div className="text-slate-500">집중도</div>
+                    <div className="text-slate-400">집중도</div>
                     <div className="font-bold text-amber-400 text-base">{(port?.hhi * 100).toFixed(1)}</div>
                   </div>
                 </div>
@@ -355,16 +355,16 @@ export default function PortfolioAnalyticsPanel() {
                   >
                     <div className="flex items-center justify-between mb-2">
                       <div className="text-sm font-bold text-white">{wi.label}</div>
-                      <div className="text-[10px] text-slate-500">매도: {wi.remove.join(", ")}</div>
+                      <div className="text-[10px] text-slate-400">매도: {wi.remove.join(", ")}</div>
                     </div>
                     <div className="grid grid-cols-3 gap-3 text-[11px]">
                       <div>
-                        <div className="text-slate-500">잔존 평가액</div>
+                        <div className="text-slate-400">잔존 평가액</div>
                         <div className="font-bold text-white text-base">{fmtUsd(r.newTotalValue)}</div>
-                        <div className="text-[10px] text-slate-500">현금화 {fmtUsd(port?.totalValue - r.newTotalValue)}</div>
+                        <div className="text-[10px] text-slate-400">현금화 {fmtUsd(port?.totalValue - r.newTotalValue)}</div>
                       </div>
                       <div>
-                        <div className="text-slate-500">연환산 변동성</div>
+                        <div className="text-slate-400">연환산 변동성</div>
                         <div className={`font-bold text-base ${r.annualVol > 40 ? "text-rose-400" : r.annualVol > 25 ? "text-amber-400" : "text-emerald-400"}`}>
                           {r.annualVol.toFixed(1)}%
                         </div>
@@ -373,7 +373,7 @@ export default function PortfolioAnalyticsPanel() {
                         </div>
                       </div>
                       <div>
-                        <div className="text-slate-500">집중도 (HHI)</div>
+                        <div className="text-slate-400">집중도 (HHI)</div>
                         <div className="font-bold text-white text-base">{(r.concentrationHHI * 100).toFixed(1)}</div>
                         <div className={`text-[10px] ${hhiChange < 0 ? "text-emerald-400" : "text-rose-400"}`}>
                           {hhiChange > 0 ? "+" : ""}{(hhiChange * 100).toFixed(1)}
@@ -382,11 +382,11 @@ export default function PortfolioAnalyticsPanel() {
                     </div>
                     <div className="grid grid-cols-2 gap-3 mt-2 pt-2 border-t border-slate-700">
                       <div className="text-[11px]">
-                        <span className="text-slate-500">30일 수익 확률: </span>
+                        <span className="text-slate-400">30일 수익 확률: </span>
                         <b className="text-emerald-400">{(r.monteCarlo.probProfit * 100).toFixed(0)}%</b>
                       </div>
                       <div className="text-[11px]">
-                        <span className="text-slate-500">-10% 손실 확률: </span>
+                        <span className="text-slate-400">-10% 손실 확률: </span>
                         <b className="text-rose-400">{(r.monteCarlo.probLoss10 * 100).toFixed(0)}%</b>
                       </div>
                     </div>
@@ -426,7 +426,7 @@ function StatCard({ label, value, sub, subColor = "slate" }: {
   };
   return (
     <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-3">
-      <div className="text-[10px] text-slate-500 uppercase tracking-wider">{label}</div>
+      <div className="text-[10px] text-slate-400 uppercase tracking-wider">{label}</div>
       <div className="text-lg font-bold text-white mt-0.5">{value}</div>
       {sub && <div className={`text-[10px] mt-0.5 ${colorMap[subColor]}`}>{sub}</div>}
     </div>
@@ -446,7 +446,7 @@ function PctCard({ label, value, current, color, highlight = false }: {
   };
   return (
     <div className={`rounded-lg p-2 border text-center ${colorMap[color]} ${highlight ? "bg-slate-800/80" : "bg-slate-800/30"}`}>
-      <div className="text-[9px] text-slate-500 uppercase">{label}</div>
+      <div className="text-[9px] text-slate-400 uppercase">{label}</div>
       <div className="text-sm font-bold mt-0.5">{fmtUsd(value)}</div>
       <div className="text-[10px] mt-0.5">{pct >= 0 ? "+" : ""}{pct.toFixed(1)}%</div>
     </div>

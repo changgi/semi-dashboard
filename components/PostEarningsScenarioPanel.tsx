@@ -234,14 +234,14 @@ export default function PostEarningsScenarioPanel({ event = DEFAULT_EVENT }: Pro
           <h3 className="text-lg font-bold text-white mt-1">
             {event.companyName} ({event.symbol}) 실적 대응
           </h3>
-          <div className="text-[11px] text-slate-500 mt-1">
+          <div className="text-[11px] text-slate-400 mt-1">
             {event.dateKst} KST · {event.timing === "AMC" ? "장마감후" : "장전"}
             {event.epsConsensus && ` · 컨센 EPS $${event.epsConsensus}`}
             {event.revenueConsensus && ` · 매출 $${event.revenueConsensus}B`}
           </div>
         </div>
         <div className="text-right">
-          <div className="text-[10px] text-slate-500 uppercase tracking-wider">발표까지</div>
+          <div className="text-[10px] text-slate-400 uppercase tracking-wider">발표까지</div>
           <div className="font-mono text-xl font-bold text-amber-400">{remaining}</div>
         </div>
       </div>
@@ -283,7 +283,7 @@ export default function PostEarningsScenarioPanel({ event = DEFAULT_EVENT }: Pro
                 </div>
                 <div className="text-right">
                   <div className={`text-xs font-bold text-${sc.color}-400`}>{sc.stockMove}</div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">{isSelected ? "▲ 선택됨" : "▼ 펼치기"}</div>
+                  <div className="text-[10px] text-slate-400 mt-0.5">{isSelected ? "▲ 선택됨" : "▼ 펼치기"}</div>
                 </div>
               </button>
 
@@ -297,7 +297,7 @@ export default function PostEarningsScenarioPanel({ event = DEFAULT_EVENT }: Pro
                       <ul className="space-y-1">
                         {cat.items.map((item, j) => (
                           <li key={j} className="flex gap-2 text-[12px] text-slate-300">
-                            <span className="text-slate-500">▸</span>
+                            <span className="text-slate-400">▸</span>
                             <span>{item}</span>
                           </li>
                         ))}
@@ -324,7 +324,7 @@ export default function PostEarningsScenarioPanel({ event = DEFAULT_EVENT }: Pro
         <button
           onClick={saveNote}
           disabled={!selected || !note.trim()}
-          className="w-full mt-2 bg-purple-500 hover:bg-purple-400 disabled:bg-slate-700 disabled:text-slate-500 text-white disabled:cursor-not-allowed px-3 py-2 rounded-lg text-xs font-bold"
+          className="w-full mt-2 bg-purple-500 hover:bg-purple-400 disabled:bg-slate-700 disabled:text-slate-400 text-white disabled:cursor-not-allowed px-3 py-2 rounded-lg text-xs font-bold"
         >
           결정 저장
         </button>

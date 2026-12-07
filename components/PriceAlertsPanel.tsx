@@ -239,12 +239,12 @@ function PendingAlertRow({
         <div className="mt-1.5">
           <div className="h-1 bg-[var(--border)] rounded overflow-hidden">
             <div
-              className={`h-full transition-[width] ${
+              className={`h-full w-full origin-left transition-transform duration-300 ${
                 alert.progress > 80 ? "bg-[#ff8844]" :
                 alert.progress > 50 ? "bg-[var(--amber)]" :
                 "bg-[#00aaff]"
               }`}
-              style={{ width: `${alert.progress}%` }}
+              style={{ transform: `scaleX(${Math.min(alert.progress, 100) / 100})` }}
             />
           </div>
           <div className="text-[7px] dim mt-0.5 kr">

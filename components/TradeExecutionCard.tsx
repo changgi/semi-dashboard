@@ -135,7 +135,7 @@ export default function TradeExecutionCard({ orders, deadlineIso = DEFAULT_DEADL
           <h3 className="text-lg font-bold text-white mt-1">{title}</h3>
         </div>
         <div className="text-right">
-          <div className="text-[10px] text-slate-500 uppercase tracking-wider">데드라인까지</div>
+          <div className="text-[10px] text-slate-400 uppercase tracking-wider">데드라인까지</div>
           <div className={`font-mono text-2xl font-bold ${isUrgent ? "text-rose-400 animate-pulse" : "text-amber-400"}`}>
             {remaining}
           </div>
@@ -143,7 +143,7 @@ export default function TradeExecutionCard({ orders, deadlineIso = DEFAULT_DEADL
       </div>
 
       {resolvedOrders.length === 0 ? (
-        <div className="text-center py-8 text-slate-500 text-sm">
+        <div className="text-center py-8 text-slate-400 text-sm">
           현재 긴급 실행 주문이 없습니다
         </div>
       ) : (
@@ -166,26 +166,26 @@ export default function TradeExecutionCard({ orders, deadlineIso = DEFAULT_DEADL
                     </span>
                     <div>
                       <div className="text-lg font-bold text-white">{order.symbol}</div>
-                      <div className="text-[10px] text-slate-500">{order.source}</div>
+                      <div className="text-[10px] text-slate-400">{order.source}</div>
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-[10px] text-slate-500">신뢰도</div>
+                    <div className="text-[10px] text-slate-400">신뢰도</div>
                     <div className="font-bold text-amber-400">{order.confidence}%</div>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 mb-3 text-[11px]">
                   <div>
-                    <div className="text-slate-500 uppercase text-[9px]">수량</div>
+                    <div className="text-slate-400 uppercase text-[9px]">수량</div>
                     <div className="text-white font-bold text-sm">{order.quantity}주</div>
                   </div>
                   <div>
-                    <div className="text-slate-500 uppercase text-[9px]">현재가</div>
+                    <div className="text-slate-400 uppercase text-[9px]">현재가</div>
                     <div className="text-white font-bold text-sm">{fmtUsd(order.currentPrice)}</div>
                   </div>
                   <div>
-                    <div className="text-slate-500 uppercase text-[9px]">예상 체결액</div>
+                    <div className="text-slate-400 uppercase text-[9px]">예상 체결액</div>
                     <div className="text-emerald-400 font-bold text-sm">{fmtUsd(order.estimatedValue)}</div>
                   </div>
                 </div>
@@ -214,7 +214,7 @@ export default function TradeExecutionCard({ orders, deadlineIso = DEFAULT_DEADL
                     <button
                       onClick={() => saveFill(order.symbol)}
                       disabled={!fills[order.symbol]?.price}
-                      className="bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-700 disabled:text-slate-500 text-black disabled:cursor-not-allowed px-3 py-1.5 rounded-lg text-xs font-bold"
+                      className="bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-700 disabled:text-slate-400 text-black disabled:cursor-not-allowed px-3 py-1.5 rounded-lg text-xs font-bold"
                     >
                       ✓ 기록
                     </button>
@@ -230,7 +230,7 @@ export default function TradeExecutionCard({ orders, deadlineIso = DEFAULT_DEADL
                         const today = new Date().toISOString().slice(0, 10);
                         localStorage.setItem(`execution_fills_${today}`, JSON.stringify(updated));
                       }}
-                      className="text-[10px] text-slate-500 hover:text-rose-400"
+                      className="text-[10px] text-slate-400 hover:text-rose-400"
                     >
                       되돌리기
                     </button>
@@ -242,7 +242,7 @@ export default function TradeExecutionCard({ orders, deadlineIso = DEFAULT_DEADL
         </div>
       )}
 
-      <div className="mt-4 pt-3 border-t border-slate-800 text-[10px] text-slate-500 text-center">
+      <div className="mt-4 pt-3 border-t border-slate-800 text-[10px] text-slate-400 text-center">
         데드라인: {new Date(deadlineIso).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" })} KST
       </div>
     </div>

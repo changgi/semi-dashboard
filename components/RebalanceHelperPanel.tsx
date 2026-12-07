@@ -203,7 +203,7 @@ export function RebalanceHelperPanel() {
                       <div className="text-right flex-shrink-0">
                         <div
                           className="text-[10px] px-2 py-1 rounded font-bold kr"
-                          style={{ background: actColor, color: "white" }}
+                          style={{ background: actColor, color: "#111" }}
                         >
                           {actEmoji} {actLabel}
                         </div>

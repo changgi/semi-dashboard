@@ -186,8 +186,8 @@ export function DailyBriefingPanel() {
             </div>
             <div className="w-24 h-2 bg-[var(--border)] rounded overflow-hidden mt-1">
               <div
-                className="h-full transition-[width]"
-                style={{ width: `${exec.confidence}%`, background: exec.actionColor }}
+                className="h-full w-full origin-left transition-transform duration-300"
+                style={{ transform: `scaleX(${Math.min(exec.confidence, 100) / 100})`, background: exec.actionColor }}
               />
             </div>
           </div>

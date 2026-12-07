@@ -138,10 +138,10 @@ export function NewsFeed({ symbol }: { symbol?: string }) {
                     <span className="font-semibold">{src.label}</span>
                   </span>
 
-                  <span className="text-slate-500 font-medium">{rel}</span>
+                  <span className="text-slate-400 font-medium">{rel}</span>
 
                   {kstAbs && (
-                    <span className="text-slate-600 font-mono text-[9px]">
+                    <span className="text-slate-400 font-mono text-[9px]">
                       {kstAbs}
                     </span>
                   )}
@@ -163,7 +163,7 @@ export function NewsFeed({ symbol }: { symbol?: string }) {
                 {/* Keywords row: 🔑 키워드: +boom, +AI boom */}
                 {keywords.length > 0 && (
                   <div className="flex items-center gap-1.5 mt-2 pt-2 border-t border-slate-800 text-[9px]">
-                    <span className="text-slate-600">🔑 키워드</span>
+                    <span className="text-slate-400">🔑 키워드</span>
                     <span className="flex gap-1 flex-wrap">
                       {keywords.map((kw) => (
                         <span

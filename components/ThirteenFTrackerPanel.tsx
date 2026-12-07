@@ -35,7 +35,7 @@ export default function ThirteenFTrackerPanel() {
             🦅 13F Institutional Tracker
           </div>
           <h3 className="text-lg font-bold text-white mt-1">미국 투자 전설 포트폴리오</h3>
-          <div className="text-[11px] text-slate-500 mt-1">
+          <div className="text-[11px] text-slate-400 mt-1">
             SEC EDGAR 직접 연동 · 분기 공시 · 무료 (Whale Insight 미국 대응)
           </div>
         </div>
@@ -58,10 +58,10 @@ export default function ThirteenFTrackerPanel() {
       </div>
 
       {isLoading && (
-        <div className="text-center py-16 text-slate-500">
+        <div className="text-center py-16 text-slate-400">
           <div className="inline-block animate-pulse">🦅</div>
           <div className="text-sm mt-2">12명 전설 투자자 13F 조회 중...</div>
-          <div className="text-[10px] text-slate-600 mt-1">SEC rate limit 10/분 → 최대 20초 소요</div>
+          <div className="text-[10px] text-slate-400 mt-1">SEC rate limit 10/분 → 최대 20초 소요</div>
         </div>
       )}
 
@@ -72,15 +72,15 @@ export default function ThirteenFTrackerPanel() {
           {/* 요약 */}
           <div className="grid grid-cols-3 gap-2 mb-4">
             <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-2 text-center">
-              <div className="text-[10px] text-slate-500">분석된 13F</div>
+              <div className="text-[10px] text-slate-400">분석된 13F</div>
               <div className="text-lg font-bold text-white">{data.filingsAnalyzed}개</div>
             </div>
             <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-2 text-center">
-              <div className="text-[10px] text-slate-500">교차 합의 종목</div>
+              <div className="text-[10px] text-slate-400">교차 합의 종목</div>
               <div className="text-lg font-bold text-emerald-400">{consensus.length}개</div>
             </div>
             <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-2 text-center">
-              <div className="text-[10px] text-slate-500">카일 관심 보유</div>
+              <div className="text-[10px] text-slate-400">카일 관심 보유</div>
               <div className="text-lg font-bold text-amber-400">
                 {ownership.filter((o: any) => o.heldBy.length > 0).length}/{ownership.length}
               </div>
@@ -116,7 +116,7 @@ export default function ThirteenFTrackerPanel() {
                 key={t.id}
                 onClick={() => setTab(t.id as any)}
                 className={`text-xs px-3 py-2 whitespace-nowrap ${
-                  tab === t.id ? "text-blue-400 border-b-2 border-blue-400" : "text-slate-500 hover:text-slate-300"
+                  tab === t.id ? "text-blue-400 border-b-2 border-blue-400" : "text-slate-400 hover:text-slate-300"
                 }`}
               >
                 {t.label}
@@ -131,19 +131,19 @@ export default function ThirteenFTrackerPanel() {
                 <div key={f.investor} className="bg-slate-800/40 border border-slate-700 rounded-lg p-3">
                   <div className="flex justify-between items-center mb-1">
                     <span className="font-bold text-white text-sm">{f.investor}</span>
-                    <span className="text-[10px] text-slate-500">{f.style}</span>
+                    <span className="text-[10px] text-slate-400">{f.style}</span>
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-[11px] text-slate-400">
                     <div>
-                      <span className="text-slate-500">운용 규모: </span>
+                      <span className="text-slate-400">운용 규모: </span>
                       <b className="text-white">${f.totalValueB.toFixed(1)}B</b>
                     </div>
                     <div>
-                      <span className="text-slate-500">보유 종목: </span>
+                      <span className="text-slate-400">보유 종목: </span>
                       <b className="text-white">{f.holdingsCount}개</b>
                     </div>
                     <div>
-                      <span className="text-slate-500">기준일: </span>
+                      <span className="text-slate-400">기준일: </span>
                       <b className="text-white">{f.periodOfReport}</b>
                     </div>
                   </div>
@@ -177,7 +177,7 @@ export default function ThirteenFTrackerPanel() {
                     </span>
                   </div>
                   {o.heldBy.length === 0 ? (
-                    <div className="text-[11px] text-slate-500 italic">
+                    <div className="text-[11px] text-slate-400 italic">
                       조회된 전설 투자자 상위 10 보유 목록에 없음
                     </div>
                   ) : (
@@ -185,7 +185,7 @@ export default function ThirteenFTrackerPanel() {
                       {o.heldBy.map((h: any, i: number) => (
                         <div key={i} className="flex justify-between bg-slate-900/50 rounded px-2 py-1">
                           <span className="text-slate-300">
-                            <span className="text-slate-500 text-[10px]">#{h.rank}</span> {h.investor}
+                            <span className="text-slate-400 text-[10px]">#{h.rank}</span> {h.investor}
                           </span>
                           <span className="text-emerald-400 font-bold">
                             ${(h.value / 1e6).toFixed(0)}M
@@ -209,7 +209,7 @@ export default function ThirteenFTrackerPanel() {
                 <div key={c.name} className="bg-slate-800/40 border border-slate-700 rounded-lg p-2 text-[11px]">
                   <div className="flex justify-between items-center">
                     <div className="flex items-center gap-2">
-                      <span className="text-slate-500 font-mono w-6">#{i + 1}</span>
+                      <span className="text-slate-400 font-mono w-6">#{i + 1}</span>
                       <span className="font-bold text-white text-xs">{c.name}</span>
                     </div>
                     <div className="flex items-center gap-3">
@@ -217,7 +217,7 @@ export default function ThirteenFTrackerPanel() {
                       <span className="text-slate-400">${(c.totalValue / 1e9).toFixed(1)}B</span>
                     </div>
                   </div>
-                  <div className="text-[10px] text-slate-500 mt-1 pl-8">
+                  <div className="text-[10px] text-slate-400 mt-1 pl-8">
                     {c.investors.slice(0, 3).join(" · ")}
                     {c.investors.length > 3 && ` 외 ${c.investors.length - 3}명`}
                   </div>
@@ -233,7 +233,7 @@ export default function ThirteenFTrackerPanel() {
                 <div key={f.investor} className="bg-slate-800/40 border border-slate-700 rounded-xl p-3">
                   <div className="mb-2">
                     <div className="font-bold text-white">{f.investor}</div>
-                    <div className="text-[10px] text-slate-500">
+                    <div className="text-[10px] text-slate-400">
                       {f.style} · 분기 {f.periodOfReport} (공시 {f.filingDate})
                     </div>
                   </div>

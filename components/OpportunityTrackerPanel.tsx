@@ -153,8 +153,8 @@ export function OpportunityTrackerPanel() {
                 </div>
                 <div className="h-1.5 bg-black/40 rounded overflow-hidden">
                   <div
-                    className="h-full transition-[width]"
-                    style={{ width: `${Math.min(perf.winRate, 100)}%`, background: cfg.color }}
+                    className="h-full w-full origin-left transition-transform duration-300"
+                    style={{ transform: `scaleX(${Math.min(perf.winRate, 100) / 100})`, background: cfg.color }}
                   />
                 </div>
               </div>

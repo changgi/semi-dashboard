@@ -111,7 +111,7 @@ export function MorningBriefPanel() {
                 >
                   <div
                     className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold"
-                    style={{ background: color, color: "white" }}
+                    style={{ background: color, color: "#111" }}
                   >
                     {i + 1}
                   </div>

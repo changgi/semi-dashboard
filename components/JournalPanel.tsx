@@ -586,8 +586,8 @@ function TrendTab({ trend }: { trend: Array<{ date: string; value: number; gainP
                 <span className="text-[9px] dim w-20">{(t.date ?? "").slice(5)}</span>
                 <div className="flex-1 h-4 bg-[var(--border)] rounded overflow-hidden relative">
                   <div
-                    className="h-full transition-[width]"
-                    style={{ width: `${barWidth}%`, background: gainColor }}
+                    className="h-full w-full origin-left transition-transform duration-300"
+                    style={{ transform: `scaleX(${Math.min(barWidth, 100) / 100})`, background: gainColor }}
                   />
                 </div>
                 <span className="text-[10px] tick font-bold w-20 text-right">

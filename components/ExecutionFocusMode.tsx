@@ -321,9 +321,9 @@ export function ExecutionFocusMode({ isOpen, onClose }: Props) {
             {/* 진행률 */}
             <div className="h-1.5 bg-black/40 rounded overflow-hidden mb-3">
               <div
-                className="h-full transition-[width]"
+                className="h-full w-full origin-left transition-transform duration-300"
                 style={{
-                  width: `${progress}%`,
+                  transform: `scaleX(${Math.min(progress, 100) / 100})`,
                   background: progress === 100 ? "#00ff88" : "var(--amber)",
                 }}
               />

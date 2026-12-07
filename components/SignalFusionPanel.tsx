@@ -64,7 +64,7 @@ export default function SignalFusionPanel() {
           <h3 className="text-lg font-bold text-white mt-1">
             스마트머니 + 수급 + 카일 전략 융합
           </h3>
-          <div className="text-[11px] text-slate-500 mt-1">
+          <div className="text-[11px] text-slate-400 mt-1">
             Whale Insight (DART) · 세시반 (수급) · 카일 7원칙
           </div>
         </div>
@@ -85,7 +85,7 @@ export default function SignalFusionPanel() {
       )}
 
       {isLoading && (
-        <div className="text-center py-12 text-slate-500">
+        <div className="text-center py-12 text-slate-400">
           3가지 소스 교차 분석 중... (DART + 수급 + 전략)
         </div>
       )}
@@ -94,7 +94,7 @@ export default function SignalFusionPanel() {
         <div className="text-center py-12 text-rose-400">
           실패: {data?.error}
           {!summary?.dartConfigured && (
-            <div className="text-[11px] text-slate-500 mt-3">
+            <div className="text-[11px] text-slate-400 mt-3">
               💡 DART_API_KEY 환경변수 설정 시 한국 종목 스마트머니 점수가 활성화됩니다.
             </div>
           )}
@@ -152,7 +152,7 @@ export default function SignalFusionPanel() {
           {/* 종목 리스트 */}
           <div className="space-y-2">
             {filtered.length === 0 ? (
-              <div className="text-center py-8 text-slate-500 text-sm">
+              <div className="text-center py-8 text-slate-400 text-sm">
                 해당 필터에 맞는 종목이 없습니다
               </div>
             ) : (
@@ -199,7 +199,7 @@ export default function SignalFusionPanel() {
                         <ScoreBar label="💧 수급" value={s.supplyDemandScore} color="cyan" />
                         <ScoreBar label="🎯 전략적합" value={s.strategyFitScore} color="emerald" />
                         <div className="text-right">
-                          <div className="text-slate-500">종합</div>
+                          <div className="text-slate-400">종합</div>
                           <div className={`text-base font-bold ${
                             s.fusedScore >= 70 ? "text-emerald-400" :
                             s.fusedScore >= 50 ? "text-amber-400" : "text-rose-400"
@@ -223,7 +223,7 @@ export default function SignalFusionPanel() {
                             {pc.leverage > 1 && <span className="ml-1 text-rose-400">({pc.leverage}x)</span>}
                           </span>
                         )}
-                        <span className="text-slate-500">
+                        <span className="text-slate-400">
                           {isExpanded ? "▲ 접기" : "▼ 근거 보기"}
                         </span>
                       </div>
@@ -276,7 +276,7 @@ function SummaryCard({ label, value, color }: { label: string; value: number; co
   };
   return (
     <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-2 text-center">
-      <div className="text-[10px] text-slate-500">{label}</div>
+      <div className="text-[10px] text-slate-400">{label}</div>
       <div className={`text-lg font-bold ${colorMap[color]}`}>{value}</div>
     </div>
   );
@@ -290,7 +290,7 @@ function ScoreBar({ label, value, color }: { label: string; value: number; color
   };
   return (
     <div>
-      <div className="text-slate-500 text-[9px]">{label}</div>
+      <div className="text-slate-400 text-[9px]">{label}</div>
       <div className="text-white font-bold text-xs">{value.toFixed(0)}</div>
       <div className="h-1 bg-slate-700 rounded-full overflow-hidden mt-0.5">
         <div className={`h-full ${colorMap[color]}`} style={{ width: `${value}%` }} />
@@ -311,10 +311,10 @@ function ReasoningSection({ title, items, color }: { title: string; items: strin
       <div className={`font-bold mb-1 ${colorMap[color]}`}>{title}</div>
       <ul className="space-y-0.5 text-slate-300 pl-2">
         {items.length === 0 ? (
-          <li className="text-slate-500 italic">- 해당 시그널 없음</li>
+          <li className="text-slate-400 italic">- 해당 시그널 없음</li>
         ) : items.map((item, i) => (
           <li key={i} className="flex gap-1.5">
-            <span className="text-slate-600">▸</span>
+            <span className="text-slate-400">▸</span>
             <span>{item}</span>
           </li>
         ))}

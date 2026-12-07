@@ -77,9 +77,9 @@ export default function RebalancingPanel() {
         ))}
       </div>
 
-      {isLoading && <div className="text-center py-12 text-slate-500">전략 계산 중...</div>}
+      {isLoading && <div className="text-center py-12 text-slate-400">전략 계산 중...</div>}
       {error && <div className="text-center py-12 text-rose-400">로드 실패</div>}
-      {data?.empty && <div className="text-center py-12 text-slate-500">포트폴리오가 비어있습니다</div>}
+      {data?.empty && <div className="text-center py-12 text-slate-400">포트폴리오가 비어있습니다</div>}
       {data?.success === false && <div className="text-center py-12 text-rose-400">실패: {data?.error}</div>}
 
       {data?.success && !data.empty && (
@@ -89,26 +89,26 @@ export default function RebalancingPanel() {
             <div className="text-xs font-bold text-amber-400 mb-3 uppercase tracking-wider">🎯 리밸런싱 효과</div>
             <div className="grid grid-cols-3 gap-3 text-[11px]">
               <div>
-                <div className="text-slate-500">레버리지 비중</div>
+                <div className="text-slate-400">레버리지 비중</div>
                 <div className="flex items-baseline gap-2 mt-1">
                   <span className="text-rose-400 font-bold line-through text-sm">{summary?.currentLeverage}</span>
-                  <span className="text-slate-500">→</span>
+                  <span className="text-slate-400">→</span>
                   <span className="text-emerald-400 font-bold text-base">{summary?.targetLeverage}</span>
                 </div>
                 <div className="text-[10px] text-emerald-400 mt-0.5">↓ {summary?.leverageReduction}</div>
               </div>
               <div>
-                <div className="text-slate-500">최대 집중도</div>
+                <div className="text-slate-400">최대 집중도</div>
                 <div className="flex items-baseline gap-2 mt-1">
                   <span className="text-amber-400 font-bold line-through text-sm">{summary?.currentConcentration}</span>
-                  <span className="text-slate-500">→</span>
+                  <span className="text-slate-400">→</span>
                   <span className="text-emerald-400 font-bold text-base">{summary?.targetConcentration}</span>
                 </div>
               </div>
               <div>
-                <div className="text-slate-500">예상 실행 기간</div>
+                <div className="text-slate-400">예상 실행 기간</div>
                 <div className="text-white font-bold text-base mt-1">{summary?.estimatedExecutionDays}일</div>
-                <div className="text-[10px] text-slate-500 mt-0.5">{summary?.totalActions}개 액션</div>
+                <div className="text-[10px] text-slate-400 mt-0.5">{summary?.totalActions}개 액션</div>
               </div>
             </div>
           </div>
@@ -120,7 +120,7 @@ export default function RebalancingPanel() {
               <ul className="space-y-1 text-[12px] text-slate-300">
                 {rationale.map((r: string, i: number) => (
                   <li key={i} className="flex gap-2">
-                    <span className="text-slate-500">▸</span>
+                    <span className="text-slate-400">▸</span>
                     <span>{r}</span>
                   </li>
                 ))}
@@ -166,7 +166,7 @@ export default function RebalancingPanel() {
                     className={`flex-1 py-2.5 rounded-lg border text-xs font-bold transition ${
                       phase === p
                         ? "bg-amber-500/20 border-amber-500 text-amber-400"
-                        : "bg-slate-800/40 border-slate-700 text-slate-500 hover:border-slate-600"
+                        : "bg-slate-800/40 border-slate-700 text-slate-400 hover:border-slate-600"
                     }`}
                   >
                     <div>Phase {p}</div>
@@ -187,9 +187,9 @@ export default function RebalancingPanel() {
                         현금화 예상: <b className="text-white">{fmtUsd(plan.phase1_sell.totalCash)}</b>
                       </div>
                     </div>
-                    <div className="text-[11px] text-slate-500 mb-3">{plan.phase1_sell.timing}</div>
+                    <div className="text-[11px] text-slate-400 mb-3">{plan.phase1_sell.timing}</div>
                     {plan.phase1_sell.actions.length === 0 ? (
-                      <div className="text-[12px] text-slate-500 text-center py-4">매도할 종목 없음</div>
+                      <div className="text-[12px] text-slate-400 text-center py-4">매도할 종목 없음</div>
                     ) : (
                       <div className="space-y-2">
                         {plan.phase1_sell.actions.map((a: any, i: number) => (
@@ -204,14 +204,14 @@ export default function RebalancingPanel() {
                               </div>
                               <div className="text-right">
                                 <div className="text-sm font-bold text-white">{a.sellShares}주</div>
-                                <div className="text-[10px] text-slate-500">{fmtUsd(a.sellValue)}</div>
+                                <div className="text-[10px] text-slate-400">{fmtUsd(a.sellValue)}</div>
                               </div>
                             </div>
                             <div className="text-[11px] text-slate-400 flex items-center gap-2">
                               <span>{(a.currentWeight * 100).toFixed(1)}%</span>
-                              <span className="text-slate-600">→</span>
+                              <span className="text-slate-400">→</span>
                               <span className="text-emerald-400 font-semibold">{(a.targetWeight * 100).toFixed(1)}%</span>
-                              <span className="text-slate-600">·</span>
+                              <span className="text-slate-400">·</span>
                               <span>{a.reason}</span>
                             </div>
                           </div>
@@ -229,10 +229,10 @@ export default function RebalancingPanel() {
                   <div className="text-lg font-bold text-white mb-1">{plan.phase2_wait.title}</div>
                   <div className="text-sm text-slate-400 mb-3">{plan.phase2_wait.description}</div>
                   <div className="inline-block bg-amber-500/10 border border-amber-500/30 rounded-lg px-4 py-2">
-                    <div className="text-[10px] text-slate-500 uppercase tracking-wider">기간</div>
+                    <div className="text-[10px] text-slate-400 uppercase tracking-wider">기간</div>
                     <div className="text-lg font-bold text-amber-400">{plan.phase2_wait.duration}</div>
                   </div>
-                  <div className="mt-4 text-[11px] text-slate-500 leading-relaxed max-w-md mx-auto">
+                  <div className="mt-4 text-[11px] text-slate-400 leading-relaxed max-w-md mx-auto">
                     매도 체결 확인 · T+1 예수금 · 시장 변동성 체크 후 재진입 타이밍 결정
                   </div>
                   <div className="mt-4 bg-blue-500/5 border border-blue-500/20 rounded-lg p-3 text-[11px] text-left">
@@ -257,9 +257,9 @@ export default function RebalancingPanel() {
                         재투자: <b className="text-white">{fmtUsd(plan.phase3_buy.totalBuy)}</b>
                       </div>
                     </div>
-                    <div className="text-[11px] text-slate-500 mb-3">{plan.phase3_buy.timing}</div>
+                    <div className="text-[11px] text-slate-400 mb-3">{plan.phase3_buy.timing}</div>
                     {plan.phase3_buy.actions.length === 0 ? (
-                      <div className="text-[12px] text-slate-500 text-center py-4">매수할 대상 없음</div>
+                      <div className="text-[12px] text-slate-400 text-center py-4">매수할 대상 없음</div>
                     ) : (
                       <div className="space-y-2">
                         {plan.phase3_buy.actions.map((a: any, i: number) => (
@@ -278,11 +278,11 @@ export default function RebalancingPanel() {
                               </div>
                               <div className="text-right">
                                 <div className="text-sm font-bold text-white">{fmtUsd(a.targetValue)}</div>
-                                <div className="text-[10px] text-slate-500">{(a.targetWeight * 100).toFixed(1)}%</div>
+                                <div className="text-[10px] text-slate-400">{(a.targetWeight * 100).toFixed(1)}%</div>
                               </div>
                             </div>
                             <div className="text-[11px] text-slate-400">{a.description}</div>
-                            <div className="text-[11px] text-slate-500 mt-1">💡 {a.reason}</div>
+                            <div className="text-[11px] text-slate-400 mt-1">💡 {a.reason}</div>
                           </div>
                         ))}
                       </div>

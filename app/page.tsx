@@ -890,15 +890,22 @@ export default function Dashboard() {
       </div>
 
       {/* Footer */}
-      <footer className="border-t border-[var(--border-bright)] px-3 sm:px-6 py-3 flex items-center justify-between text-[8px] sm:text-[10px]">
+      <footer className="border-t border-[var(--border-bright)] px-3 sm:px-6 py-3 min-h-[44px] flex items-center justify-between text-[8px] sm:text-[10px]">
         <div className="flex items-center gap-4 flex-wrap">
           <span className="tick">◢ EOF</span>
           <span className="dim">│</span>
-          <span className="dim">DATA: FINNHUB · 15s POLLING</span>
+          <a
+            href="https://finnhub.io"
+            target="_blank"
+            rel="noopener"
+            className="dim hover:text-[var(--amber)] underline-offset-2 hover:underline"
+          >
+            SOURCE: FINNHUB API
+          </a>
           <span className="dim">│</span>
           <span className="dim">STORE: SUPABASE (SEOUL)</span>
           <span className="dim">│</span>
-          <span className="dim">HOST: VERCEL</span>
+          <span className="dim">HOST: VERCEL · BUILD v8.11</span>
           <span className="dim">│</span>
           <a
             href="https://github.com/changgi/semi-dashboard"
@@ -907,6 +914,15 @@ export default function Dashboard() {
             className="dim hover:text-[var(--amber)] underline-offset-2 hover:underline"
           >
             GITHUB
+          </a>
+          <span className="dim">│</span>
+          <a
+            href="https://github.com/changgi/semi-dashboard#readme"
+            target="_blank"
+            rel="noopener"
+            className="dim hover:text-[var(--amber)] underline-offset-2 hover:underline"
+          >
+            README
           </a>
         </div>
         <div className="flex items-center gap-4">

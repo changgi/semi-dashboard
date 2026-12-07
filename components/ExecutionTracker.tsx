@@ -189,9 +189,9 @@ export function ExecutionTracker() {
         
         <div className="h-2 bg-black/40 rounded overflow-hidden">
           <div
-            className="h-full transition-[width]"
+            className="h-full w-full origin-left transition-transform duration-300"
             style={{
-              width: `${progress}%`,
+              transform: `scaleX(${Math.min(progress, 100) / 100})`,
               background: progress === 100 
                 ? "linear-gradient(90deg, #00ff88, #00dd77)"
                 : "linear-gradient(90deg, var(--amber), var(--amber-bright))",

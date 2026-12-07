@@ -250,7 +250,7 @@ function OrderCard({ order, format, copied, onCopy }: {
             />
             <span
               className="text-[8px] px-1.5 py-0.5 rounded font-bold kr"
-              style={{ background: urg.color, color: "white" }}
+              style={{ background: urg.color, color: "#111" }}
             >
               {urg.label}
             </span>

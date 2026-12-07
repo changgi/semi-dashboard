@@ -33,7 +33,7 @@ export default function TechDivergencePanel() {
             🔀 Tech Divergence Engine
           </div>
           <h3 className="text-lg font-bold text-white mt-1">IT 업종 승자·패자 분화</h3>
-          <div className="text-[11px] text-slate-500 mt-1">
+          <div className="text-[11px] text-slate-400 mt-1">
             대니얼유 관점 · AI 슈퍼사이클 내 분화 정량 분석
           </div>
         </div>
@@ -53,7 +53,7 @@ export default function TechDivergencePanel() {
         </div>
       </div>
 
-      {isLoading && <div className="text-center py-12 text-slate-500">승자/패자 분화 계산 중...</div>}
+      {isLoading && <div className="text-center py-12 text-slate-400">승자/패자 분화 계산 중...</div>}
       {error && <div className="text-center py-12 text-rose-400">로드 실패</div>}
 
       {data?.success && (
@@ -91,7 +91,7 @@ export default function TechDivergencePanel() {
 
               {/* 각 포지션 */}
               <div className="mt-3 pt-3 border-t border-slate-700">
-                <div className="text-[10px] text-slate-500 mb-2">각 포지션 분류:</div>
+                <div className="text-[10px] text-slate-400 mb-2">각 포지션 분류:</div>
                 <div className="space-y-1 text-[11px]">
                   {kyleExposure.details.map((d: any) => {
                     const categoryLabel =
@@ -103,12 +103,12 @@ export default function TechDivergencePanel() {
                       d.category === "ai_infra" ? "text-emerald-400" :
                       d.category === "ai_app" ? "text-rose-400" :
                       d.category === "hyperscaler" ? "text-blue-400" :
-                      "text-slate-500";
+                      "text-slate-400";
                     return (
                       <div key={d.symbol} className="flex justify-between items-center py-1 border-b border-slate-800 last:border-0">
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-white w-14">{d.symbol}</span>
-                          <span className="text-slate-500 text-[10px]">←{d.underlying}</span>
+                          <span className="text-slate-400 text-[10px]">←{d.underlying}</span>
                         </div>
                         <div className="flex items-center gap-3">
                           <span className={categoryColor}>{categoryLabel}</span>
@@ -173,7 +173,7 @@ export default function TechDivergencePanel() {
                 🚀 승자 그룹 ({winners.length})
               </div>
               {winners.length === 0 ? (
-                <div className="text-slate-500 text-[12px] italic">조건 충족 종목 없음</div>
+                <div className="text-slate-400 text-[12px] italic">조건 충족 종목 없음</div>
               ) : (
                 <div className="space-y-1.5">
                   {winners.map((w: any) => (
@@ -181,7 +181,7 @@ export default function TechDivergencePanel() {
                       <div className="flex justify-between items-center">
                         <div>
                           <span className="font-bold text-white">{w.symbol}</span>
-                          <span className="text-slate-500 ml-2">{w.name}</span>
+                          <span className="text-slate-400 ml-2">{w.name}</span>
                         </div>
                         <span className="text-[9px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded">
                           52w {w.pos52w.toFixed(0)}%
@@ -207,7 +207,7 @@ export default function TechDivergencePanel() {
                 ⚠ 패자 그룹 ({losers.length})
               </div>
               {losers.length === 0 ? (
-                <div className="text-slate-500 text-[12px] italic">조건 충족 종목 없음</div>
+                <div className="text-slate-400 text-[12px] italic">조건 충족 종목 없음</div>
               ) : (
                 <div className="space-y-1.5">
                   {losers.map((l: any) => (
@@ -215,7 +215,7 @@ export default function TechDivergencePanel() {
                       <div className="flex justify-between items-center">
                         <div>
                           <span className="font-bold text-white">{l.symbol}</span>
-                          <span className="text-slate-500 ml-2">{l.name}</span>
+                          <span className="text-slate-400 ml-2">{l.name}</span>
                         </div>
                         <span className="text-[9px] bg-rose-500/20 text-rose-400 px-1.5 py-0.5 rounded">
                           52w {l.pos52w.toFixed(0)}%
@@ -283,7 +283,7 @@ function ExposureCard({ label, pct, color, good }: { label: string; pct: number;
     <div className={`bg-slate-900/50 border rounded-lg p-2 ${
       isWarning ? "border-rose-500" : isLowGood ? "border-amber-500" : "border-slate-700"
     }`}>
-      <div className="text-[9px] text-slate-500">{label}</div>
+      <div className="text-[9px] text-slate-400">{label}</div>
       <div className={`text-lg font-bold ${colorMap[color]}`}>{pct.toFixed(0)}%</div>
       <div className="h-1 bg-slate-700 rounded-full mt-1 overflow-hidden">
         <div className={`h-full ${bgMap[color]}`} style={{ width: `${Math.min(100, pct)}%` }} />

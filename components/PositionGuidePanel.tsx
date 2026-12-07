@@ -188,7 +188,7 @@ function UrgencyBadge({ count, label, color }: { count: number; label: string; c
   return (
     <div
       className="flex items-center gap-1.5 px-2 py-1 rounded"
-      style={{ background: color, color: "white" }}
+      style={{ background: color, color: "#111" }}
     >
       <span className="text-[11px] font-bold">{count}</span>
       <span className="text-[9px] kr">{label}</span>
@@ -240,7 +240,7 @@ function GuideCard({ guide: g, index }: { guide: Guide; index: number }) {
         {/* 우선순위 번호 */}
         <div
           className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-[14px] flex-shrink-0"
-          style={{ background: urgency.color, color: "white" }}
+          style={{ background: urgency.color, color: "#111" }}
         >
           {index}
         </div>
@@ -252,7 +252,7 @@ function GuideCard({ guide: g, index }: { guide: Guide; index: number }) {
             <span className="text-[12px] font-bold kr">{g.title}</span>
             <span
               className="text-[8px] px-1.5 py-0.5 rounded font-bold kr"
-              style={{ background: urgency.color, color: "white" }}
+              style={{ background: urgency.color, color: "#111" }}
             >
               {urgency.emoji} {urgency.label}
             </span>

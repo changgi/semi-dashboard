@@ -38,7 +38,7 @@ export default function OrclInflectionPanel() {
             🎯 ORCL Inflection Tracker
           </div>
           <h3 className="text-lg font-bold text-white mt-1">ORCL 변곡점 검증 엔진</h3>
-          <div className="text-[11px] text-slate-500 mt-1">
+          <div className="text-[11px] text-slate-400 mt-1">
             카일 테제 검증 · Bull/Bear 동등 추적 · 시계열 누적
           </div>
         </div>
@@ -65,13 +65,13 @@ export default function OrclInflectionPanel() {
       )}
 
       {isLoading && (
-        <div className="text-center py-12 text-slate-500">테제 검증 중...</div>
+        <div className="text-center py-12 text-slate-400">테제 검증 중...</div>
       )}
       {error && <div className="text-center py-12 text-rose-400">로드 실패</div>}
       {data?.success === false && (
         <div className="text-center py-8 text-amber-400 text-[12px]">
           ⚠️ {data.error}
-          <div className="text-slate-500 text-[11px] mt-2">
+          <div className="text-slate-400 text-[11px] mt-2">
             먼저 Supabase에 마이그레이션을 적용해주세요:
             <br /><code className="text-slate-300">migrations/2026-04-24-orcl-thesis-tracker.sql</code>
           </div>
@@ -85,12 +85,12 @@ export default function OrclInflectionPanel() {
             <div className="bg-emerald-500/10 border border-emerald-500/40 rounded-xl p-3 text-center">
               <div className="text-[10px] text-emerald-300 uppercase font-bold">Bull Score</div>
               <div className="text-3xl font-bold text-emerald-400 mt-1">{scores.bull.toFixed(0)}</div>
-              <div className="text-[9px] text-slate-500">/ 100</div>
+              <div className="text-[9px] text-slate-400">/ 100</div>
             </div>
             <div className="bg-rose-500/10 border border-rose-500/40 rounded-xl p-3 text-center">
               <div className="text-[10px] text-rose-300 uppercase font-bold">Bear Score</div>
               <div className="text-3xl font-bold text-rose-400 mt-1">{scores.bear.toFixed(0)}</div>
-              <div className="text-[9px] text-slate-500">/ 100</div>
+              <div className="text-[9px] text-slate-400">/ 100</div>
             </div>
             <div className={`border rounded-xl p-3 text-center ${
               scores.net >= 15 ? "bg-emerald-500/10 border-emerald-500/40" :
@@ -105,7 +105,7 @@ export default function OrclInflectionPanel() {
               }`}>
                 {scores.net >= 0 ? "+" : ""}{scores.net.toFixed(0)}
               </div>
-              <div className="text-[9px] text-slate-500">Bull − Bear</div>
+              <div className="text-[9px] text-slate-400">Bull − Bear</div>
             </div>
           </div>
 
@@ -118,7 +118,7 @@ export default function OrclInflectionPanel() {
             }`}>
               <div className="text-sm font-bold text-white mb-1">{judgment.verdict}</div>
               <div className="text-[12px] text-slate-300">{judgment.recommendation}</div>
-              <div className="text-[10px] text-slate-500 mt-1">신뢰도: {judgment.confidence}</div>
+              <div className="text-[10px] text-slate-400 mt-1">신뢰도: {judgment.confidence}</div>
             </div>
           )}
 
@@ -135,7 +135,7 @@ export default function OrclInflectionPanel() {
                 key={t.id}
                 onClick={() => setTab(t.id as any)}
                 className={`text-xs px-3 py-2 whitespace-nowrap ${
-                  tab === t.id ? "text-blue-400 border-b-2 border-blue-400" : "text-slate-500 hover:text-slate-300"
+                  tab === t.id ? "text-blue-400 border-b-2 border-blue-400" : "text-slate-400 hover:text-slate-300"
                 }`}
               >
                 {t.label}
@@ -171,7 +171,7 @@ export default function OrclInflectionPanel() {
           {tab === "bull" && (
             <div className="space-y-2">
               {bullSignals.length === 0 ? (
-                <div className="text-slate-500 text-[12px] text-center py-6">현재 활성화된 Bull 시그널 없음</div>
+                <div className="text-slate-400 text-[12px] text-center py-6">현재 활성화된 Bull 시그널 없음</div>
               ) : bullSignals.map((s: any) => (
                 <div key={s.key} className="bg-emerald-500/5 border border-emerald-500/30 rounded-lg p-3">
                   <div className="flex justify-between items-start">
@@ -190,7 +190,7 @@ export default function OrclInflectionPanel() {
           {tab === "bear" && (
             <div className="space-y-2">
               {bearSignals.length === 0 ? (
-                <div className="text-slate-500 text-[12px] text-center py-6">현재 활성화된 Bear 시그널 없음</div>
+                <div className="text-slate-400 text-[12px] text-center py-6">현재 활성화된 Bear 시그널 없음</div>
               ) : bearSignals.map((s: any) => (
                 <div key={s.key} className="bg-rose-500/5 border border-rose-500/30 rounded-lg p-3">
                   <div className="flex justify-between items-start">
@@ -213,7 +213,7 @@ export default function OrclInflectionPanel() {
               </div>
               <div className="h-56 bg-slate-800/30 rounded-xl p-2">
                 {history.length < 2 ? (
-                  <div className="flex items-center justify-center h-full text-slate-500 text-[11px]">
+                  <div className="flex items-center justify-center h-full text-slate-400 text-[11px]">
                     데이터 누적 중... (1주 이상 후 의미 있음)
                   </div>
                 ) : (
@@ -304,7 +304,7 @@ export default function OrclInflectionPanel() {
           </div>
 
           {data?.philosophy && (
-            <div className="mt-3 text-[10px] text-slate-600 italic text-center">
+            <div className="mt-3 text-[10px] text-slate-400 italic text-center">
               "{data.philosophy.moto}"
               <br />
               <span className="text-slate-700">{data.philosophy.usage}</span>
@@ -322,7 +322,7 @@ function StageBar({ label, value, color, weight }: { label: string; value: numbe
     <div>
       <div className="flex justify-between text-[11px] mb-0.5">
         <span className="text-slate-400">{label}</span>
-        <span className="text-white font-bold">{value.toFixed(0)} <span className="text-slate-500 text-[9px]">({weight})</span></span>
+        <span className="text-white font-bold">{value.toFixed(0)} <span className="text-slate-400 text-[9px]">({weight})</span></span>
       </div>
       <div className="h-1.5 bg-slate-800 rounded-full overflow-hidden">
         <div className={`h-full ${bgClass}`} style={{ width: `${value}%` }} />

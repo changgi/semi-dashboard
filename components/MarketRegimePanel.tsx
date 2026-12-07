@@ -37,7 +37,7 @@ export default function MarketRegimePanel() {
         </button>
       </div>
 
-      {isLoading && <div className="text-center py-12 text-slate-500">시황 분석 중...</div>}
+      {isLoading && <div className="text-center py-12 text-slate-400">시황 분석 중...</div>}
       {error && <div className="text-center py-12 text-rose-400">로드 실패</div>}
       {data?.success === false && <div className="text-center py-12 text-rose-400">실패: {data?.error}</div>}
 
@@ -52,10 +52,10 @@ export default function MarketRegimePanel() {
                   <div className="text-xs uppercase tracking-wider text-slate-400">현재 국면</div>
                   <div className="text-xl font-bold text-white mt-0.5">{info.label}</div>
                   <div className="text-[12px] text-slate-400 mt-1">{info.desc}</div>
-                  <div className="text-[11px] text-slate-500 mt-2 italic">{data.headline}</div>
+                  <div className="text-[11px] text-slate-400 mt-2 italic">{data.headline}</div>
                 </div>
                 <div className="text-right">
-                  <div className="text-[10px] text-slate-500">점수</div>
+                  <div className="text-[10px] text-slate-400">점수</div>
                   <div className={`font-bold text-lg ${data.regimeScore >= 3 ? "text-emerald-400" : data.regimeScore <= -3 ? "text-rose-400" : "text-amber-400"}`}>
                     {data.regimeScore > 0 ? "+" : ""}{data.regimeScore}
                   </div>
@@ -85,11 +85,11 @@ export default function MarketRegimePanel() {
                     <div className="text-sm font-bold text-white mt-1">
                       {idx.price != null ? idx.price.toFixed(2) : "-"}
                     </div>
-                    <div className={`text-[11px] font-semibold ${change > 0 ? "text-emerald-400" : change < 0 ? "text-rose-400" : "text-slate-500"}`}>
+                    <div className={`text-[11px] font-semibold ${change > 0 ? "text-emerald-400" : change < 0 ? "text-rose-400" : "text-slate-400"}`}>
                       {change != null ? `${change >= 0 ? "+" : ""}${change.toFixed(2)}%` : "-"}
                     </div>
                     {idx.ret20d != null && (
-                      <div className="text-[10px] text-slate-500 mt-0.5">20d {idx.ret20d >= 0 ? "+" : ""}{idx.ret20d.toFixed(1)}%</div>
+                      <div className="text-[10px] text-slate-400 mt-0.5">20d {idx.ret20d >= 0 ? "+" : ""}{idx.ret20d.toFixed(1)}%</div>
                     )}
                   </div>
                 );
@@ -103,7 +103,7 @@ export default function MarketRegimePanel() {
             <ul className="space-y-1 text-[12px] text-slate-300">
               {data.regimeReasons?.map((r: string, i: number) => (
                 <li key={i} className="flex gap-2">
-                  <span className="text-slate-500">▸</span>
+                  <span className="text-slate-400">▸</span>
                   <span>{r}</span>
                 </li>
               ))}
@@ -124,7 +124,7 @@ export default function MarketRegimePanel() {
                     <div className={`font-bold ${s.ret20d > 0 ? "text-emerald-400" : "text-rose-400"}`}>
                       {s.ret20d != null ? `${s.ret20d >= 0 ? "+" : ""}${s.ret20d.toFixed(1)}%` : "-"}
                     </div>
-                    <div className="text-[10px] text-slate-500">20d</div>
+                    <div className="text-[10px] text-slate-400">20d</div>
                   </div>
                 </div>
               ))}
@@ -141,7 +141,7 @@ export default function MarketRegimePanel() {
                     <div className={`font-bold ${s.ret20d > 0 ? "text-emerald-400" : "text-rose-400"}`}>
                       {s.ret20d != null ? `${s.ret20d >= 0 ? "+" : ""}${s.ret20d.toFixed(1)}%` : "-"}
                     </div>
-                    <div className="text-[10px] text-slate-500">20d</div>
+                    <div className="text-[10px] text-slate-400">20d</div>
                   </div>
                 </div>
               ))}
@@ -188,13 +188,13 @@ export default function MarketRegimePanel() {
                     <div>
                       <span className="font-bold text-white">{p.symbol}</span>
                       {p.leverage > 1 && <span className="ml-1.5 bg-rose-500/20 text-rose-400 px-1 py-0.5 rounded text-[9px]">{p.leverage}x</span>}
-                      <span className="text-slate-500 ml-2">←{p.underlying}</span>
+                      <span className="text-slate-400 ml-2">←{p.underlying}</span>
                     </div>
                     <div className="text-right">
                       <div className={`font-bold ${p.leveragedImpact > 0 ? "text-emerald-400" : p.leveragedImpact < 0 ? "text-rose-400" : "text-slate-400"}`}>
                         {p.leveragedImpact != null ? `${p.leveragedImpact >= 0 ? "+" : ""}${p.leveragedImpact.toFixed(2)}%` : "-"}
                       </div>
-                      <div className="text-[9px] text-slate-500">기초 {p.underlyingChange != null ? `${p.underlyingChange >= 0 ? "+" : ""}${p.underlyingChange.toFixed(2)}%` : "-"}</div>
+                      <div className="text-[9px] text-slate-400">기초 {p.underlyingChange != null ? `${p.underlyingChange >= 0 ? "+" : ""}${p.underlyingChange.toFixed(2)}%` : "-"}</div>
                     </div>
                   </div>
                 ))}

@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import type { DashboardRow } from "@/lib/types";
 import { fmtPct, fmtPrice } from "@/lib/format";
 
@@ -27,7 +28,7 @@ export function ChangeRanking({ rows }: { rows: DashboardRow[] }) {
               <div className="bar-track flex-1">
                 <div
                   className={`bar-fill ${up ? "green" : "red"}`}
-                  style={{ width: `${width}%` }}
+                  style={{ "--bar-p": Math.min(width, 100) / 100 } as CSSProperties}
                 />
               </div>
               <span className={`w-20 text-right font-bold ${up ? "up" : "down"}`}>

@@ -218,8 +218,8 @@ function OverviewTab({ data }: { data: DiagnosisData }) {
                 </div>
                 <div className="h-2 bg-black/40 rounded overflow-hidden">
                   <div
-                    className="h-full transition-[width]"
-                    style={{ width: `${Math.min(c.pct, 100)}%`, background: barColor }}
+                    className="h-full w-full origin-left transition-transform duration-300"
+                    style={{ transform: `scaleX(${Math.min(c.pct, 100) / 100})`, background: barColor }}
                   />
                 </div>
               </div>

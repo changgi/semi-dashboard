@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import type { DashboardRow } from "@/lib/types";
 import { SEGMENTS, type Segment } from "@/lib/types";
 import { fmtPct } from "@/lib/format";
@@ -38,7 +39,7 @@ export function SegmentStats({ rows }: { rows: DashboardRow[] }) {
               <div className="flex-1 bar-track">
                 <div
                   className={`bar-fill ${up ? "green" : "red"}`}
-                  style={{ width: `${Math.min(100, Math.abs(s.avg) * 20)}%` }}
+                  style={{ "--bar-p": Math.min(100, Math.abs(s.avg) * 20) / 100 } as CSSProperties}
                 />
               </div>
               <span className={`w-16 text-right font-bold ${up ? "up" : "down"}`}>

@@ -106,7 +106,7 @@ export default function DeepAnalysisPanel({ initialSymbol = "ORCL" }: Props) {
       </div>
 
       {/* 로딩/에러 */}
-      {isLoading && <div className="text-center py-12 text-slate-500">분석 중...</div>}
+      {isLoading && <div className="text-center py-12 text-slate-400">분석 중...</div>}
       {error && <div className="text-center py-12 text-rose-400">로드 실패</div>}
       {data?.success === false && <div className="text-center py-12 text-rose-400">분석 실패: {data?.error}</div>}
 
@@ -115,12 +115,12 @@ export default function DeepAnalysisPanel({ initialSymbol = "ORCL" }: Props) {
         <>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
             <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-3">
-              <div className="text-[10px] text-slate-500 uppercase tracking-wider">현재가</div>
+              <div className="text-[10px] text-slate-400 uppercase tracking-wider">현재가</div>
               <div className="text-xl font-bold text-white">{fmtUsd(data.price)}</div>
-              <div className="text-[11px] text-slate-500 mt-1">{data.asOf}</div>
+              <div className="text-[11px] text-slate-400 mt-1">{data.asOf}</div>
             </div>
             <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-3">
-              <div className="text-[10px] text-slate-500 uppercase tracking-wider">추세</div>
+              <div className="text-[10px] text-slate-400 uppercase tracking-wider">추세</div>
               <div className={`text-sm font-bold mt-1 ${
                 tech?.trend === "uptrend" ? "text-emerald-400" :
                 tech?.trend === "downtrend" ? "text-rose-400" : "text-amber-400"
@@ -132,7 +132,7 @@ export default function DeepAnalysisPanel({ initialSymbol = "ORCL" }: Props) {
               </div>
             </div>
             <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-3">
-              <div className="text-[10px] text-slate-500 uppercase tracking-wider">52주 위치</div>
+              <div className="text-[10px] text-slate-400 uppercase tracking-wider">52주 위치</div>
               <div className="text-sm font-bold text-white mt-1">
                 {(tech?.week52Position * 100).toFixed(0)}%
               </div>
@@ -173,7 +173,7 @@ export default function DeepAnalysisPanel({ initialSymbol = "ORCL" }: Props) {
                 key={t.id}
                 onClick={() => setTab(t.id as any)}
                 className={`text-xs px-3 py-2 whitespace-nowrap ${
-                  tab === t.id ? "text-blue-400 border-b-2 border-blue-400" : "text-slate-500 hover:text-slate-300"
+                  tab === t.id ? "text-blue-400 border-b-2 border-blue-400" : "text-slate-400 hover:text-slate-300"
                 }`}
               >
                 {t.label}
@@ -347,7 +347,7 @@ function Metric({ label, value, color = "slate" }: { label: string; value?: stri
   };
   return (
     <div className="bg-slate-800/40 border border-slate-700/50 rounded-lg p-2">
-      <div className="text-[9px] text-slate-500 uppercase">{label}</div>
+      <div className="text-[9px] text-slate-400 uppercase">{label}</div>
       <div className={`font-bold ${colorMap[color]}`}>{value ?? "-"}</div>
     </div>
   );
@@ -363,7 +363,7 @@ function DiagnosisGroup({ title, items, color }: { title: string; items: string[
     <div className={`rounded-xl border p-3 ${colorMap[color]}`}>
       <div className="font-bold text-xs uppercase tracking-wider mb-2">{title} · {items.length}</div>
       {items.length === 0 ? (
-        <div className="text-slate-500 text-xs italic">해당 없음</div>
+        <div className="text-slate-400 text-xs italic">해당 없음</div>
       ) : (
         <ul className="space-y-1.5 text-slate-300">
           {items.map((s, i) => (
@@ -390,7 +390,7 @@ function ReasoningGroup({ title, items, color }: { title: string; items: string[
       <div className="font-bold text-xs uppercase tracking-wider mb-2">{title}</div>
       <ul className="space-y-1.5 text-slate-300">
         {items.length === 0 ? (
-          <li className="text-slate-500 italic">해당 없음</li>
+          <li className="text-slate-400 italic">해당 없음</li>
         ) : items.map((s, i) => (
           <li key={i} className="flex gap-2">
             <span className="opacity-60">→</span>
@@ -423,7 +423,7 @@ function ForecastCard({ label, data, price, highlight = false }: { label: string
           <span className="font-bold text-white">${data.bear.price} <span className="text-rose-400 text-[10px]">{data.bear.pct}%</span></span>
         </div>
         <div className="pt-2 border-t border-slate-700 mt-2">
-          <div className="text-[10px] text-slate-500">기대수익률</div>
+          <div className="text-[10px] text-slate-400">기대수익률</div>
           <div className={`font-bold text-sm ${data.expectedPct >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
             {data.expectedPct >= 0 ? "+" : ""}{data.expectedPct}%
           </div>

@@ -48,7 +48,7 @@ export default function EarningsRealityCheckPanel() {
             🔍 Earnings Reality Check
           </div>
           <h3 className="text-lg font-bold text-white mt-1">실적 발표 사후 자동 검증</h3>
-          <div className="text-[11px] text-slate-500 mt-1">
+          <div className="text-[11px] text-slate-400 mt-1">
             사전 시나리오 vs 실제 결과 · 학습 인사이트 자동 추출
           </div>
         </div>
@@ -69,7 +69,7 @@ export default function EarningsRealityCheckPanel() {
       )}
 
       {isLoading && (
-        <div className="text-center py-12 text-slate-500">
+        <div className="text-center py-12 text-slate-400">
           최근 실적 대조 중...
         </div>
       )}
@@ -77,7 +77,7 @@ export default function EarningsRealityCheckPanel() {
       {error && <div className="text-center py-12 text-rose-400">로드 실패</div>}
 
       {data?.empty && (
-        <div className="text-center py-12 text-slate-500 text-sm">
+        <div className="text-center py-12 text-slate-400 text-sm">
           📊 {data.message}
         </div>
       )}
@@ -128,7 +128,7 @@ export default function EarningsRealityCheckPanel() {
                         {a.event.companyName}
                       </span>
                     </div>
-                    <div className="text-[11px] text-slate-500 mt-1">
+                    <div className="text-[11px] text-slate-400 mt-1">
                       실적일: {a.event.earningsDate} · {a.event.timing}
                     </div>
                   </div>
@@ -136,7 +136,7 @@ export default function EarningsRealityCheckPanel() {
                     <div className={`text-xs font-bold px-2 py-0.5 rounded bg-${scenarioColor[a.scenario.id]}-500 text-white`}>
                       {a.scenario.label}
                     </div>
-                    <div className="text-[10px] text-slate-500 mt-1">
+                    <div className="text-[10px] text-slate-400 mt-1">
                       시나리오 자동 분류
                     </div>
                   </div>
@@ -145,11 +145,11 @@ export default function EarningsRealityCheckPanel() {
                 {/* 가격 변동 */}
                 <div className="bg-slate-900/50 rounded-lg p-3 mb-3 grid grid-cols-3 gap-2 text-[11px]">
                   <div>
-                    <div className="text-slate-500 text-[10px]">발표 직전</div>
+                    <div className="text-slate-400 text-[10px]">발표 직전</div>
                     <div className="text-white font-bold">${a.preEarningsPrice.toFixed(2)}</div>
                   </div>
                   <div>
-                    <div className="text-slate-500 text-[10px]">발표 직후</div>
+                    <div className="text-slate-400 text-[10px]">발표 직후</div>
                     <div className="text-white font-bold">
                       ${a.postEarningsPrice.toFixed(2)}
                       <span className={`ml-1 text-[10px] ${a.underlyingImmediateChangePct >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
@@ -158,7 +158,7 @@ export default function EarningsRealityCheckPanel() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-slate-500 text-[10px]">현재가</div>
+                    <div className="text-slate-400 text-[10px]">현재가</div>
                     <div className="text-white font-bold">
                       ${a.currentPrice.toFixed(2)}
                       <span className={`ml-1 text-[10px] ${a.underlyingTotalChangePct >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
@@ -184,7 +184,7 @@ export default function EarningsRealityCheckPanel() {
                                 {k.leverage}x
                               </span>
                             )}
-                            <span className="text-slate-500 ml-2 text-[10px]">
+                            <span className="text-slate-400 ml-2 text-[10px]">
                               {k.shares}주 @ ${k.avgCost.toFixed(2)}
                             </span>
                           </div>
@@ -193,7 +193,7 @@ export default function EarningsRealityCheckPanel() {
                               추정 {k.estimatedImmediateChangePct >= 0 ? "+" : ""}
                               {k.estimatedImmediateChangePct.toFixed(1)}%
                             </div>
-                            <div className="text-[9px] text-slate-500">
+                            <div className="text-[9px] text-slate-400">
                               현재 {k.unrealizedPnlPct >= 0 ? "+" : ""}{k.unrealizedPnlPct.toFixed(1)}%
                             </div>
                           </div>
@@ -212,7 +212,7 @@ export default function EarningsRealityCheckPanel() {
                     <ul className="space-y-0.5 text-[11px] text-slate-300 pl-2">
                       {a.recommendedActions.map((act: string, i: number) => (
                         <li key={i} className="flex gap-1.5">
-                          <span className="text-slate-500">▸</span>
+                          <span className="text-slate-400">▸</span>
                           <span>{act}</span>
                         </li>
                       ))}
@@ -229,7 +229,7 @@ export default function EarningsRealityCheckPanel() {
                     <ul className="space-y-0.5 text-[11px] text-slate-300 pl-2">
                       {a.learnings.map((l: string, i: number) => (
                         <li key={i} className="flex gap-1.5">
-                          <span className="text-slate-500">💡</span>
+                          <span className="text-slate-400">💡</span>
                           <span>{l}</span>
                         </li>
                       ))}
@@ -263,9 +263,9 @@ function SummaryCard({
   };
   return (
     <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-2">
-      <div className="text-[10px] text-slate-500">{label}</div>
+      <div className="text-[10px] text-slate-400">{label}</div>
       <div className={`text-base font-bold ${colorMap[color]}`}>{value}</div>
-      {sub && <div className="text-[10px] text-slate-500">{sub}</div>}
+      {sub && <div className="text-[10px] text-slate-400">{sub}</div>}
     </div>
   );
 }

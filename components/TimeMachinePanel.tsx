@@ -155,7 +155,7 @@ function SimilarCard({ period, rank }: { period: SimilarPeriod; rank: number }) 
             <span className="text-[9px] dim kr">({period.daysAgo}일 전)</span>
             <span
               className="text-[8px] px-1.5 py-0.5 rounded font-bold"
-              style={{ background: simColor, color: "white" }}
+              style={{ background: simColor, color: "#111" }}
             >
               유사도 {simPct}%
             </span>
