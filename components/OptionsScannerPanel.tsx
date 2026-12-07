@@ -49,7 +49,7 @@ const sentimentMeta: Record<ScanSymbol["sentiment"], { label: string; color: str
   bullish:        { label: "매수",   color: "text-[#66dd88]", emoji: "📈" },
   neutral:        { label: "중립",   color: "dim",            emoji: "⚖️" },
   bearish:        { label: "매도",   color: "text-[#ff8888]", emoji: "📉" },
-  strong_bearish: { label: "강매도", color: "text-[#ff3860]", emoji: "🔻" },
+  strong_bearish: { label: "강매도", color: "text-[#ff5c7d]", emoji: "🔻" },
 };
 
 export function OptionsScannerPanel() {
@@ -146,7 +146,7 @@ export function OptionsScannerPanel() {
             {/* 약세 종목 */}
             {data.highlights.mostBearish.length > 0 && (
               <div className="border border-[#ff3860]/30 bg-[rgba(255,56,96,0.03)] rounded p-2">
-                <div className="text-[10px] font-bold text-[#ff3860] mb-2 kr">
+                <div className="text-[10px] font-bold text-[#ff5c7d] mb-2 kr">
                   🔻 옵션 시장 약세 신호 (풋/콜 &gt; 1.0)
                 </div>
                 <div className="space-y-1.5">

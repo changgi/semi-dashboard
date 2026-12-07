@@ -278,7 +278,7 @@ export function PortfolioCRUDPanel() {
                     </button>
                     <button
                       onClick={() => handleDelete(h.id, h.symbol)}
-                      className="text-[9px] px-2 py-1 border border-[#ff3860]/40 text-[#ff3860] rounded kr hover:bg-[rgba(255,56,96,0.1)]"
+                      className="text-[9px] px-2 py-1 border border-[#ff3860]/40 text-[#ff5c7d] rounded kr hover:bg-[rgba(255,56,96,0.1)]"
                     >
                       🗑️ 삭제
                     </button>

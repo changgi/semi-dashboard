@@ -133,7 +133,7 @@ export function AlertFeedPanel() {
           onClick={() => setSeverityFilter("critical")}
         >
           <div className="text-[9px] dim kr">🔴 긴급</div>
-          <div className="text-[18px] font-bold text-[#ff3860]">{criticalCount}</div>
+          <div className="text-[18px] font-bold text-[#ff5c7d]">{criticalCount}</div>
           <div className="text-[8px] dim kr">Critical</div>
         </div>
         <div

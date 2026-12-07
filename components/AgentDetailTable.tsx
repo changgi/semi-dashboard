@@ -46,7 +46,7 @@ const VOTE_META: Record<Vote, { icon: string; color: string; label: string; bg: 
   BUY:         { icon: "✅", color: "text-[#88dd99]",       label: "매수",     bg: "bg-[rgba(0,255,136,0.05)]" },
   HOLD:        { icon: "⚖️", color: "text-[var(--amber)]", label: "보유",     bg: "bg-[rgba(255,176,0,0.05)]" },
   SELL:        { icon: "⚠️", color: "text-[#ff8888]",       label: "매도",     bg: "bg-[rgba(255,56,96,0.05)]" },
-  STRONG_SELL: { icon: "🛑", color: "text-[#ff3860]",       label: "강력매도", bg: "bg-[rgba(255,56,96,0.1)]" },
+  STRONG_SELL: { icon: "🛑", color: "text-[#ff5c7d]",       label: "강력매도", bg: "bg-[rgba(255,56,96,0.1)]" },
 };
 
 export function AgentDetailTable() {
@@ -186,7 +186,7 @@ export function AgentDetailTable() {
                 🚀{result.decision.agentConsensus.strongBuy} ✅{result.decision.agentConsensus.buy}
               </span>
               <span className="text-[var(--amber)]">⚖️{result.decision.agentConsensus.hold}</span>
-              <span className="text-[#ff3860]">
+              <span className="text-[#ff5c7d]">
                 ⚠️{result.decision.agentConsensus.sell} 🛑{result.decision.agentConsensus.strongSell}
               </span>
             </div>

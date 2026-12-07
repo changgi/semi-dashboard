@@ -243,7 +243,7 @@ export default function TechDivergencePanel() {
                   <li key={i} className="bg-slate-800/50 rounded-lg p-2">
                     <div className="flex items-start gap-2">
                       <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${
-                        a.priority === "high" ? "bg-rose-500 text-white" : "bg-amber-500 text-black"
+                        a.priority === "high" ? "bg-rose-600 text-white" : "bg-amber-500 text-black"
                       }`}>
                         {a.priority === "high" ? "긴급" : "중요"}
                       </span>
@@ -272,7 +272,7 @@ function ExposureCard({ label, pct, color, good }: { label: string; pct: number;
   };
   const bgMap: Record<string, string> = {
     emerald: "bg-emerald-500",
-    rose: "bg-rose-500",
+    rose: "bg-rose-600",
     blue: "bg-blue-600",
     slate: "bg-slate-500",
   };

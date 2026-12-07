@@ -269,7 +269,7 @@ export function OptionsImpactPanel() {
                 </div>
                 <div>
                   <div className="text-[8px] dim kr">총 풋 OI</div>
-                  <div className="text-[12px] text-[#ff3860] font-bold">
+                  <div className="text-[12px] text-[#ff5c7d] font-bold">
                     {data.totalPutOI.toLocaleString()}
                   </div>
                 </div>
@@ -391,7 +391,7 @@ function PredictionCard({ data }: { data: ImpactData }) {
   const directionColor = isUp
     ? "text-[#00ff88]"
     : isDown
-    ? "text-[#ff3860]"
+    ? "text-[#ff5c7d]"
     : "text-[var(--amber)]";
   const bgColor = isUp
     ? "bg-[rgba(0,255,136,0.05)] border-[#00ff88]/40"
@@ -497,7 +497,7 @@ function MetricCard({
   color: "green" | "red" | "amber";
 }) {
   const colorClass =
-    color === "green" ? "text-[#00ff88]" : color === "red" ? "text-[#ff3860]" : "text-[var(--amber)]";
+    color === "green" ? "text-[#00ff88]" : color === "red" ? "text-[#ff5c7d]" : "text-[var(--amber)]";
   const borderClass =
     color === "green"
       ? "border-[#00ff88]/30"

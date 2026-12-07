@@ -377,7 +377,7 @@ function CoreMetric({
 }) {
   const colorClass = {
     green: "text-[#00ff88] border-[#00ff88]/30",
-    red: "text-[#ff3860] border-[#ff3860]/30",
+    red: "text-[#ff5c7d] border-[#ff3860]/30",
     amber: "text-[var(--amber)] border-[var(--amber-dim)]",
     blue: "text-[#aaccff] border-[#aaccff]/30",
   }[color];

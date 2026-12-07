@@ -111,7 +111,7 @@ export function DailySummaryPanel() {
       ? "text-[#00ff88]"
       : data.overallColor === "amber"
       ? "text-[var(--amber)]"
-      : "text-[#ff3860]";
+      : "text-[#ff5c7d]";
 
   return (
     <div className="panel p-3 sm:p-5">
@@ -170,7 +170,7 @@ export function DailySummaryPanel() {
                       alert.level === "opportunity"
                         ? "text-[#00ff88]"
                         : alert.level === "warning"
-                        ? "text-[#ff3860]"
+                        ? "text-[#ff5c7d]"
                         : "text-[var(--amber)]"
                     }`}
                   >
@@ -197,7 +197,7 @@ export function DailySummaryPanel() {
             <div className="text-[9px] dim">
               <span className="text-[#00ff88]">✓{data.framework.positiveCount}</span>{" "}
               <span className="text-[var(--amber)]">⚖{data.framework.neutralCount}</span>{" "}
-              <span className="text-[#ff3860]">✗{data.framework.negativeCount}</span>
+              <span className="text-[#ff5c7d]">✗{data.framework.negativeCount}</span>
             </div>
           </div>
           <div className="space-y-1.5">

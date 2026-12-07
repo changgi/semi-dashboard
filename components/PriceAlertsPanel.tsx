@@ -176,7 +176,7 @@ function PendingAlertRow({
 
   const conditionColor =
     alert.conditionType === "above" ? "text-[#00ff88]" :
-    alert.conditionType === "below" ? "text-[#ff3860]" :
+    alert.conditionType === "below" ? "text-[#ff5c7d]" :
     "text-[var(--amber)]";
 
   return (
@@ -206,7 +206,7 @@ function PendingAlertRow({
           </a>
           <button
             onClick={() => onDelete(alert.id)}
-            className="text-[#ff8888] hover:text-[#ff3860] text-[10px]"
+            className="text-[#ff8888] hover:text-[#ff5c7d] text-[10px]"
             title="삭제"
           >
             ✕
@@ -298,7 +298,7 @@ function TriggeredAlertRow({
           </a>
           <button
             onClick={() => onDelete(alert.id)}
-            className="text-[#ff8888] hover:text-[#ff3860] text-[10px]"
+            className="text-[#ff8888] hover:text-[#ff5c7d] text-[10px]"
             title="삭제"
           >
             ✕

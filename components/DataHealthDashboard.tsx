@@ -65,9 +65,9 @@ function statusBadge(status: string) {
     healthy: { bg: "bg-[rgba(0,255,136,0.15)]", text: "text-[#00ff88]", label: "정상" },
     warning: { bg: "bg-[rgba(255,176,0,0.15)]", text: "text-[var(--amber)]", label: "경고" },
     delayed: { bg: "bg-[rgba(255,176,0,0.15)]", text: "text-[var(--amber)]", label: "지연" },
-    critical: { bg: "bg-[rgba(255,56,96,0.15)]", text: "text-[#ff3860]", label: "심각" },
-    stale: { bg: "bg-[rgba(255,56,96,0.15)]", text: "text-[#ff3860]", label: "정체" },
-    failing: { bg: "bg-[rgba(255,56,96,0.15)]", text: "text-[#ff3860]", label: "실패" },
+    critical: { bg: "bg-[rgba(255,56,96,0.15)]", text: "text-[#ff5c7d]", label: "심각" },
+    stale: { bg: "bg-[rgba(255,56,96,0.15)]", text: "text-[#ff5c7d]", label: "정체" },
+    failing: { bg: "bg-[rgba(255,56,96,0.15)]", text: "text-[#ff5c7d]", label: "실패" },
   };
   return cfg[status] ?? cfg.ok;
 }

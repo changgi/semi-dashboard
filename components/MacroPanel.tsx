@@ -210,7 +210,7 @@ function SignalBox({ signal }: { signal: MacroSignal }) {
     signal.type === "positive"
       ? "text-[#00ff88]"
       : signal.type === "negative"
-      ? "text-[#ff3860]"
+      ? "text-[#ff5c7d]"
       : "text-[var(--amber)]";
 
   return (

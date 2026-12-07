@@ -110,7 +110,7 @@ export function EconomicCalendarPanel() {
         {/* 오늘 이벤트 */}
         {data.todayEvents.length > 0 ? (
           <div className="border border-[#ff3860]/50 bg-[rgba(255,56,96,0.05)] rounded p-3">
-            <div className="text-[10px] tick kr font-bold mb-2 text-[#ff3860]">
+            <div className="text-[10px] tick kr font-bold mb-2 text-[#ff5c7d]">
               🚨 오늘 발표 ({data.todayEvents.length}건)
             </div>
             {(data.todayEvents ?? []).map((e) => (

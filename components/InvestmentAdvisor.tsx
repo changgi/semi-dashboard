@@ -43,7 +43,7 @@ const categoryStyles: Record<
   { icon: string; label: string; color: string; bg: string; border: string }
 > = {
   buy:       { icon: "📈", label: "매수",       color: "text-[#00ff88]", bg: "bg-[rgba(0,255,136,0.05)]",  border: "border-[#00ff88]" },
-  sell:      { icon: "📉", label: "매도",       color: "text-[#ff3860]", bg: "bg-[rgba(255,56,96,0.05)]",  border: "border-[#ff3860]" },
+  sell:      { icon: "📉", label: "매도",       color: "text-[#ff5c7d]", bg: "bg-[rgba(255,56,96,0.05)]",  border: "border-[#ff3860]" },
   hedge:     { icon: "🛡️", label: "헤지",       color: "text-[var(--amber)]", bg: "bg-[rgba(255,176,0,0.05)]", border: "border-[var(--amber)]" },
   rebalance: { icon: "⚖️", label: "리밸런싱",   color: "text-[#aaccff]", bg: "bg-[rgba(170,204,255,0.05)]", border: "border-[#aaccff]" },
   monitor:   { icon: "👀", label: "모니터링",   color: "text-[#aaaa88]", bg: "bg-[rgba(170,170,136,0.05)]", border: "border-[#aaaa88]" },
@@ -54,7 +54,7 @@ const priorityStyles: Record<
   ActionItem["priority"],
   { label: string; color: string }
 > = {
-  high:   { label: "🔴 높음", color: "text-[#ff3860] border-[#ff3860]" },
+  high:   { label: "🔴 높음", color: "text-[#ff5c7d] border-[#ff3860]" },
   medium: { label: "🟡 중간", color: "text-[var(--amber)] border-[var(--amber)]" },
   low:    { label: "🟢 낮음", color: "text-[#888] border-[#555]" },
 };
@@ -65,7 +65,7 @@ const riskStyles: Record<
 > = {
   low:    { label: "낮은 위험",  color: "text-[#00ff88]" },
   medium: { label: "중간 위험", color: "text-[var(--amber)]" },
-  high:   { label: "높은 위험", color: "text-[#ff3860]" },
+  high:   { label: "높은 위험", color: "text-[#ff5c7d]" },
 };
 
 const healthStyles: Record<
@@ -75,7 +75,7 @@ const healthStyles: Record<
   excellent:  { label: "🏆 우수",   color: "text-[#00ff88]", bg: "bg-[rgba(0,255,136,0.1)]" },
   good:       { label: "✅ 양호",   color: "text-[#00ff88]", bg: "bg-[rgba(0,255,136,0.05)]" },
   concerning: { label: "⚠️ 주의",   color: "text-[var(--amber)]", bg: "bg-[rgba(255,176,0,0.05)]" },
-  critical:   { label: "🚨 심각",   color: "text-[#ff3860]", bg: "bg-[rgba(255,56,96,0.05)]" },
+  critical:   { label: "🚨 심각",   color: "text-[#ff5c7d]", bg: "bg-[rgba(255,56,96,0.05)]" },
 };
 
 // ═══════════════════════════════════════════════════════════
@@ -108,7 +108,7 @@ export function InvestmentAdvisor() {
     data.overallScore >= 75 ? "text-[#00ff88]" :
     data.overallScore >= 50 ? "text-[var(--amber)]" :
     data.overallScore >= 30 ? "text-[#aaccff]" :
-    "text-[#ff3860]";
+    "text-[#ff5c7d]";
 
   return (
     <div className="panel p-3 sm:p-5">
@@ -179,14 +179,14 @@ export function InvestmentAdvisor() {
 
         {/* Risks */}
         <div className="border border-[#ff3860]/30 bg-[rgba(255,56,96,0.03)] rounded p-2">
-          <div className="text-[10px] text-[#ff3860] font-bold kr mb-1.5">
+          <div className="text-[10px] text-[#ff5c7d] font-bold kr mb-1.5">
             ⚠️ 위험 요소 ({data.riskFactors.length})
           </div>
           {data.riskFactors.length > 0 ? (
             <ul className="space-y-1">
               {(data.riskFactors ?? []).map((r, i) => (
                 <li key={i} className="text-[9px] dim kr leading-relaxed flex gap-1">
-                  <span className="text-[#ff3860]">↘</span>
+                  <span className="text-[#ff5c7d]">↘</span>
                   <span>{r}</span>
                 </li>
               ))}

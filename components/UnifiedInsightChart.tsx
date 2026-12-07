@@ -260,7 +260,7 @@ function DecisionCard({ data }: { data: InsightData }) {
               {d.icon} {d.actionLabel}
             </div>
             {d.priority === "high" && (
-              <span className="text-[10px] px-2 py-0.5 border border-[#ff3860] text-[#ff3860] rounded kr animate-pulse">
+              <span className="text-[10px] px-2 py-0.5 border border-[#ff3860] text-[#ff5c7d] rounded kr animate-pulse">
                 ⚡ 긴급
               </span>
             )}
@@ -329,7 +329,7 @@ function DecisionCard({ data }: { data: InsightData }) {
         )}
         {(d.risks?.length ?? 0) > 0 && (
           <div>
-            <div className="text-[10px] text-[#ff3860] font-bold kr mb-1">
+            <div className="text-[10px] text-[#ff5c7d] font-bold kr mb-1">
               ⚠️ 리스크 ({d.risks.length})
             </div>
             <ul className="space-y-1">
@@ -672,7 +672,7 @@ function SummaryBox({
   const colorClass = {
     amber: "text-[var(--amber)] border-[var(--amber-dim)]",
     green: "text-[#00ff88] border-[#00ff88]/30",
-    red: "text-[#ff3860] border-[#ff3860]/30",
+    red: "text-[#ff5c7d] border-[#ff3860]/30",
     gray: "text-[#aaa] border-[var(--border)]",
   }[color];
 

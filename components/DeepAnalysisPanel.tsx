@@ -84,7 +84,7 @@ export default function DeepAnalysisPanel({ initialSymbol = "ORCL" }: Props) {
             onClick={() => setSymbol(s)}
             className={`text-xs px-3 py-1.5 rounded-lg border transition ${
               symbol === s
-                ? "bg-blue-500 text-white border-blue-400"
+                ? "bg-blue-600 text-white border-blue-400"
                 : "bg-slate-800 text-slate-300 border-slate-700 hover:border-blue-500"
             }`}
           >
@@ -197,7 +197,7 @@ export default function DeepAnalysisPanel({ initialSymbol = "ORCL" }: Props) {
                     <Legend wrapperStyle={{ fontSize: 10 }} />
                     <Line type="monotone" dataKey="close" stroke="#38bdf8" strokeWidth={2} dot={false} name="종가" />
                     <Line type="monotone" dataKey="sma20" stroke="#fbbf24" strokeWidth={1} dot={false} name="SMA20" strokeDasharray="3 3" />
-                    <Line type="monotone" dataKey="sma50" stroke="#a855f7" strokeWidth={1} dot={false} name="SMA50" strokeDasharray="3 3" />
+                    <Line type="monotone" dataKey="sma50" stroke="#c084fc" strokeWidth={1} dot={false} name="SMA50" strokeDasharray="3 3" />
                     {port?.held && (
                       <ReferenceLine
                         y={port.avgCost}
@@ -222,7 +222,7 @@ export default function DeepAnalysisPanel({ initialSymbol = "ORCL" }: Props) {
                     />
                     <ReferenceLine y={70} stroke="#ef4444" strokeDasharray="3 3" />
                     <ReferenceLine y={30} stroke="#22c55e" strokeDasharray="3 3" />
-                    <Line type="monotone" dataKey="rsi" stroke="#a855f7" strokeWidth={1.5} dot={false} name="RSI(14)" />
+                    <Line type="monotone" dataKey="rsi" stroke="#c084fc" strokeWidth={1.5} dot={false} name="RSI(14)" />
                   </LineChart>
                 </ResponsiveContainer>
               </div>

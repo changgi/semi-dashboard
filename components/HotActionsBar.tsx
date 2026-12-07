@@ -38,7 +38,7 @@ export function HotActionsBar() {
   });
 
   const scoreColorClass = data?.score.color === "green" ? "text-[#00ff88]"
-                        : data?.score.color === "red"   ? "text-[#ff3860]"
+                        : data?.score.color === "red"   ? "text-[#ff5c7d]"
                         : "text-[var(--amber)]";
 
   const scoreBgClass = data?.score.color === "green" ? "bg-[rgba(0,255,136,0.08)] border-[#00ff88]/30"
@@ -78,7 +78,7 @@ export function HotActionsBar() {
               <div className="flex items-center gap-1 shrink-0 border border-[var(--border)] rounded px-2 py-1">
                 <span className="text-[8px] dim">VIX</span>
                 <span className={`text-[11px] font-bold ${
-                  data.metrics.vix.value > 25 ? "text-[#ff3860]" :
+                  data.metrics.vix.value > 25 ? "text-[#ff5c7d]" :
                   data.metrics.vix.value < 13 ? "text-[var(--amber)]" : "tick"
                 }`}>
                   {data.metrics.vix.value}

@@ -246,7 +246,7 @@ function StatCard({
   const colors = {
     green: { text: "text-[#00ff88]", border: "border-[#00ff88]/30", bg: "bg-[rgba(0,255,136,0.03)]" },
     amber: { text: "text-[var(--amber)]", border: "border-[var(--amber-dim)]", bg: "bg-[rgba(255,176,0,0.03)]" },
-    red:   { text: "text-[#ff3860]", border: "border-[#ff3860]/30", bg: "bg-[rgba(255,56,96,0.03)]" },
+    red:   { text: "text-[#ff5c7d]", border: "border-[#ff3860]/30", bg: "bg-[rgba(255,56,96,0.03)]" },
   }[color];
 
   return (

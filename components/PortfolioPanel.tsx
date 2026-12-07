@@ -460,7 +460,7 @@ export function PortfolioPanel() {
                         </button>
                         <button
                           onClick={() => handleDelete(h.id)}
-                          className="text-[#ff8888] hover:text-[#ff3860]"
+                          className="text-[#ff8888] hover:text-[#ff5c7d]"
                           title="삭제"
                         >
                           ✕
@@ -782,7 +782,7 @@ function AddHoldingForm({
             placeholder="NVDA, 005930.KS"
             className={`w-full bg-[var(--bg)] border px-2 py-1 text-[10px] ${
               symbolWarning?.type === "warning"
-                ? "border-[#ff3860] text-[#ff3860]"
+                ? "border-[#ff3860] text-[#ff5c7d]"
                 : symbolWarning?.type === "info"
                 ? "border-[#00ff88] text-[#00ff88]"
                 : "border-[var(--border)] text-[var(--amber)]"
@@ -791,7 +791,7 @@ function AddHoldingForm({
           {symbolWarning && (
             <div
               className={`text-[8px] mt-0.5 kr leading-tight ${
-                symbolWarning.type === "warning" ? "text-[#ff3860]" : "text-[#00ff88]"
+                symbolWarning.type === "warning" ? "text-[#ff5c7d]" : "text-[#00ff88]"
               }`}
             >
               {symbolWarning.msg}

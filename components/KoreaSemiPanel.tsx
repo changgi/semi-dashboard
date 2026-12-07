@@ -215,7 +215,7 @@ function StockCard({ stock }: { stock: KrStock }) {
               </span>
             )}
             {isInverse && (
-              <span className="text-[7px] px-1 rounded font-bold bg-[rgba(255,56,96,0.15)] text-[#ff3860]">
+              <span className="text-[7px] px-1 rounded font-bold bg-[rgba(255,56,96,0.15)] text-[#ff5c7d]">
                 -2x
               </span>
             )}
@@ -379,7 +379,7 @@ export function KoreaSemiPanel() {
                 <div className="flex-1 min-w-0">
                   <div className={`text-[10px] font-bold kr ${
                     sig.level === "positive" ? "text-[#00ff88]" :
-                    sig.level === "negative" ? "text-[#ff3860]" :
+                    sig.level === "negative" ? "text-[#ff5c7d]" :
                     "text-[var(--amber)]"
                   }`}>
                     {sig.title}

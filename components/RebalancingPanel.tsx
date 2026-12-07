@@ -196,7 +196,7 @@ export default function RebalancingPanel() {
                           <div key={i} className="bg-slate-800/60 rounded-lg p-3 border border-slate-700">
                             <div className="flex items-center justify-between mb-1.5">
                               <div className="flex items-center gap-2">
-                                <span className="bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">매도</span>
+                                <span className="bg-rose-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">매도</span>
                                 <span className="font-bold text-white">{a.symbol}</span>
                                 {a.priority === "high" && (
                                   <span className="bg-rose-500/20 text-rose-400 text-[9px] px-1.5 py-0.5 rounded">우선</span>

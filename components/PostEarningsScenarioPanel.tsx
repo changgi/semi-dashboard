@@ -324,7 +324,7 @@ export default function PostEarningsScenarioPanel({ event = DEFAULT_EVENT }: Pro
         <button
           onClick={saveNote}
           disabled={!selected || !note.trim()}
-          className="w-full mt-2 bg-purple-500 hover:bg-purple-400 disabled:bg-slate-700 disabled:text-slate-400 text-white disabled:cursor-not-allowed px-3 py-2 rounded-lg text-xs font-bold"
+          className="w-full mt-2 bg-purple-500 hover:bg-purple-400 disabled:bg-slate-700 disabled:text-slate-300 text-white disabled:cursor-not-allowed px-3 py-2 rounded-lg text-xs font-bold"
         >
           결정 저장
         </button>

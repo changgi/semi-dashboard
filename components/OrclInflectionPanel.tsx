@@ -317,7 +317,7 @@ export default function OrclInflectionPanel() {
 }
 
 function StageBar({ label, value, color, weight }: { label: string; value: number; color: string; weight: string }) {
-  const bgClass = color === "emerald" ? "bg-emerald-500" : "bg-rose-500";
+  const bgClass = color === "emerald" ? "bg-emerald-500" : "bg-rose-600";
   return (
     <div>
       <div className="flex justify-between text-[11px] mb-0.5">

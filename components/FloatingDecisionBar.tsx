@@ -89,7 +89,7 @@ export function FloatingDecisionBar() {
               {/* 리스크 */}
               {dec.risks.length > 0 && (
                 <div>
-                  <div className="text-[10px] text-[#ff3860] font-bold kr mb-1">
+                  <div className="text-[10px] text-[#ff5c7d] font-bold kr mb-1">
                     ⚠️ 리스크 ({dec.risks.length})
                   </div>
                   <ul className="space-y-1 max-h-32 overflow-y-auto">
@@ -238,7 +238,7 @@ export function FloatingDecisionBar() {
 
             {/* 닫기 */}
             <button
-              className="text-[14px] p-1 hover:text-[#ff3860] transition-colors"
+              className="text-[14px] p-1 hover:text-[#ff5c7d] transition-colors"
               onClick={(e) => {
                 e.stopPropagation();
                 setVisible(false);

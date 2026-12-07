@@ -170,7 +170,7 @@ export function RecommendationTicker() {
 
         {/* 닫기 */}
         <button
-          className="flex-shrink-0 px-3 py-2 border-l border-[var(--border)] text-[12px] dim hover:text-[#ff3860] transition-colors"
+          className="flex-shrink-0 px-3 py-2 border-l border-[var(--border)] text-[12px] dim hover:text-[#ff5c7d] transition-colors"
           onClick={() => setClosed(true)}
           title="숨기기"
         >

@@ -43,7 +43,7 @@ const severityStyles: Record<
   Notification["severity"],
   { bg: string; border: string; text: string; label: string }
 > = {
-  critical:    { bg: "bg-[rgba(255,56,96,0.08)]",  border: "border-[#ff3860]",         text: "text-[#ff3860]",         label: "긴급" },
+  critical:    { bg: "bg-[rgba(255,56,96,0.08)]",  border: "border-[#ff3860]",         text: "text-[#ff5c7d]",         label: "긴급" },
   warning:     { bg: "bg-[rgba(255,176,0,0.08)]",  border: "border-[var(--amber)]",    text: "text-[var(--amber)]",    label: "경고" },
   opportunity: { bg: "bg-[rgba(0,255,136,0.08)]",  border: "border-[#00ff88]",         text: "text-[#00ff88]",         label: "기회" },
   success:     { bg: "bg-[rgba(0,255,136,0.05)]",  border: "border-[#00ff88]/50",      text: "text-[#00ff88]",         label: "호재" },
@@ -172,7 +172,7 @@ export function NotificationCenter() {
           {data?.success && (
             <div className="grid grid-cols-4 gap-1 mb-2">
               <div className="text-center bg-[rgba(255,56,96,0.08)] border border-[#ff3860]/40 rounded p-1">
-                <div className="text-[14px] font-bold text-[#ff3860]">{data.stats.critical}</div>
+                <div className="text-[14px] font-bold text-[#ff5c7d]">{data.stats.critical}</div>
                 <div className="text-[7px] dim kr">긴급</div>
               </div>
               <div className="text-center bg-[rgba(255,176,0,0.08)] border border-[var(--amber)]/40 rounded p-1">

@@ -376,7 +376,7 @@ export function DailyBriefingPanel() {
                 <span className="text-[11px] tick">{data.nextOpEx.date}</span>
                 <span
                   className={`text-[18px] font-bold ${
-                    data.nextOpEx.daysUntil <= 3 ? "text-[#ff3860]" :
+                    data.nextOpEx.daysUntil <= 3 ? "text-[#ff5c7d]" :
                     data.nextOpEx.daysUntil <= 7 ? "text-[var(--amber)]" :
                     "tick"
                   }`}
@@ -417,7 +417,7 @@ function MacroBox({
   color: "red" | "amber" | "green" | "purple" | "gray";
 }) {
   const colors = {
-    red: "text-[#ff3860] border-[#ff3860]/30 bg-[rgba(255,56,96,0.03)]",
+    red: "text-[#ff5c7d] border-[#ff3860]/30 bg-[rgba(255,56,96,0.03)]",
     amber: "text-[var(--amber)] border-[var(--amber-dim)] bg-[rgba(255,176,0,0.03)]",
     green: "text-[#00ff88] border-[#00ff88]/30 bg-[rgba(0,255,136,0.03)]",
     purple: "text-[#ee99ff] border-[#ee99ff]/30 bg-[rgba(238,153,255,0.03)]",
@@ -456,7 +456,7 @@ function ActionItemRow({
   };
 
   const priorityTextColors = {
-    high: "text-[#ff3860]",
+    high: "text-[#ff5c7d]",
     medium: "text-[var(--amber)]",
     low: "text-[#aaccff]",
   };

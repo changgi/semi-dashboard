@@ -231,7 +231,7 @@ export function EarningsSchedulePanel() {
                         </div>
                         <button
                           onClick={() => handleDelete(e.id, e.symbol)}
-                          className="text-[9px] px-1.5 py-0.5 border border-[#ff3860]/40 text-[#ff3860] rounded hover:bg-[rgba(255,56,96,0.1)] flex-shrink-0"
+                          className="text-[9px] px-1.5 py-0.5 border border-[#ff3860]/40 text-[#ff5c7d] rounded hover:bg-[rgba(255,56,96,0.1)] flex-shrink-0"
                         >
                           🗑️
                         </button>

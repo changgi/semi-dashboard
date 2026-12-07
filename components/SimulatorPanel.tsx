@@ -201,7 +201,7 @@ export function SimulatorPanel() {
           >
             {loading ? "⏳ 시뮬레이션 중..." : "🚀 시뮬레이션 시작"}
           </button>
-          {error && <span className="text-[9px] text-[#ff3860] kr">⚠️ {error}</span>}
+          {error && <span className="text-[9px] text-[#ff5c7d] kr">⚠️ {error}</span>}
           
           {/* 프리셋 */}
           <div className="flex items-center gap-1 text-[9px] ml-auto">

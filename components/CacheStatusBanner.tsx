@@ -69,7 +69,7 @@ export function CacheStatusBanner() {
         cacheRecoveryCount > 0
           ? "bg-[rgba(255,170,68,0.15)] border-[#ffaa44]/50 text-[#ffaa44]"
           : errorCount > 0
-          ? "bg-[rgba(255,56,96,0.15)] border-[#ff3860]/50 text-[#ff3860]"
+          ? "bg-[rgba(255,56,96,0.15)] border-[#ff3860]/50 text-[#ff5c7d]"
           : "bg-[rgba(0,255,136,0.1)] border-[#00ff88]/50 text-[#00ff88]"
       }`}
     >

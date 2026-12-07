@@ -520,7 +520,7 @@ function RelatedCard({ item }: { item: RelatedItem }) {
               <span
                 className={`text-[7px] px-1 rounded font-bold ${
                   isInverse
-                    ? "bg-[rgba(255,56,96,0.15)] text-[#ff3860]"
+                    ? "bg-[rgba(255,56,96,0.15)] text-[#ff5c7d]"
                     : "bg-[rgba(0,255,136,0.15)] text-[#00ff88]"
                 }`}
               >

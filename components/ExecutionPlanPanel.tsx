@@ -251,7 +251,7 @@ export function ExecutionPlanPanel() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
           {risks.length > 0 && (
             <div className="border border-[#ff3860]/30 bg-[rgba(255,56,96,0.03)] rounded p-2">
-              <div className="text-[10px] text-[#ff3860] font-bold kr mb-1">⚠️ 리스크</div>
+              <div className="text-[10px] text-[#ff5c7d] font-bold kr mb-1">⚠️ 리스크</div>
               {risks.map((r, i) => (
                 <div key={i} className="text-[9px] kr leading-relaxed">• {r}</div>
               ))}
@@ -294,7 +294,7 @@ function SummaryBox({
   const colors = {
     amber: "text-[var(--amber)] border-[var(--amber-dim)]",
     green: "text-[#00ff88] border-[#00ff88]/30",
-    red:   "text-[#ff3860] border-[#ff3860]/30",
+    red:   "text-[#ff5c7d] border-[#ff3860]/30",
     gray:  "text-[#aaa] border-[var(--border)]",
   }[color];
 

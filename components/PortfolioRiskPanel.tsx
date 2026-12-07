@@ -202,7 +202,7 @@ export function PortfolioRiskPanel() {
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className={`text-[10px] font-bold ${
-                      a.priority === "high" ? "text-[#ff3860]" :
+                      a.priority === "high" ? "text-[#ff5c7d]" :
                       a.priority === "medium" ? "text-[var(--amber)]" :
                       "text-[#aaccff]"
                     }`}>
@@ -228,7 +228,7 @@ export function PortfolioRiskPanel() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
         {/* Top Risks */}
         <div>
-          <div className="text-[10px] text-[#ff3860] font-bold kr mb-2">
+          <div className="text-[10px] text-[#ff5c7d] font-bold kr mb-2">
             ⚠️ Top Risks ({topRisks.length})
           </div>
           {topRisks.length === 0 ? (
@@ -317,7 +317,7 @@ function PositionRow({ position }: { position: PositionAnalysis }) {
 
   const directionColor =
     proxySignals.direction === "up" ? "text-[#00ff88]" :
-    proxySignals.direction === "down" ? "text-[#ff3860]" :
+    proxySignals.direction === "down" ? "text-[#ff5c7d]" :
     "text-[#aaccff]";
 
   const riskColor = {

@@ -201,7 +201,7 @@ export function RecoveryPathPanel() {
               <div className="text-[10px] down font-bold kr mb-2">⚠️ 단점</div>
               {selectedPath.cons.map((c, i) => (
                 <div key={i} className="text-[10px] kr mb-1 pl-4 relative">
-                  <span className="absolute left-0 text-[#ff3860]">•</span>
+                  <span className="absolute left-0 text-[#ff5c7d]">•</span>
                   {c}
                 </div>
               ))}

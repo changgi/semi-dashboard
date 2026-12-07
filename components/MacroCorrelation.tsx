@@ -41,7 +41,7 @@ function corrToText(corr: number): string {
   if (corr > 0.3) return "text-[#88dd99]";
   if (corr > -0.3) return "dim";
   if (corr > -0.6) return "text-[#ff8888]";
-  return "text-[#ff3860]";
+  return "text-[#ff5c7d]";
 }
 
 export function MacroCorrelation() {

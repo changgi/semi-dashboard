@@ -39,7 +39,7 @@ const VOTE_META: Record<Vote, { icon: string; color: string; label: string }> = 
   BUY:         { icon: "✅", color: "text-[#88dd99]",   label: "매수" },
   HOLD:        { icon: "⚖️", color: "text-[var(--amber)]", label: "보유" },
   SELL:        { icon: "⚠️", color: "text-[#ff8888]",   label: "매도" },
-  STRONG_SELL: { icon: "🛑", color: "text-[#ff3860]",   label: "강력매도" },
+  STRONG_SELL: { icon: "🛑", color: "text-[#ff5c7d]",   label: "강력매도" },
 };
 
 // 주요 에이전트 focus용 (컬럼 표시용)
@@ -236,7 +236,7 @@ export function AgentComparisonTable() {
         <span className="text-[#88dd99]">✅ 매수 (+15~+40)</span>
         <span className="text-[var(--amber)]">⚖️ 보유 (-15~+15)</span>
         <span className="text-[#ff8888]">⚠️ 매도 (-40~-15)</span>
-        <span className="text-[#ff3860]">🛑 강력매도 (-40↓)</span>
+        <span className="text-[#ff5c7d]">🛑 강력매도 (-40↓)</span>
       </div>
       <div className="mt-2 text-[7px] sm:text-[8px] dim kr">
         💡 Tip: 표의 각 셀에 마우스를 올리면 에이전트의 상세 판단 근거가 표시됩니다. 근거 모드로

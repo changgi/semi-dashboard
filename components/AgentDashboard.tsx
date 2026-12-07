@@ -54,7 +54,7 @@ function voteBadge(vote: Vote) {
     BUY:        { bg: "bg-[rgba(0,255,136,0.08)]", text: "text-[#88dd99]", border: "border-[#88dd99]", label: "매수" },
     HOLD:       { bg: "bg-[rgba(255,176,0,0.08)]", text: "text-[var(--amber)]", border: "border-[var(--amber-dim)]", label: "보유" },
     SELL:       { bg: "bg-[rgba(255,56,96,0.08)]", text: "text-[#ff8888]", border: "border-[#ff8888]", label: "매도" },
-    STRONG_SELL:{ bg: "bg-[rgba(255,56,96,0.15)]", text: "text-[#ff3860]", border: "border-[#ff3860]", label: "강력매도" },
+    STRONG_SELL:{ bg: "bg-[rgba(255,56,96,0.15)]", text: "text-[#ff5c7d]", border: "border-[#ff3860]", label: "강력매도" },
   };
   return cfg[vote];
 }
@@ -159,7 +159,7 @@ function DecisionPanel({ result }: { result: AgentResult }) {
         <div className="flex items-center justify-between text-[7px] sm:text-[8px] mt-1">
           <span className="text-[#00ff88]">매수 {c.strongBuy + c.buy}</span>
           <span className="text-[var(--amber)]">보유 {c.hold}</span>
-          <span className="text-[#ff3860]">매도 {c.sell + c.strongSell}</span>
+          <span className="text-[#ff5c7d]">매도 {c.sell + c.strongSell}</span>
         </div>
       </div>
 

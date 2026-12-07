@@ -60,7 +60,7 @@ interface CalendarData {
 // 스타일 헬퍼
 // ───────────────────────────────────────────────────────────
 const typeColors: Record<string, { bg: string; border: string; text: string }> = {
-  quad_witching:  { bg: "bg-[rgba(255,56,96,0.08)]",  border: "border-[#ff3860]",    text: "text-[#ff3860]" },
+  quad_witching:  { bg: "bg-[rgba(255,56,96,0.08)]",  border: "border-[#ff3860]",    text: "text-[#ff5c7d]" },
   monthly:        { bg: "bg-[rgba(255,176,0,0.05)]",  border: "border-[var(--amber)]", text: "text-[var(--amber)]" },
   weekly:         { bg: "bg-[rgba(170,204,255,0.03)]", border: "border-[#aaccff]",   text: "text-[#aaccff]" },
   vix_expiration: { bg: "bg-[rgba(238,153,255,0.05)]", border: "border-[#ee99ff]",   text: "text-[#ee99ff]" },
@@ -73,7 +73,7 @@ const actionStyles: Record<
   { icon: string; color: string; bg: string }
 > = {
   buy:   { icon: "📈", color: "text-[#00ff88]",       bg: "bg-[rgba(0,255,136,0.08)] border-[#00ff88]" },
-  sell:  { icon: "📉", color: "text-[#ff3860]",       bg: "bg-[rgba(255,56,96,0.08)] border-[#ff3860]" },
+  sell:  { icon: "📉", color: "text-[#ff5c7d]",       bg: "bg-[rgba(255,56,96,0.08)] border-[#ff3860]" },
   hedge: { icon: "🛡️", color: "text-[var(--amber)]", bg: "bg-[rgba(255,176,0,0.08)] border-[var(--amber)]" },
   wait:  { icon: "⏸️", color: "text-[#aaccff]",      bg: "bg-[rgba(170,204,255,0.05)] border-[#aaccff]" },
   watch: { icon: "👀", color: "text-[#ee99ff]",      bg: "bg-[rgba(238,153,255,0.05)] border-[#ee99ff]" },
@@ -222,7 +222,7 @@ export function OpExCalendarPanel() {
       {/* ═════════ 교육 섹션 ═════════ */}
       <div className="mt-3 pt-2 border-t border-[var(--border)] text-[8px] dim kr leading-relaxed">
         <span className="bright">📚 만기 효과 요약</span>:<br />
-        · <span className="text-[#ff3860] font-bold">쿼드 위칭</span>: 개별주+지수+선물 동시 만기 → 변동성 극심, 분기 1회<br />
+        · <span className="text-[#ff5c7d] font-bold">쿼드 위칭</span>: 개별주+지수+선물 동시 만기 → 변동성 극심, 분기 1회<br />
         · <span className="text-[var(--amber)] font-bold">월간 OpEx</span>: 매월 3번째 금요일, Pinning 효과 → 현재가 근처 수렴<br />
         · <span className="text-[#aaccff] font-bold">주간 OpEx</span>: 매주 금요일, 0DTE 변동성 증폭<br />
         · <span className="text-[#ee99ff] font-bold">VIX 만기</span>: 매월 수요일, VIX 관련 ETF 영향<br />
@@ -543,7 +543,7 @@ function SummaryBox({
   color: "red" | "amber" | "blue" | "purple";
 }) {
   const colorClass = {
-    red: "text-[#ff3860] border-[#ff3860]/30",
+    red: "text-[#ff5c7d] border-[#ff3860]/30",
     amber: "text-[var(--amber)] border-[var(--amber-dim)]",
     blue: "text-[#aaccff] border-[#aaccff]/30",
     purple: "text-[#ee99ff] border-[#ee99ff]/30",
