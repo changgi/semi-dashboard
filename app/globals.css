@@ -31,6 +31,8 @@
 /* sticky HotActionsBar 뒤로 앵커 안 가려지게 */
 html {
   scroll-behavior: smooth;
+  /* 문서 경계에서 가로 넘침을 잘라 낸다 — 로딩 중 패널이 잠깐 넓어져도 390px 스크롤 폭이 늘지 않게 */
+  overflow-x: clip;
   scroll-padding-top: 70px;
   /* 모바일 더블탭 확대의 300ms 지연 제거 (ui-craft E7) */
   touch-action: manipulation;
