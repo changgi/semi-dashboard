@@ -165,7 +165,7 @@ export default function Dashboard() {
   const isConnected = rows.length > 0;
 
   return (
-    <div className="relative z-10">
+    <div className="relative z-10 overflow-x-clip">
       <TopBar isConnected={isConnected} />
       <RecommendationTicker />
       <HotActionsBar />
