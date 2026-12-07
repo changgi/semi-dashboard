@@ -307,7 +307,7 @@ export default function OrclInflectionPanel() {
             <div className="mt-3 text-[10px] text-slate-400 italic text-center">
               "{data.philosophy.moto}"
               <br />
-              <span className="text-slate-700">{data.philosophy.usage}</span>
+              <span className="text-slate-400">{data.philosophy.usage}</span>
             </div>
           )}
         </>
