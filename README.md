@@ -169,7 +169,7 @@ openssl rand -base64 32
 | 파일 | 언제 | 하는 일 |
 |---|---|---|
 | `deploy-prebuilt.yml` | push (main) | GitHub 러너에서 `vercel build` → `vercel deploy --prebuilt` (**현재 실제 배포 경로**, Vercel 빌드 머신 미사용, 배포 후 200 확인) |
-| `deploy.yml` | push·PR (main) | `lint-typecheck` 잡은 CI 게이트로 동작. 아래 배포 잡은 저장소 Secrets(`VERCEL_ORG_ID`·`VERCEL_PROJECT_ID`)가 있을 때만 성공하며, `deploy-prebuilt.yml`과 역할이 겹칩니다 |
+| `deploy.yml` | (수동 비활성) | 원래 lint·type-check + Vercel 배포를 겸했으나, 배포는 `deploy-prebuilt.yml`로 일원화해 GitHub에서 **disabled** 상태입니다. 안의 `lint-typecheck` 잡은 로컬 검사와 같은 명령입니다 |
 | `migrate.yml` | `supabase/migrations/**` 변경 | `supabase db push` |
 
 리포지토리 Secrets: `VERCEL_TOKEN`(이 프로젝트만 범위 지정), `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF`, `SUPABASE_DB_PASSWORD`.
