@@ -114,3 +114,38 @@ npx next build
 ```
 
 `tests/route-guard-coverage.test.ts` 는 **새 라우트가 개인 테이블을 만지면서 게이트를 빠뜨리면 깨진다.**
+
+---
+
+## 6. 마이그레이션 파이프라인 (`.github/workflows/migrate.yml`) — 2026-12-09 정비
+
+이 워크플로는 2026-04-16 생성 이후 **19회 연속 실패**했고 성공 이력이 없었다.
+
+- 마지막 실패(2026-12-08, run `47973895578`)의 원인: `Link project` 단계에서
+  `Missing value for flag --project-ref` — 저장소 시크릿 `SUPABASE_PROJECT_REF` 가 비어 있었다.
+- 더 근본적인 문제: 이 프로젝트의 **원격 DB 에는 마이그레이션 이력이 없다**
+  (대시보드 → Database → Migrations = "Run your first migration"). 스키마는 2026-04 에
+  SQL Editor 로 손수 만들어졌기 때문이다. 그래서 ref 만 채우면 `supabase db push` 가
+  4월 마이그레이션 15개(`20260416…`~`20260420…`)를 이미 존재하는 스키마에 다시 적용하려다 실패한다.
+
+### 지금의 동작
+
+1. **프로젝트 ref** — `secrets.SUPABASE_PROJECT_REF` → `vars.SUPABASE_PROJECT_REF` → 기본값
+   `zhhdbwxlurgozdqesfkp` 순으로 채운다. 시크릿이 비어도 `--project-ref` 누락으로 죽지 않는다.
+2. **Preflight** — `SUPABASE_ACCESS_TOKEN`·`SUPABASE_DB_PASSWORD` 가 없으면 CLI 사용법 더미 대신
+   무엇을 어디에 넣어야 하는지 출력하고 멈춘다(DB를 건드리지 않는다).
+3. **Baseline** — `LEGACY_BASELINE_UNTIL`(`20261201000000`) 이전 마이그레이션을
+   `supabase migration repair --status applied` 로 "적용됨" 처리한다. DDL 은 실행하지 않으므로
+   이미 있는 스키마에 안전하고, 다시 돌려도 결과가 같다.
+4. **Push** — 새 마이그레이션(예: `20261208000001_rls_hardening.sql`)만 `supabase db push`.
+
+### 필요한 GitHub 설정
+
+| 이름 | 종류 | 값 |
+|---|---|---|
+| `SUPABASE_ACCESS_TOKEN` | Secret | https://supabase.com/dashboard/account/tokens 에서 발급 |
+| `SUPABASE_DB_PASSWORD` | Secret | Project Settings → Database → Database password |
+| `SUPABASE_PROJECT_REF` | Secret 또는 Variable (선택) | 비우면 기본값 사용 |
+
+> SQL Editor 에서 손으로 적용하는 방식을 계속 쓰려면 이 워크플로를 `workflow_dispatch` 로만
+> 실행하면 된다(자동 실행은 `supabase/migrations/**` 를 건드렸을 때만 일어난다).
