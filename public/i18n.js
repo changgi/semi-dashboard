@@ -455,10 +455,12 @@
 "⭐ AI 추천": "⭐ AI pick",
 "⭐ 내 포트": "⭐ My portfolio",
 "⭐ 이번 주 TOP 이벤트": "⭐ Top events this week",
+"美": "US",
 "美 10Y 국채": "US 10Y Treasury",
 "美 정규장 개장": "US regular session opens",
 "美 정규장 마감": "US regular session closes",
 "美 프리마켓 개장": "US pre-market opens",
+"韓": "KR",
 "가 1년 수익률 1위를 차지.": "took the top one-year returns.",
 "가 이상적": " is ideal",
 "가격": "Price",
@@ -622,7 +624,7 @@
 "로 이동 중.": ".",
 "로딩 중...": "Loading…",
 "를 관리하며 분산 투자 권장.": "should be managed, and diversify.",
-"를 돌파하며 지난 20년 중 최대 성장(+64%)을 기록할 전망.": "poised to break through and record the biggest growth (+64%) in twenty years.",
+"를 돌파하며 지난 20년 중 최대 성장(+64%)을 기록할 전망.": " and is expected to post the biggest growth (+64%) in twenty years.",
 "를 흡수. 일반 DRAM 공급 부족이": " of DRAM output. The shortage of conventional DRAM reaches",
 "리노공업": "Leeno Industrial",
 "리밸런싱": "Rebalance",
@@ -894,6 +896,7 @@
 "오늘의 시장 무드 + AI 조언 확인": "Today's market mood and AI advice",
 "오늘의 포커스 준비 중...": "Preparing today's focus…",
 "오후 04:12": "4:12 pm",
+"오후 04:43": "4:43 pm",
 "오후 4:12:52": "4:12:52 pm",
 "옵션 데이터 없음": "No options data",
 "옵션 딜러의 헤지 규모 시각화 · Gamma Flip으로 변동성 전환점 찾기": "Dealer hedging visualised · find the volatility turning point at the gamma flip",
@@ -1038,7 +1041,7 @@
 "종목별 실제 옵션 체인 (CBOE) + 관련 ETF/선물/레버리지 상품": "Real option chains (CBOE) plus related ETFs, futures and leveraged products",
 "종합": "Overall",
 "종합 판단": "Overall call",
-"주": "weeks",
+"주": "shares",
 "주 @ $": "shares @ $",
 "주 ·": "shares ·",
 "주 · $": "shares · $",
@@ -1715,7 +1718,7 @@
 "🩺 포트 진단": "🩺 Portfolio diagnosis",
 "🩺 포트폴리오 진단 · 자동 분석": "🩺 Portfolio diagnosis · automatic"
 };
-  var RULES = [["^(\\d+)개$", "g", "$1"], ["^(\\d+)건$", "g", "$1"], ["^(\\d+)일$", "g", "$1 days"], ["^(\\d+)주$", "g", "$1 weeks"], ["^(\\d+)일 전$", "g", "$1 days ago"], ["^(\\d+)시간 전$", "g", "$1 hours ago"]];
+  var RULES = [["^(\\d+)개$", "g", "$1"], ["^(\\d+)건$", "g", "$1"], ["^(\\d+)일$", "g", "$1 days"], ["^(\\d+)일 전$", "g", "$1 days ago"], ["^(\\d+)시간 전$", "g", "$1 hours ago"], ["^(\\d+)주$", "g", "$1 sh"], ["^오후 (\\d+):(\\d+)$", "g", "$1:$2 pm"], ["^오전 (\\d+):(\\d+)$", "g", "$1:$2 am"]];
   var TITLE_EN = "SEMI TERMINAL // Real-time semiconductor dashboard";
   var SITE_CSS = "#lang-switch{bottom:72px}";
 
