@@ -1871,12 +1871,16 @@
   }
 
   function boot() {
-    var delay = (script && script.dataset && script.dataset.delay) || window.__I18N_DELAY__ || 0;
-    if (whenLoad) setTimeout(start, Number(delay) || 150);
+    var delay = Number((script && script.dataset && script.dataset.delay) || window.__I18N_DELAY__ || 0);
+    if (delay > 0) setTimeout(start, delay);
     else start();
   }
-  if (document.readyState === 'complete') boot();
-  else if (whenLoad) window.addEventListener('load', boot);
+  function afterLoad() {
+    var d = Number((script && script.dataset && script.dataset.delay) || 150);
+    setTimeout(start, d > 0 ? d : 150);
+  }
+  if (document.readyState === 'complete') { whenLoad ? afterLoad() : boot(); }
+  else if (whenLoad) window.addEventListener('load', afterLoad);
   else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

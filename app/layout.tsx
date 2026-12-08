@@ -89,7 +89,6 @@ export default function RootLayout({
           defer
           data-theme="dark"
           data-blocks="off"
-          data-when="load"
           data-delay="700"
         />
       </body>
