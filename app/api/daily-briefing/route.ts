@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
 import { fetchYahooQuotes } from "@/lib/yahoo";
 import { resolvePortfolioProxies } from "@/lib/options-proxy";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
@@ -228,7 +229,10 @@ async function analyzeSymbol(symbol: string): Promise<BriefingSymbolSignal | nul
 // ═══════════════════════════════════════════════════════════
 // GET
 // ═══════════════════════════════════════════════════════════
-export async function GET() {
+export async function GET(req: Request) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const supabase = createAdmin();
 

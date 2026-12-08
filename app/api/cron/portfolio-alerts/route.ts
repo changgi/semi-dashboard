@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
+import { internalFetch, originOf } from "@/lib/internal-call";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -26,7 +27,7 @@ export async function GET(req: NextRequest) {
     const supabase = createAdmin();
     
     // 진단 API 호출해서 현재 상태 획득
-    const diagRes = await fetch(new URL("/api/portfolio-diagnosis", req.url));
+    const diagRes = await fetch(new URL("/api/portfolio-diagnosis", req.url), internalFetch(originOf(req.url)));
     const diagnosis = await diagRes.json();
     
     if (!diagnosis.success || !diagnosis.positions) {

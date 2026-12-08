@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { retryFetchJson } from "@/lib/retry-fetch";
 import { createAdmin } from "@/lib/supabase";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const revalidate = 900; // 15분 캐시 (옵션은 분 단위 변동)
 export const dynamic = "force-dynamic";
@@ -419,6 +420,9 @@ async function fetchKyleUnderlyings(): Promise<string[]> {
 }
 
 export async function GET(req: NextRequest) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const { searchParams } = new URL(req.url);
     const customSymbols = searchParams.get("symbols");

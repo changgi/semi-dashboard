@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
@@ -215,6 +216,9 @@ ${scanner?.success ? `
 // POST
 // ═══════════════════════════════════════════════════════════
 export async function POST(req: NextRequest) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const body = await req.json();
     const { to, mode = "preview" } = body;

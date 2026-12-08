@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
+import { internalFetch, originOf } from "@/lib/internal-call";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
@@ -42,9 +43,9 @@ export async function GET(req: NextRequest) {
     
     // 내부 API들 호출 (병렬)
     const [diagRes, oppRes, recRes] = await Promise.all([
-      fetch(new URL("/api/portfolio-diagnosis", req.url)),
-      fetch(new URL("/api/opportunities?mode=recovery&limit=10", req.url)),
-      fetch(new URL("/api/recovery-path", req.url)),
+      fetch(new URL("/api/portfolio-diagnosis", req.url), internalFetch(originOf(req.url))),
+      fetch(new URL("/api/opportunities?mode=recovery&limit=10", req.url), internalFetch(originOf(req.url))),
+      fetch(new URL("/api/recovery-path", req.url), internalFetch(originOf(req.url))),
     ]);
     
     const diagnosis = await diagRes.json();

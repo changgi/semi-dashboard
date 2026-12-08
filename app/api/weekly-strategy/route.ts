@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
 import { fetchYahooQuotes } from "@/lib/yahoo";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const revalidate = 600; // 10분
 export const dynamic = "force-dynamic";
@@ -150,7 +151,10 @@ function getDayName(dateStr: string): string {
 // ═══════════════════════════════════════════════════════════
 // GET
 // ═══════════════════════════════════════════════════════════
-export async function GET() {
+export async function GET(req: Request) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const today = new Date();
     

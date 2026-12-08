@@ -1,11 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
 
 // ============== GET: 알림 목록 ==============
 export async function GET(req: NextRequest) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const { searchParams } = new URL(req.url);
     const activeOnly = searchParams.get("active") !== "false";
@@ -30,6 +34,9 @@ export async function GET(req: NextRequest) {
 
 // ============== POST: 알림 생성 ==============
 export async function POST(req: NextRequest) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const body = await req.json();
     const { symbol, condition, threshold, email } = body;
@@ -73,6 +80,9 @@ export async function POST(req: NextRequest) {
 
 // ============== DELETE: 알림 삭제 ==============
 export async function DELETE(req: NextRequest) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id");

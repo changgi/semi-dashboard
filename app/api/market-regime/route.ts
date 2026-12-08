@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { fetchYahooHistory, fetchYahooQuote } from "@/lib/yahoo";
 import { createAdmin } from "@/lib/supabase";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
@@ -73,6 +74,9 @@ async function historicalTrend(symbol: string, _days = 60): Promise<{
 }
 
 export async function GET(_req: NextRequest) {
+  const denied = denyUnlessOwner(_req);
+  if (denied) return denied;
+
   try {
     const coreSymbols = ["SPY", "QQQ", "IWM", "^VIX", "TLT"];
     const sectorSymbols = ["XLK", "XLF", "XLE", "XLV", "XLI", "XLP", "XLY", "XLU"];

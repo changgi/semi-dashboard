@@ -60,6 +60,7 @@ interface EarningsWatch {
 // 실적 일정 (하드코딩 + 점진적으로 동적화)
 // ───────────────────────────────────────────────────────────
 import { EXTENDED_EARNINGS_SCHEDULE, getAllSemiSymbols, getSymbolInfo } from "@/lib/semi-universe";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 // 실적 일정 - 반도체 유니버스 확장 스케줄 (21개 → 모든 반도체 대장주)
 const EARNINGS_SCHEDULE = EXTENDED_EARNINGS_SCHEDULE;
@@ -196,7 +197,10 @@ function buildPreEarningsAction(
 // ═══════════════════════════════════════════════════════════
 // GET
 // ═══════════════════════════════════════════════════════════
-export async function GET() {
+export async function GET(req: Request) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const today = new Date();
     const supabase = createAdmin();

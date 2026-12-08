@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { internalFetch, originOf } from "@/lib/internal-call";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
@@ -57,9 +58,9 @@ export async function GET(req: NextRequest) {
     
     // 다른 API들 병렬 호출
     const [diagRes, ideasRes, alertsRes] = await Promise.all([
-      fetch(`${baseUrl}/api/portfolio-diagnosis`).then(r => r.json()).catch(() => null),
-      fetch(`${baseUrl}/api/trade-ideas`).then(r => r.json()).catch(() => null),
-      fetch(`${baseUrl}/api/portfolio-alerts`).then(r => r.json()).catch(() => null),
+      fetch(`${baseUrl}/api/portfolio-diagnosis`, internalFetch(baseUrl)).then(r => r.json()).catch(() => null),
+      fetch(`${baseUrl}/api/trade-ideas`, internalFetch(baseUrl)).then(r => r.json()).catch(() => null),
+      fetch(`${baseUrl}/api/portfolio-alerts`, internalFetch(baseUrl)).then(r => r.json()).catch(() => null),
     ]);
     
     if (!diagRes?.success) {

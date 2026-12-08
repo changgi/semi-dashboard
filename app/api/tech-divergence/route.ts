@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { fetchYahooHistory, fetchYahooQuote } from "@/lib/yahoo";
 import { createAdmin } from "@/lib/supabase";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const revalidate = 600; // 10분 캐시
 export const dynamic = "force-dynamic";
@@ -117,6 +118,9 @@ async function analyzeETF(pos: ETFPosition) {
 }
 
 export async function GET(_req: NextRequest) {
+  const denied = denyUnlessOwner(_req);
+  if (denied) return denied;
+
   try {
     // 병렬 배치로 분석 (rate limit 고려)
     const results: any[] = [];

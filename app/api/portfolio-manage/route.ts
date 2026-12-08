@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
@@ -21,6 +22,9 @@ export const maxDuration = 30;
 // POST - 새 보유종목 추가
 // ───────────────────────────────────────────────────────────
 export async function POST(req: NextRequest) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const body = await req.json();
     const { symbol, name, shares, avg_cost, currency } = body;
@@ -72,6 +76,9 @@ export async function POST(req: NextRequest) {
 // PATCH - 수량/평단 수정
 // ───────────────────────────────────────────────────────────
 export async function PATCH(req: NextRequest) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const body = await req.json();
     const { id, shares, avg_cost, name } = body;
@@ -128,6 +135,9 @@ export async function PATCH(req: NextRequest) {
 // DELETE - 보유종목 비활성화 (soft delete)
 // ───────────────────────────────────────────────────────────
 export async function DELETE(req: NextRequest) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const body = await req.json();
     const { id, symbol } = body;
@@ -165,6 +175,9 @@ export async function DELETE(req: NextRequest) {
 // GET - 전체 보유 + 비활성 목록
 // ───────────────────────────────────────────────────────────
 export async function GET(req: NextRequest) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const url = new URL(req.url);
     const includeInactive = url.searchParams.get("include_inactive") === "true";

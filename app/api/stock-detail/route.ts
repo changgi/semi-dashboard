@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
 import { fetchYahooQuotes, fetchYahooHistory } from "@/lib/yahoo";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
@@ -13,6 +14,9 @@ export const maxDuration = 45;
 // ═══════════════════════════════════════════════════════════
 
 export async function GET(req: NextRequest) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const { searchParams } = new URL(req.url);
     const symbol = searchParams.get("symbol");

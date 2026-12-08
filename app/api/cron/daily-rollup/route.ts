@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
   const debugKey = searchParams.get("key");
 
   const authorized =
-    isVercelCron ||
+    (!process.env.CRON_SECRET && isVercelCron) ||
     authHeader === `Bearer ${process.env.CRON_SECRET}` ||
     debugKey === process.env.CRON_SECRET;
 

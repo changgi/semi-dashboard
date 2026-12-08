@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
 import { fetchYahooQuotes } from "@/lib/yahoo";
+import { internalFetch, originOf } from "@/lib/internal-call";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
@@ -69,8 +70,8 @@ export async function GET(req: NextRequest) {
     
     // 1. 포트폴리오 진단 + 매매 아이디어 (내부 API)
     const [diagRes, ideasRes] = await Promise.all([
-      fetch(new URL("/api/portfolio-diagnosis", req.url)),
-      fetch(new URL("/api/trade-ideas", req.url)),
+      fetch(new URL("/api/portfolio-diagnosis", req.url), internalFetch(originOf(req.url))),
+      fetch(new URL("/api/trade-ideas", req.url), internalFetch(originOf(req.url))),
     ]);
     const diagnosis = await diagRes.json();
     const ideas = await ideasRes.json();

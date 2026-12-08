@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
 import { fetchYahooQuote, fetchYahooHistory } from "@/lib/yahoo";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const revalidate = 600; // 10분 캐시
 export const dynamic = "force-dynamic";
@@ -329,6 +330,9 @@ function computeThetaWarning(
 // ─────────────────────────────────────────────
 
 export async function GET(_req: NextRequest) {
+  const denied = denyUnlessOwner(_req);
+  if (denied) return denied;
+
   try {
     const supabase = createAdmin();
 

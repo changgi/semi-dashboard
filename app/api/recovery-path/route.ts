@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
+import { denyUnlessOwner } from "@/lib/api-guard";
+import { internalFetch, originOf } from "@/lib/internal-call";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
@@ -21,6 +23,9 @@ export const maxDuration = 30;
 // ═══════════════════════════════════════════════════════════
 
 export async function GET(req: NextRequest) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const supabase = createAdmin();
     
@@ -40,7 +45,7 @@ export async function GET(req: NextRequest) {
     
     // 진단 API 호출 (내부)
     const diagnosisUrl = new URL("/api/portfolio-diagnosis", req.url);
-    const diagRes = await fetch(diagnosisUrl);
+    const diagRes = await fetch(diagnosisUrl, internalFetch(originOf(req.url)));
     const diagnosis = await diagRes.json();
     
     if (!diagnosis.success) {

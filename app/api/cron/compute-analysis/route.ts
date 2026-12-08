@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
 
   // 인증 조건: (1) Vercel Cron 자동 실행 (2) CRON_SECRET Bearer (3) ?key=CRON_SECRET 쿼리
   const authorized =
-    isVercelCron ||
+    (!process.env.CRON_SECRET && isVercelCron) ||
     authHeader === `Bearer ${process.env.CRON_SECRET}` ||
     debugKey === process.env.CRON_SECRET;
 

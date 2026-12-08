@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
 import { fetchYahooQuotes, fetchYahooSymbolInfo, fetchYahooSymbolInfos } from "@/lib/yahoo";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
@@ -67,7 +68,10 @@ function normalizeSymbol(rawSymbol: string, currency: string = "USD"): {
   return { normalized: upper, wasModified: upper !== rawSymbol };
 }
 
-export async function GET() {
+export async function GET(req: Request) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const supabase = createAdmin();
 
@@ -256,6 +260,9 @@ export async function GET() {
 // body: { symbol, shares, avgCost, currency?, purchaseDate?, notes?, name? }
 // ═══════════════════════════════════════════════════════════
 export async function POST(req: NextRequest) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const body = await req.json();
     const { symbol, shares, avgCost, currency = "USD", purchaseDate, notes, name, id } = body;
@@ -361,6 +368,9 @@ export async function POST(req: NextRequest) {
 // DELETE: 종목 제거 (실제 삭제 안하고 is_active=false로)
 // ═══════════════════════════════════════════════════════════
 export async function DELETE(req: NextRequest) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id");

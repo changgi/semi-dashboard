@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
 import { fetchYahooQuotes } from "@/lib/yahoo";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
@@ -11,7 +12,10 @@ export const maxDuration = 60;
 // 대시보드의 모든 핵심 데이터를 하나의 리포트용으로 종합
 // ═══════════════════════════════════════════════════════════
 
-export async function GET() {
+export async function GET(req: Request) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const supabase = createAdmin();
 

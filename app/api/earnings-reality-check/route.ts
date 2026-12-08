@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { fetchYahooQuote, fetchYahooHistory } from "@/lib/yahoo";
 import { createAdmin } from "@/lib/supabase";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const revalidate = 300; // 5분 캐시
 export const dynamic = "force-dynamic";
@@ -262,6 +263,9 @@ function generateLearnings(scenario: any, kyleImpact: any[], event: EarningsEven
 }
 
 export async function GET(_req: NextRequest) {
+  const denied = denyUnlessOwner(_req);
+  if (denied) return denied;
+
   try {
     const [earnings, kylePortfolio] = await Promise.all([
       fetchRecentEarnings(),

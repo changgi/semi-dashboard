@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
+import { denyUnlessCronOrOwner } from "@/lib/api-guard";
+import { internalFetch, originOf } from "@/lib/internal-call";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -24,10 +26,16 @@ export const maxDuration = 300;
 // ═══════════════════════════════════════════════════════════
 
 export async function GET(req: NextRequest) {
+  const denied = denyUnlessCronOrOwner(req);
+  if (denied) return denied;
+
   return runSnapshot(req);
 }
 
 export async function POST(req: NextRequest) {
+  const denied = denyUnlessCronOrOwner(req);
+  if (denied) return denied;
+
   return runSnapshot(req);
 }
 
@@ -74,11 +82,11 @@ async function runSnapshot(req: NextRequest) {
     
     // 병렬로 모든 API 호출
     const [diagRes, ideasRes, focusRes, alertsRes, briefingRes] = await Promise.allSettled([
-      fetch(`${baseUrl}/api/portfolio-diagnosis`).then(r => r.json()),
-      fetch(`${baseUrl}/api/trade-ideas`).then(r => r.json()),
-      fetch(`${baseUrl}/api/todays-focus`).then(r => r.json()).catch(() => null),
-      fetch(`${baseUrl}/api/portfolio-alerts`).then(r => r.json()).catch(() => null),
-      fetch(`${baseUrl}/api/daily-briefing-v2`).then(r => r.json()).catch(() => null),
+      fetch(`${baseUrl}/api/portfolio-diagnosis`, internalFetch(baseUrl)).then(r => r.json()),
+      fetch(`${baseUrl}/api/trade-ideas`, internalFetch(baseUrl)).then(r => r.json()),
+      fetch(`${baseUrl}/api/todays-focus`, internalFetch(baseUrl)).then(r => r.json()).catch(() => null),
+      fetch(`${baseUrl}/api/portfolio-alerts`, internalFetch(baseUrl)).then(r => r.json()).catch(() => null),
+      fetch(`${baseUrl}/api/daily-briefing-v2`, internalFetch(baseUrl)).then(r => r.json()).catch(() => null),
     ]);
     
     const diag = diagRes.status === "fulfilled" ? diagRes.value : null;

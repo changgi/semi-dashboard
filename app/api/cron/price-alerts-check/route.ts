@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
 import { fetchYahooQuotes } from "@/lib/yahoo";
+import { denyUnlessCronOrOwner } from "@/lib/api-guard";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -18,10 +19,16 @@ export const maxDuration = 60;
 // ═══════════════════════════════════════════════════════════
 
 export async function GET(req: NextRequest) {
+  const denied = denyUnlessCronOrOwner(req);
+  if (denied) return denied;
+
   return runCheck();
 }
 
 export async function POST(req: NextRequest) {
+  const denied = denyUnlessCronOrOwner(req);
+  if (denied) return denied;
+
   return runCheck();
 }
 

@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
   const batchSize = parseInt(searchParams.get("batch") ?? "200", 10);
 
   const authorized =
-    isVercelCron ||
+    (!process.env.CRON_SECRET && isVercelCron) ||
     authHeader === `Bearer ${process.env.CRON_SECRET}` ||
     debugKey === process.env.CRON_SECRET;
 

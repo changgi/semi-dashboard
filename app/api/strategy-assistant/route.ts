@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
 import { fetchYahooQuotes, fetchYahooHistory } from "@/lib/yahoo";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
@@ -472,6 +473,9 @@ async function opportunityScan(ctx: any): Promise<Answer> {
 // POST
 // ═══════════════════════════════════════════════════════════
 export async function POST(req: NextRequest) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const { question } = await req.json();
     const ctx = await gatherContext();

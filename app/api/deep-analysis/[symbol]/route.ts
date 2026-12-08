@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { fetchYahooHistory, fetchYahooQuote } from "@/lib/yahoo";
 import { createAdmin } from "@/lib/supabase";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
@@ -420,6 +421,9 @@ export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ symbol: string }> }
 ) {
+  const denied = denyUnlessOwner(_req);
+  if (denied) return denied;
+
   try {
     const { symbol } = await params;
     const upper = symbol.toUpperCase();

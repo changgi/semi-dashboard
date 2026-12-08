@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
 import { fetchYahooQuotes, fetchYahooSymbolInfo } from "@/lib/yahoo";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
@@ -29,7 +30,10 @@ function normalizeSymbol(raw: string, currency: string = "USD"): string {
 // ═══════════════════════════════════════════════════════════
 // GET: 활성 알림 목록 + 실시간 진행 상태
 // ═══════════════════════════════════════════════════════════
-export async function GET() {
+export async function GET(req: Request) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const supabase = createAdmin();
 
@@ -150,6 +154,9 @@ export async function GET() {
 // body: { symbol, conditionType, targetValue, currency?, note?, referencePrice?, isOneTime? }
 // ═══════════════════════════════════════════════════════════
 export async function POST(req: NextRequest) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const body = await req.json();
     const {
@@ -229,6 +236,9 @@ export async function POST(req: NextRequest) {
 // DELETE: 알림 제거
 // ═══════════════════════════════════════════════════════════
 export async function DELETE(req: NextRequest) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id");

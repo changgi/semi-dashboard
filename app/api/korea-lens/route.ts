@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { fetchYahooQuotes, fetchYahooHistory } from "@/lib/yahoo";
 import { createAdmin } from "@/lib/supabase";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const revalidate = 900;
 export const dynamic = "force-dynamic";
@@ -108,7 +109,10 @@ const KOREAN_ETFS = [
 // ═══════════════════════════════════════════════════════════
 // GET
 // ═══════════════════════════════════════════════════════════
-export async function GET() {
+export async function GET(req: Request) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     // 1. 카일님 포트
     const supabase = createAdmin();
