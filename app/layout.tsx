@@ -3,9 +3,34 @@ import "./globals.css";
 import { GlobalErrorBoundary } from "@/components/GlobalErrorBoundary";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://semi-dashboard.vercel.app"),
   title: "SEMI TERMINAL // Real-time Semiconductor Dashboard",
   description:
     "Real-time semiconductor sector dashboard. NVDA, TSM, AVGO, AMD, MU and more.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "송창기 · ARCHIVE",
+    locale: "ko_KR",
+    title: "SEMI TERMINAL // 실시간 반도체 대시보드",
+    description:
+      "NVDA·TSM·AVGO·AMD·MU 등 반도체 섹터의 실시간 시세·매크로·뉴스·신호를 한 화면에서.",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "SEMI TERMINAL — 실시간 반도체 대시보드",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SEMI TERMINAL // 실시간 반도체 대시보드",
+    description: "NVDA·TSM·AVGO·AMD·MU 실시간 시세·신호 한 화면",
+    images: ["/og.png"],
+  },
   icons: {
     icon: "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>◢</text></svg>",
   },
