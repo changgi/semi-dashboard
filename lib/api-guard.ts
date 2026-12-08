@@ -66,7 +66,9 @@ export function denyUnlessOwner(req: RequestLike): NextResponse | null {
 export function denyUnlessCronOrOwner(req: RequestLike): NextResponse | null {
   const secret = (process.env.CRON_SECRET || "").trim();
   if (!secret) {
-    // 비밀값이 없으면 잠글 수단이 없다 — 최소한 소유자 게이트는 적용
+    // 비밀값이 없으면 잠글 수단이 없다 — Vercel Cron 표식은 허용하되(다른 크론 라우트와 같은 규칙)
+    // 화면에서의 수동 실행은 소유자 게이트로 확인한다.
+    if ((req.headers.get("x-vercel-cron") || "") === "1") return null;
     return denyUnlessOwner(req);
   }
 
