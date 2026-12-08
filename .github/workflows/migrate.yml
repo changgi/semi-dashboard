@@ -1,11 +1,43 @@
 name: Supabase Migration
 
+# ─────────────────────────────────────────────────────────────────────────────
+# 왜 이렇게 바뀌었나 (2026-12-09)
+#   · 2026-04-16 이후 이 워크플로는 19회 실행 전부 실패했다.
+#     마지막 실패(2026-12-08, run 47973895578)는 `Link project` 단계에서
+#     "Missing value for flag --project-ref" — 즉 secrets.SUPABASE_PROJECT_REF 가 비어 있었다.
+#   · 그리고 이 프로젝트의 원격 DB 에는 마이그레이션 이력이 아예 없다
+#     (대시보드 Migrations = "Run your first migration"). 스키마는 2026-04 에
+#     SQL Editor 로 손수 만들어졌기 때문이다. 그래서 ref 만 채우면
+#     `supabase db push` 가 4월 마이그레이션 15개를 이미 존재하는 스키마에
+#     다시 적용하려다 실패한다.
+#   · 따라서 (1) ref 는 Secret → Variable → 이 앱의 실제 ref 순으로 채우고,
+#     (2) 필수 시크릿이 없으면 CLI 사용법 더미 대신 읽을 수 있는 오류로 멈추고,
+#     (3) 손으로 적용해 둔 옛 마이그레이션을 한 번 baseline(적용됨으로 표시)한 뒤
+#     (4) 새 마이그레이션만 push 한다.
+#
+# 필요한 Repository secret (Settings → Secrets and variables → Actions)
+#   SUPABASE_ACCESS_TOKEN : https://supabase.com/dashboard/account/tokens
+#   SUPABASE_DB_PASSWORD  : Project Settings → Database → Database password
+# 선택
+#   SUPABASE_PROJECT_REF  : 비워 두면 아래 기본값(이 프로젝트의 ref)을 쓴다.
+# ─────────────────────────────────────────────────────────────────────────────
+
 on:
   push:
     branches: [main]
     paths:
       - "supabase/migrations/**"
   workflow_dispatch:
+
+concurrency:
+  group: supabase-migration
+  cancel-in-progress: false
+
+env:
+  # Secret → Variable → 이 앱의 실제 프로젝트 ref(semi-dashboard)
+  SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF || vars.SUPABASE_PROJECT_REF || 'zhhdbwxlurgozdqesfkp' }}
+  # 이 날짜 이전 마이그레이션은 워크플로가 생기기 전에 손으로 적용된 것 → baseline 대상
+  LEGACY_BASELINE_UNTIL: "20261201000000"
 
 jobs:
   migrate:
@@ -19,14 +51,49 @@ jobs:
         with:
           version: latest
 
+      - name: Preflight — required secrets
+        env:
+          ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          missing=""
+          [ -z "$ACCESS_TOKEN" ] && missing="$missing SUPABASE_ACCESS_TOKEN"
+          [ -z "$DB_PASSWORD" ] && missing="$missing SUPABASE_DB_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::필수 저장소 시크릿이 없습니다:$missing"
+            echo "Settings → Secrets and variables → Actions 에서 추가하세요."
+            echo "  SUPABASE_ACCESS_TOKEN : https://supabase.com/dashboard/account/tokens"
+            echo "  SUPABASE_DB_PASSWORD  : Project Settings → Database → Database password"
+            echo "  (SQL Editor 에서 손으로 적용하는 편이면 이 워크플로는 workflow_dispatch 로만 쓴다.)"
+            exit 1
+          fi
+          echo "project-ref=$SUPABASE_PROJECT_REF"
+
       - name: Link project
-        run: supabase link --project-ref ${{ secrets.SUPABASE_PROJECT_REF }}
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
+
+      - name: Baseline legacy migrations (once, idempotent)
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          set -euo pipefail
+          versions=$(ls supabase/migrations/*.sql \
+            | sed -n 's#.*/\([0-9]\{14\}\)_.*#\1#p' \
+            | awk -v cut="$LEGACY_BASELINE_UNTIL" '$1 < cut' \
+            | sort)
+          if [ -z "$versions" ]; then
+            echo "baseline 대상 없음"
+            exit 0
+          fi
+          echo "baseline(적용됨으로 표시): $versions"
+          supabase migration repair --status applied $versions
 
       - name: Push migrations
-        run: supabase db push
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: supabase db push
