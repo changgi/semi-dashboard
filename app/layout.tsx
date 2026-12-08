@@ -81,6 +81,17 @@ export default function RootLayout({
           {...hubNavGroup}
           strategy="afterInteractive"
         />
+        {/* KO/EN 이중언어 — ?lang=en · 하단 KO|EN 스위치.
+            하이드레이션(load) 뒤에 적용해 React 19 불일치 오류를 만들지 않는다.
+            블록 치환은 끄고 텍스트 노드·속성만 바꾼다(React가 소유한 구조 보존). */}
+        <script
+          src="/i18n.js"
+          defer
+          data-theme="dark"
+          data-blocks="off"
+          data-when="load"
+          data-delay="700"
+        />
       </body>
     </html>
   );
