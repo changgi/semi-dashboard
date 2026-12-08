@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import Script from "next/script";
 import { GlobalErrorBoundary } from "@/components/GlobalErrorBoundary";
+
+// hub-nav.js 가 document.currentScript 로 읽는 그룹 표식 (G4 개발·데이터 유틸)
+const hubNavGroup: Record<string, string> = { "data-group": "g4" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://semi-dashboard.vercel.app"),
@@ -33,6 +37,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>◢</text></svg>",
+    apple: "/apple-touch-icon.png",
   },
   manifest: "/manifest.json",
   appleWebApp: {
@@ -69,6 +74,13 @@ export default function RootLayout({
         <GlobalErrorBoundary>
           {children}
         </GlobalErrorBoundary>
+        {/* 제품군 공통 내비게이션 · hub-nav.js v1.0 (G4 개발·데이터 유틸) */}
+        <Script
+          id="hub-nav"
+          src="https://changgi.archives.ai.kr/hub/hub-nav.js"
+          {...hubNavGroup}
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
