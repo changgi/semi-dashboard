@@ -1865,9 +1865,16 @@
     var obs = new MutationObserver(function () {
       if (pending) return;
       pending = true;
-      setTimeout(function () { pending = false; applyAll(); }, 60);
+      setTimeout(function () { pending = false; applyAll(); }, 40);
     });
     obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    // Heavy dashboards stream panels in for several seconds after hydration; keep
+    // sweeping for a while so no panel is left in the source language.
+    var sweeps = 0;
+    var timer = setInterval(function () {
+      applyAll();
+      if (++sweeps >= 30) clearInterval(timer);
+    }, 400);
   }
 
   function boot() {
