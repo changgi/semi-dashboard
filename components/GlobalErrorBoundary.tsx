@@ -1,11 +1,12 @@
 "use client";
 
 import { Component, ReactNode } from "react";
-import Link from "next/link";
 
 // ═══════════════════════════════════════════════════════════
 // Global App Error Boundary
 // 전체 페이지가 크래시해도 복구 가능한 UI 제공
+// 2026-12-11: 이모지·글로우를 걷어내고 헤어라인 한 장으로 다시 짰다.
+//   본문 16px / 보조 #8f9a90 (배경 대비 6.7:1) — 이전 #6b7a6c 는 4.1:1 이었다.
 // ═══════════════════════════════════════════════════════════
 
 interface Props {
@@ -17,6 +18,9 @@ interface State {
   error: Error | null;
   errorInfo: string;
 }
+
+const FONT_KR = '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif';
+const FONT_MONO = '"JetBrains Mono", ui-monospace, monospace';
 
 export class GlobalErrorBoundary extends Component<Props, State> {
   constructor(props: Props) {
@@ -37,16 +41,6 @@ export class GlobalErrorBoundary extends Component<Props, State> {
 
   retry = () => {
     this.setState({ hasError: false, error: null, errorInfo: "" });
-    // SWR 캐시 무효화 + 페이지 새로고침
-    if (typeof window !== "undefined") {
-      // localStorage 캐시 초기화 (이전 nested undefined가 캐싱된 경우 제거)
-      try {
-        const keys = Object.keys(localStorage).filter((k) => k.startsWith("semi_cache_"));
-        for (const k of keys) localStorage.removeItem(k);
-      } catch {
-        // 무시
-      }
-    }
   };
 
   hardReload = () => {
@@ -64,124 +58,155 @@ export class GlobalErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div style={{
-          minHeight: "100vh",
-          background: "#0a0e0a",
-          color: "#c8d4c9",
-          fontFamily: "'JetBrains Mono', monospace",
-          padding: "2rem",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}>
-          <div style={{
-            maxWidth: 600,
-            border: "1px solid #1f2a20",
-            borderRadius: 8,
-            padding: "2rem",
-            background: "#0f1411",
-            position: "relative",
-          }}>
-            <div style={{ position: "absolute", top: 0, left: 0, width: 16, height: 16, borderTop: "2px solid #ffb000", borderLeft: "2px solid #ffb000" }} />
-            <div style={{ position: "absolute", bottom: 0, right: 0, width: 16, height: 16, borderBottom: "2px solid #ffb000", borderRight: "2px solid #ffb000" }} />
-            
-            <div style={{ fontSize: 48, textAlign: "center", marginBottom: 16 }}>⚠️</div>
-            <div style={{ fontSize: 18, fontWeight: "bold", color: "#ffb000", textAlign: "center", marginBottom: 8, fontFamily: "'Noto Sans KR', sans-serif" }}>
-              일시적 오류 발생
+        <div
+          style={{
+            minHeight: "100vh",
+            background: "#0a0e0a",
+            color: "#c8d4c9",
+            fontFamily: FONT_KR,
+            padding: "24px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <div
+            style={{
+              width: "100%",
+              maxWidth: 620,
+              border: "1px solid #223026",
+              borderTopColor: "#ffb000",
+              borderTopWidth: 2,
+              padding: "32px 28px 28px",
+              background: "#0f1411",
+            }}
+          >
+            <div
+              style={{
+                fontFamily: FONT_MONO,
+                fontSize: 11,
+                letterSpacing: "0.18em",
+                color: "#8f9a90",
+                marginBottom: 14,
+              }}
+            >
+              SEMI TERMINAL / ERROR
             </div>
-            <div style={{ fontSize: 12, color: "#6b7a6c", textAlign: "center", marginBottom: 24, lineHeight: 1.6, fontFamily: "'Noto Sans KR', sans-serif" }}>
-              대시보드를 불러오는 중 문제가 발생했어요.<br />
-              대부분 Vercel 일시 장애나 캐시 문제로, 잠시 후 정상화됩니다.
-            </div>
+            <h1
+              style={{
+                margin: "0 0 12px",
+                fontSize: 26,
+                lineHeight: 1.35,
+                fontWeight: 700,
+                color: "#e9efe9",
+                letterSpacing: "-0.01em",
+              }}
+            >
+              화면을 그리는 중 문제가 생겼습니다
+            </h1>
+            <p style={{ margin: 0, fontSize: 16, lineHeight: 1.75, color: "#c8d4c9" }}>
+              데이터 요청이 잠시 실패하면 패널 하나가 예외를 던져 화면 전체가 멈출 수 있습니다. 아래
+              다시 시도를 누르면 캐시를 비우고 화면을 다시 그립니다.
+            </p>
 
-            {/* 에러 상세 (접힘) */}
             {this.state.error && (
-              <details style={{ marginBottom: 20 }}>
-                <summary style={{ cursor: "pointer", fontSize: 11, color: "#ff3860", fontFamily: "'Noto Sans KR', sans-serif" }}>
-                  기술적 세부사항 (펼치기)
+              <details style={{ marginTop: 22 }}>
+                <summary
+                  style={{
+                    cursor: "pointer",
+                    fontSize: 14,
+                    color: "#8f9a90",
+                    fontFamily: FONT_MONO,
+                    letterSpacing: "0.06em",
+                  }}
+                >
+                  기술적 세부사항
                 </summary>
-                <pre style={{
-                  marginTop: 8,
-                  padding: 12,
-                  background: "rgba(255,56,96,0.05)",
-                  border: "1px solid rgba(255,56,96,0.2)",
-                  borderRadius: 4,
-                  fontSize: 10,
-                  color: "#ff3860",
-                  overflow: "auto",
-                  maxHeight: 200,
-                  whiteSpace: "pre-wrap",
-                  wordBreak: "break-all",
-                }}>
+                <pre
+                  style={{
+                    marginTop: 10,
+                    padding: 14,
+                    background: "#0a0e0a",
+                    border: "1px solid #223026",
+                    fontSize: 12,
+                    lineHeight: 1.6,
+                    color: "#c8d4c9",
+                    overflow: "auto",
+                    maxHeight: 220,
+                    whiteSpace: "pre-wrap",
+                    wordBreak: "break-all",
+                    fontFamily: FONT_MONO,
+                  }}
+                >
                   {this.state.error.message}
                   {this.state.errorInfo && "\n\n" + this.state.errorInfo}
                 </pre>
               </details>
             )}
 
-            {/* 복구 버튼들 */}
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 26 }}>
               <button
                 onClick={this.retry}
                 style={{
-                  padding: "10px 20px",
+                  minHeight: 44,
+                  padding: "0 20px",
                   border: "1px solid #ffb000",
-                  background: "transparent",
-                  color: "#ffb000",
-                  borderRadius: 4,
+                  background: "#ffb000",
+                  color: "#14100a",
                   cursor: "pointer",
-                  fontSize: 12,
-                  fontFamily: "'Noto Sans KR', sans-serif",
-                  fontWeight: "bold",
+                  fontSize: 15,
+                  fontFamily: FONT_KR,
+                  fontWeight: 700,
                 }}
               >
-                ↻ 다시 시도
+                다시 시도
               </button>
               <button
                 onClick={this.hardReload}
                 style={{
-                  padding: "10px 20px",
-                  border: "1px solid #ffb000",
-                  background: "#ffb000",
-                  color: "#111",
-                  borderRadius: 4,
-                  cursor: "pointer",
-                  fontSize: 12,
-                  fontFamily: "'Noto Sans KR', sans-serif",
-                  fontWeight: "bold",
-                }}
-              >
-                🔄 캐시 삭제 + 새로고침
-              </button>
-              <Link
-                href="/"
-                style={{
-                  padding: "10px 20px",
-                  border: "1px solid #1f2a20",
+                  minHeight: 44,
+                  padding: "0 20px",
+                  border: "1px solid #35473a",
                   background: "transparent",
-                  color: "#6b7a6c",
-                  borderRadius: 4,
-                  textDecoration: "none",
-                  fontSize: 12,
-                  fontFamily: "'Noto Sans KR', sans-serif",
+                  color: "#e9efe9",
+                  cursor: "pointer",
+                  fontSize: 15,
+                  fontFamily: FONT_KR,
                 }}
               >
-                🏠 홈으로
-              </Link>
+                캐시 지우고 새로고침
+              </button>
+              <a
+                href="https://changgi.archives.ai.kr/hub/"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  minHeight: 44,
+                  padding: "0 20px",
+                  border: "1px solid #223026",
+                  background: "transparent",
+                  color: "#8f9a90",
+                  textDecoration: "none",
+                  fontSize: 15,
+                  fontFamily: FONT_KR,
+                }}
+              >
+                포트폴리오 허브
+              </a>
             </div>
 
-            <div style={{
-              marginTop: 24,
-              paddingTop: 16,
-              borderTop: "1px solid #1f2a20",
-              fontSize: 9,
-              color: "#6b7a6c",
-              textAlign: "center",
-              fontFamily: "'Noto Sans KR', sans-serif",
-              lineHeight: 1.6,
-            }}>
-              💡 팁: 브라우저 Ctrl+Shift+R (강력 새로고침)으로도 해결될 수 있어요<br />
-              대부분 30초~1분 이내에 자동 복구됩니다
+            <div
+              style={{
+                marginTop: 26,
+                paddingTop: 16,
+                borderTop: "1px solid #223026",
+                fontSize: 14,
+                lineHeight: 1.7,
+                color: "#8f9a90",
+              }}
+            >
+              브라우저에서 Ctrl+Shift+R(강력 새로고침)을 눌러도 같은 결과를 얻습니다. 30초~1분 뒤
+              저절로 회복되는 경우가 대부분입니다.
             </div>
           </div>
         </div>

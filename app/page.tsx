@@ -910,7 +910,7 @@ export default function Dashboard() {
           <span className="dim">│</span>
           <span className="dim">STORE: SUPABASE (SEOUL)</span>
           <span className="dim">│</span>
-          <span className="dim">HOST: VERCEL · BUILD v8.11</span>
+          <span className="dim">HOST: VERCEL · BUILD v8.12</span>
           <span className="dim">│</span>
           <a
             href="https://github.com/changgi/semi-dashboard"
@@ -928,6 +928,24 @@ export default function Dashboard() {
             className="dim hover:text-[var(--amber)] underline-offset-2 hover:underline"
           >
             README
+          </a>
+          <span className="dim">│</span>
+          <a
+            href="https://changgi.archives.ai.kr/hub/"
+            target="_blank"
+            rel="noopener"
+            className="dim hover:text-[var(--amber)] underline-offset-2 hover:underline"
+          >
+            제품군 · 218
+          </a>
+          <span className="dim">│</span>
+          <a
+            href="https://changgi.archives.ai.kr/architecture.html"
+            target="_blank"
+            rel="noopener"
+            className="dim hover:text-[var(--amber)] underline-offset-2 hover:underline"
+          >
+            아키텍처
           </a>
         </div>
         <div className="flex items-center gap-4">

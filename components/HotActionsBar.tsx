@@ -37,12 +37,19 @@ export function HotActionsBar() {
     refreshInterval: 30000, // 30초
   });
 
-  const scoreColorClass = data?.score.color === "green" ? "text-[#00ff88]"
-                        : data?.score.color === "red"   ? "text-[#ff5c7d]"
+  // 응답이 부분적일 수 있다 — 401 본문({success:false})·점수 없는 응답에서도 화면이 죽지 않게
+  // score 를 한 번만 확인하고 모든 하위 접근은 그 값에서만 한다.
+  const score = data?.success ? data.score : undefined;
+  const metrics = score ? data?.metrics : undefined;
+  const portfolio = score ? data?.portfolio : null;
+  const alerts = (score ? data?.alerts : []) ?? [];
+
+  const scoreColorClass = score?.color === "green" ? "text-[#00ff88]"
+                        : score?.color === "red"   ? "text-[#ff5c7d]"
                         : "text-[var(--amber)]";
 
-  const scoreBgClass = data?.score.color === "green" ? "bg-[rgba(0,255,136,0.08)] border-[#00ff88]/30"
-                     : data?.score.color === "red"   ? "bg-[rgba(255,56,96,0.08)] border-[#ff3860]/30"
+  const scoreBgClass = score?.color === "green" ? "bg-[rgba(0,255,136,0.08)] border-[#00ff88]/30"
+                     : score?.color === "red"   ? "bg-[rgba(255,56,96,0.08)] border-[#ff3860]/30"
                      : "bg-[rgba(255,176,0,0.08)] border-[var(--amber)]/40";
 
   return (
@@ -57,7 +64,7 @@ export function HotActionsBar() {
         )}
 
         {/* Today's Score (최우선) */}
-        {data?.success && (
+        {score && (
           <>
             <a
               href="#today-view"
@@ -66,79 +73,78 @@ export function HotActionsBar() {
             >
               <span className="text-[8px] dim kr hidden sm:inline">SCORE</span>
               <span className={`text-[16px] sm:text-[18px] font-bold ${scoreColorClass}`}>
-                {data.score.value}
+                {score.value}
               </span>
               <span className={`text-[9px] font-bold kr ${scoreColorClass}`}>
-                {data.score.label}
+                {score.label}
               </span>
             </a>
 
             {/* 핵심 지표 3개 */}
-            {data.metrics.vix && (
+            {metrics?.vix && (
               <div className="flex items-center gap-1 shrink-0 border border-[var(--border)] rounded px-2 py-1">
                 <span className="text-[8px] dim">VIX</span>
                 <span className={`text-[11px] font-bold ${
-                  data.metrics.vix.value > 25 ? "text-[#ff5c7d]" :
-                  data.metrics.vix.value < 13 ? "text-[var(--amber)]" : "tick"
+                  metrics.vix.value > 25 ? "text-[#ff5c7d]" :
+                  metrics.vix.value < 13 ? "text-[var(--amber)]" : "tick"
                 }`}>
-                  {data.metrics.vix.value}
+                  {metrics.vix.value}
                 </span>
               </div>
             )}
 
-            {data.metrics.krw && (
+            {metrics?.krw && (
               <div className="flex items-center gap-1 shrink-0 border border-[var(--border)] rounded px-2 py-1">
                 <span className="text-[8px] dim">₩/$</span>
                 <span className={`text-[11px] font-bold ${
-                  data.metrics.krw.value > 1450 ? "text-[#00ff88]" :
-                  data.metrics.krw.value > 1350 ? "text-[var(--amber)]" : "tick"
+                  metrics.krw.value > 1450 ? "text-[#00ff88]" :
+                  metrics.krw.value > 1350 ? "text-[var(--amber)]" : "tick"
                 }`}>
-                  {data.metrics.krw.value}
+                  {metrics.krw.value}
                 </span>
               </div>
             )}
 
-            {data.metrics.soxx && (
+            {metrics?.soxx && (
               <div className="flex items-center gap-1 shrink-0 border border-[var(--border)] rounded px-2 py-1">
                 <span className="text-[8px] dim">SOXX</span>
                 <span className={`text-[11px] font-bold ${
-                  data.metrics.soxx.positive ? "up" : "down"
+                  metrics.soxx.positive ? "up" : "down"
                 }`}>
-                  {data.metrics.soxx.positive ? "+" : ""}
-                  {data.metrics.soxx.value}%
+                  {metrics.soxx.positive ? "+" : ""}
+                  {metrics.soxx.value}%
                 </span>
               </div>
             )}
 
             {/* 포트폴리오 요약 (있을 때만) */}
-            {data.portfolio && (
+            {portfolio && (
               <a
                 href="#portfolio"
                 className="flex items-center gap-1 sm:gap-2 shrink-0 border border-[var(--amber-dim)] bg-[rgba(255,176,0,0.03)] rounded px-2 sm:px-3 py-1 hover:bg-[rgba(255,176,0,0.08)] transition-colors"
                 title="내 포트폴리오로 이동"
               >
-                <span className="text-[8px] dim kr hidden sm:inline">💼 MY PORT</span>
-                <span className="text-[11px] tick font-bold sm:hidden">💼</span>
+                <span className="text-[8px] dim kr hidden sm:inline">MY PORT</span>
                 <span className="text-[11px] font-bold tick">
-                  ${data.portfolio.totalValue.toLocaleString()}
+                  ${portfolio.totalValue.toLocaleString()}
                 </span>
                 <span className={`text-[10px] font-bold ${
-                  data.portfolio.totalGainPct >= 0 ? "up" : "down"
+                  portfolio.totalGainPct >= 0 ? "up" : "down"
                 }`}>
-                  {data.portfolio.totalGainPct >= 0 ? "+" : ""}
-                  {data.portfolio.totalGainPct.toFixed(1)}%
+                  {portfolio.totalGainPct >= 0 ? "+" : ""}
+                  {portfolio.totalGainPct.toFixed(1)}%
                 </span>
                 <span className="text-[8px] dim hidden sm:inline">
-                  오늘 {data.portfolio.dayChangePct >= 0 ? "+" : ""}
-                  {data.portfolio.dayChangePct.toFixed(2)}%
+                  오늘 {portfolio.dayChangePct >= 0 ? "+" : ""}
+                  {portfolio.dayChangePct.toFixed(2)}%
                 </span>
               </a>
             )}
 
             {/* 알림 메시지 (스크롤로) */}
-            {data.alerts.length > 0 && (
+            {alerts.length > 0 && (
               <div className="hidden lg:flex items-center gap-3 shrink-0 ml-2 text-[10px]">
-                {(data.alerts ?? []).map((alert, i) => (
+                {alerts.map((alert, i) => (
                   <span key={i} className="dim hover:bright kr">
                     {alert}
                   </span>
@@ -155,7 +161,7 @@ export function HotActionsBar() {
                 className="text-[9px] dim hover:text-[var(--amber)] kr"
                 title="일일 리포트 PDF"
               >
-                📄 리포트
+                리포트
               </a>
               <span className="dim">·</span>
               <a
@@ -163,7 +169,7 @@ export function HotActionsBar() {
                 className="text-[9px] dim hover:text-[var(--amber)] kr"
                 title="한국 반도체"
               >
-                🇰🇷 KOREA
+                KOREA
               </a>
               <span className="dim">·</span>
               <a
@@ -171,7 +177,7 @@ export function HotActionsBar() {
                 className="text-[9px] dim hover:text-[var(--amber)] kr"
                 title="백테스트"
               >
-                🧪 BT
+                BACKTEST
               </a>
               <span className="dim">·</span>
               <button
@@ -179,7 +185,7 @@ export function HotActionsBar() {
                 className="text-[9px] dim hover:text-[var(--amber)] kr flex items-center gap-1"
                 title="종목 검색 (Ctrl+K)"
               >
-                🔍 검색
+                검색
                 <kbd className="hidden md:inline text-[7px] dim border border-[var(--border)] px-1 rounded">⌘K</kbd>
               </button>
             </div>

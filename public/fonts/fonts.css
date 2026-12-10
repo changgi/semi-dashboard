@@ -1,0 +1,5 @@
+/* Self-hosted webfonts — JetBrains Mono · Fraunces (SIL OFL 1.1). No third-party font CDN. */
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:300 800;font-display:swap;src:url('/fonts/JetBrainsMono-latin-ext.woff2') format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:300 800;font-display:swap;src:url('/fonts/JetBrainsMono-latin.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300 800;font-display:swap;src:url('/fonts/Fraunces-latin-ext.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300 800;font-display:swap;src:url('/fonts/Fraunces-latin.woff2') format('woff2');}

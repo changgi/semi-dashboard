@@ -2,7 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap");
+/* 서체는 저장소 안에서 직접 서빙한다 — 외부 폰트 CDN 요청 0건.
+   JetBrains Mono · Fraunces 는 SIL OFL 1.1, woff2 4개(약 182KB). 한국어는 시스템 서체로 폴백. */
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:300 800;font-display:swap;src:url('/fonts/JetBrainsMono-latin-ext.woff2') format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:300 800;font-display:swap;src:url('/fonts/JetBrainsMono-latin.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300 800;font-display:swap;src:url('/fonts/Fraunces-latin-ext.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300 800;font-display:swap;src:url('/fonts/Fraunces-latin.woff2') format('woff2');}
 
 :root {
   --bg: #0a0e0a;
@@ -130,10 +135,10 @@ body::after {
 }
 
 .serif {
-  font-family: "Fraunces", serif;
+  font-family: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
 }
 .kr {
-  font-family: "Noto Sans KR", sans-serif;
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", system-ui, sans-serif;
 }
 
 .panel {
