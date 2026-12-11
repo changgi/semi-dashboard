@@ -174,7 +174,7 @@ openssl rand -base64 32
 |---|---|---|
 | `deploy-prebuilt.yml` | push (main) | GitHub 러너에서 `vercel build` → `vercel deploy --prebuilt` (**현재 실제 배포 경로**, Vercel 빌드 머신 미사용, 배포 후 200 확인) |
 | `deploy.yml` | (수동 비활성) | 원래 lint·type-check + Vercel 배포를 겸했으나, 배포는 `deploy-prebuilt.yml`로 일원화해 GitHub에서 **disabled** 상태입니다. 안의 `lint-typecheck` 잡은 로컬 검사와 같은 명령입니다 |
-| `migrate.yml` | `supabase/migrations/**` 변경 | `supabase db push` |
+| `migrate.yml` | (수동 비활성, 2026-12-11) | `supabase db push` — `SUPABASE_ACCESS_TOKEN`·`SUPABASE_DB_PASSWORD` 가 없어 모든 실행이 preflight에서 실패했고, DB는 SQL Editor로 관리해 왔으므로 GitHub에서 **disabled** 로 두었습니다. 마이그레이션을 CLI로 옮길 때 두 시크릿을 넣고 `gh workflow enable migrate.yml -R changgi/semi-dashboard` 로 되살립니다 |
 
 리포지토리 Secrets: `VERCEL_TOKEN`(이 프로젝트만 범위 지정), `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF`, `SUPABASE_DB_PASSWORD`.
 `VERCEL_ORG_ID`·`VERCEL_PROJECT_ID`는 비밀이 아니라 `deploy-prebuilt.yml` 안에 상수로 들어 있습니다.
