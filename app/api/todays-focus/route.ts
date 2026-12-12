@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { internalFetch, originOf } from "@/lib/internal-call";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
@@ -53,6 +54,9 @@ interface TodaysFocus {
 }
 
 export async function GET(req: NextRequest) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const baseUrl = new URL(req.url).origin;
     

@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
+import { denyUnlessOwner } from "@/lib/api-guard";
+import { internalFetch } from "@/lib/internal-call";
 
 export const revalidate = 300; // 5분
 export const dynamic = "force-dynamic";
@@ -30,7 +32,9 @@ async function fetchInternal(path: string, req?: Request): Promise<any> {
     }
     if (!baseUrl) baseUrl = "http://localhost:3000";
     
+    // 내부 호출 증명 — 소유자 게이트(OWNER_TOKEN)가 켜져 있어도 서버 간 호출은 통과한다
     const res = await fetch(`${baseUrl}${path}`, {
+      ...internalFetch(baseUrl),
       signal: AbortSignal.timeout(25000),
     });
     if (!res.ok) return null;
@@ -41,6 +45,9 @@ async function fetchInternal(path: string, req?: Request): Promise<any> {
 }
 
 export async function GET(req: Request) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     // 모든 데이터 병렬 수집
     const [portfolio, posGuide, korea, news, calendar, earnings] = await Promise.all([

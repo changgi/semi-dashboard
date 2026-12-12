@@ -1,12 +1,16 @@
 import { NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase";
+import { denyUnlessOwner } from "@/lib/api-guard";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 15;
 
 // 최근 24시간 내 포트 경보 반환
 
-export async function GET() {
+export async function GET(req: Request) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     const supabase = createAdmin();
     

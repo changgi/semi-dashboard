@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { denyUnlessOwner } from "@/lib/api-guard";
+import { internalFetch } from "@/lib/internal-call";
 
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
@@ -24,6 +25,7 @@ async function fetchInternal(path: string): Promise<any> {
       ? `https://${process.env.VERCEL_URL}`
       : "http://localhost:3000";
     const res = await fetch(`${baseUrl}${path}`, {
+      ...internalFetch(baseUrl),
       signal: AbortSignal.timeout(20000),
     });
     if (!res.ok) return null;

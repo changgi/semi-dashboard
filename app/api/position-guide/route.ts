@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { denyUnlessOwner } from "@/lib/api-guard";
+import { internalFetch } from "@/lib/internal-call";
 
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
@@ -58,8 +60,8 @@ async function fetchInternal(path: string, req?: Request): Promise<any> {
     }
     
     const res = await fetch(`${baseUrl}${path}`, {
+      ...internalFetch(baseUrl, { headers: { "User-Agent": "Internal-Fetch" } }),
       signal: AbortSignal.timeout(25000),
-      headers: { "User-Agent": "Internal-Fetch" },
     });
     if (!res.ok) {
       console.warn(`[position-guide] ${path} → HTTP ${res.status}`);
@@ -76,6 +78,9 @@ async function fetchInternal(path: string, req?: Request): Promise<any> {
 // GET
 // ═══════════════════════════════════════════════════════════
 export async function GET(req: Request) {
+  const denied = denyUnlessOwner(req);
+  if (denied) return denied;
+
   try {
     // 1. 모든 데이터 병렬 수집 (req 전달로 올바른 URL 사용)
     const [portfolio, risk, briefing, sector, news, calendar, earnings] = await Promise.all([

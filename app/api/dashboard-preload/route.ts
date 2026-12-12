@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { internalFetch } from "@/lib/internal-call";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 45;
@@ -30,6 +31,7 @@ export async function GET(req: NextRequest) {
     WARMUP_TARGETS.map(async (path) => {
       try {
         const res = await fetch(`${baseUrl}${path}`, {
+          ...internalFetch(baseUrl),
           signal: AbortSignal.timeout(30000),
         });
         return {

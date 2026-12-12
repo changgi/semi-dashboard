@@ -27,7 +27,11 @@
 
 ### 2-1. 소유자 게이트 (`lib/owner-gate.ts` · `lib/api-guard.ts`)
 
-개인 자산·상태 변경 라우트 48개의 **모든 핸들러 첫 줄**에 `denyUnlessOwner(req)` 를 넣었다(51개 핸들러).
+개인 자산·상태 변경 라우트 55개의 **모든 핸들러 첫 줄**에 `denyUnlessOwner(req)` 를 넣었다(58개 핸들러).
+2026-12-12 점검에서 **포트폴리오 파생 라우트 7개**(`/api/todays-focus`·`/api/trade-ideas`·`/api/daily-briefing-v2`·`/api/morning-brief`·`/api/position-guide`·`/api/portfolio-alerts`·`/api/snapshot-archive`)가
+개인 테이블을 직접 읽지 않고 내부 호출로 값을 가져와 게이트를 빠져나가던 것을 막았다(실측: 무인증 `GET /api/todays-focus` 가 `portfolioHealth`·`lossPct` 반환).
+같은 날 `morning-brief`·`position-guide`·`email-briefing`·`cron/journal-snapshot`·`dashboard-preload` 의 내부 호출에 `internalFetch` 헤더를 붙여,
+게이트를 켠 뒤에도 **소유자 화면에서는 포트폴리오가 `$0` 으로 비던 문제**를 함께 고쳤다.
 판정 순서:
 
 1. `x-internal-key: <CRON_SECRET>` — 서버 간 호출(`internalFetch`)
@@ -108,12 +112,12 @@ curl -s https://semi-dashboard.vercel.app/api/health | head -c 300
 
 ```bash
 npx tsx --test tests/owner-gate.test.ts            # 게이트 판정 14건
-npx tsx --test tests/route-guard-coverage.test.ts  # 라우트 누락 0건(구조 시험 6건)
+npx tsx --test tests/route-guard-coverage.test.ts  # 라우트 누락 0건(구조 시험 7건)
 npx tsc --noEmit
 npx next build
 ```
 
-`tests/route-guard-coverage.test.ts` 는 **새 라우트가 개인 테이블을 만지면서 게이트를 빠뜨리면 깨진다.**
+`tests/route-guard-coverage.test.ts` 는 **새 라우트가 개인 테이블을 만지거나 포트폴리오 API 를 내부 호출하면서 게이트를 빠뜨리면 깨진다**(2026-12-12 시험 1건 추가).
 
 ---
 

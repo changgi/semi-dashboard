@@ -66,6 +66,49 @@ test("개인 자산 테이블을 만지는 라우트는 모두 게이트를 부�
   assert.deepEqual(offenders, [], `게이트 없는 라우트: ${offenders.join(", ")}`);
 });
 
+/**
+ * 포트폴리오·매매일지에서 파생한 값을 돌려주는 라우트.
+ * 직접 개인 테이블을 읽지 않고 내부 호출로 가져오기 때문에 위 시험을 빠져나간다
+ * (2026-12-12 실측: /api/todays-focus 가 무인증 200 으로 portfolioHealth·lossPct 를 반환).
+ */
+const PORTFOLIO_ENDPOINTS = new Set([
+  "portfolio",
+  "portfolio-diagnosis",
+  "portfolio-risk",
+  "portfolio-alerts",
+  "portfolio-analytics",
+  "portfolio-consolidated",
+  "portfolio-manage",
+  "recovery-path",
+  "exit-strategy",
+  "journal",
+  "price-alerts",
+]);
+
+/** 라우트 소스가 부르는 내부 API 이름(첫 세그먼트) */
+function referencedEndpoints(src: string): Set<string> {
+  const out = new Set<string>();
+  for (const m of src.matchAll(/\/api\/([a-z0-9\-[\]]+)/g)) {
+    out.add(m[1]);
+  }
+  return out;
+}
+
+test("포트폴리오 파생 라우트는 게이트를 부른다", () => {
+  const offenders: string[] = [];
+  for (const [file, src] of routeSources) {
+    const path = routePath(file);
+    if (path.startsWith("/api/cron")) continue; // 크론은 CRON_SECRET 으로 판정
+    if (path === "/api/dashboard-preload") continue; // 워밍업 전용 — 응답에 값을 담지 않는다
+    if (path === "/api/owner-login") continue; // 게이트를 여는 라우트 자신
+    if (src.includes("denyUnlessOwner")) continue;
+
+    const personal = [...referencedEndpoints(src)].filter((e) => PORTFOLIO_ENDPOINTS.has(e));
+    if (personal.length > 0) offenders.push(`${path} → ${personal.join(",")}`);
+  }
+  assert.deepEqual(offenders, [], `게이트 없는 파생 라우트: ${offenders.join(" | ")}`);
+});
+
 test("게이트를 부르는 라우트는 핸들러마다 한 번씩 부른다", () => {
   const problems: string[] = [];
   for (const [file, src] of routeSources) {
