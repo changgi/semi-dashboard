@@ -4,7 +4,7 @@ import styles from "./welcome.module.css";
 /**
  * 공개 안내면 — 소유자 게이트 앞의 정적 페이지.
  *
- * 왜 필요한가: 2026-12-09 이후 개인 자산 라우트 48개가 OWNER_TOKEN 으로 잠겼다.
+ * 왜 필요한가: 2026-12-09 이후 개인 자산 라우트가 OWNER_TOKEN 으로 잠겼다.
  * 잠기기 전에는 방문자도 대시보드가 그려졌지만, 지금은 데이터 호출이 모두 401 이라
  * 패널이 예외로 죽고 오류 화면만 남았다(2026-12-11 실측 47.0 F · 콘솔 오류 42건).
  * 그래서 방문자에게는 제품을 설명하는 정적 페이지를 보여 주고, 소유자만 대시보드로 보낸다.
@@ -90,7 +90,7 @@ export default function WelcomePage() {
                 <div className={styles.figure}>
                   <dt>API 라우트</dt>
                   <dd>
-                    118 <small>48개 소유자 게이트</small>
+                    118 <small>55개 소유자 게이트</small>
                   </dd>
                 </div>
                 <div className={styles.figure}>
@@ -192,7 +192,7 @@ export default function WelcomePage() {
             </ol>
             <p className={styles.sectionLeadAfter}>
               키가 없는 방문자에게는 데이터가 한 건도 전송되지 않습니다. 시세와 보유 종목, 일지가
-              담긴 라우트 48개가 모두 같은 게이트를 지나기 때문입니다.
+              담긴 라우트 55개가 모두 같은 게이트를 지나기 때문입니다.
             </p>
           </div>
         </section>
@@ -219,7 +219,7 @@ export default function WelcomePage() {
                 </tr>
                 <tr>
                   <th scope="row">경계</th>
-                  <td>개인 자산 라우트 48개는 소유자 토큰과 같은 출처 판정을 함께 봅니다. 외부 클라이언트는 401로 막힙니다.</td>
+                  <td>개인 자산·포트폴리오 파생 라우트 55개는 소유자 토큰과 같은 출처 판정을 함께 봅니다. 외부 클라이언트는 401로 막힙니다.</td>
                 </tr>
                 <tr>
                   <th scope="row">활자</th>
@@ -272,7 +272,7 @@ export default function WelcomePage() {
           <div className={styles.colophon}>
             <span>© 2026 송창기 · SEMI TERMINAL</span>
             <span>NOT FINANCIAL ADVICE</span>
-            <span>v8.12 · 2026-12-11 갱신</span>
+            <span>v8.13 · 2026-12-12 갱신</span>
           </div>
         </div>
       </footer>
