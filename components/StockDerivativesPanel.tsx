@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import useSWR from "swr";
 
 import { safeFetcher } from "@/lib/swr-config";
@@ -10,6 +10,7 @@ const fetcher = safeFetcher;
 // 스파크라인 (내부 재사용)
 // ─────────────────────────────────────────────────────────
 function Sparkline({ data, color, width = 70, height = 24 }: { data: number[]; color: string; width?: number; height?: number }) {
+  const reactId = useId(); // 그라데이션 id — 렌더마다 같게(하이드레이션 안전)
   if (!data || data.length < 2) return null;
   const min = Math.min(...data);
   const max = Math.max(...data);
@@ -22,7 +23,7 @@ function Sparkline({ data, color, width = 70, height = 24 }: { data: number[]; c
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   });
   const linePath = `M ${points.join(" L ")}`;
-  const gradId = `spk-${Math.random().toString(36).slice(2)}`;
+  const gradId = `spk-${reactId.replace(/:/g, "")}`; // nextsast:ignore KR-GOV-KISA-2-09-RAND-001, ULTRA-CRYPTO-006 — React useId(보안 난수 아님)
   return (
     <svg width={width} height={height}>
       <defs>

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { fetchYahooHistory } from "@/lib/yahoo";
 import { createAdmin } from "@/lib/supabase";
 import { denyUnlessOwner } from "@/lib/api-guard";
+import { gaussianRandom } from "@/lib/secure-random";
 
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
@@ -77,12 +78,8 @@ function mean(arr: number[]): number {
   return arr.length === 0 ? 0 : arr.reduce((s, x) => s + x, 0) / arr.length;
 }
 
-// Box-Muller 정규분포 생성
-function randn(): number {
-  const u1 = Math.random() || 1e-10;
-  const u2 = Math.random();
-  return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
-}
+// Box-Muller 정규분포 생성 — lib/secure-random.ts (crypto.getRandomValues) 사용
+const randn = gaussianRandom;
 
 // Cholesky 분해 (포트폴리오 상관을 반영한 다변량 정규)
 function cholesky(matrix: number[][]): number[][] {

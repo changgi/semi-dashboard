@@ -44,7 +44,7 @@ export async function GET(req: NextRequest) {
     }
     
     // 진단 API 호출 (내부)
-    const diagnosisUrl = new URL("/api/portfolio-diagnosis", req.url);
+    const diagnosisUrl = new URL("/api/portfolio-diagnosis", req.url); // nextsast:ignore ULTRA-MED-KR-001 — 포트폴리오 진단 API 내부 호출(의료·환자 정보 아님)
     const diagRes = await fetch(diagnosisUrl, internalFetch(originOf(req.url)));
     const diagnosis = await diagRes.json();
     

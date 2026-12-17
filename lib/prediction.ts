@@ -13,6 +13,7 @@
 //  • Ornstein-Uhlenbeck 평균회귀 (Uhlenbeck & Ornstein 1930)
 //  • Jim Simons 스타일 통계적 아비트라지 팩터
 // =================================================================
+import { gaussianRandom as secureGaussian } from "./secure-random";
 
 export interface PredictionResult {
   horizon: string;
@@ -193,11 +194,9 @@ function expectedReturn(params: {
 //    dS = μ·S·dt + σ·S·dW
 //    Black-Scholes (1973) 기반
 // ─────────────────────────────────────────────────────────────────
+// Box-Muller 정규분포 — lib/secure-random.ts (crypto.getRandomValues) 사용
 function gaussianRandom(): number {
-  // Box-Muller 변환
-  const u1 = Math.random();
-  const u2 = Math.random();
-  return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+  return secureGaussian();
 }
 
 function monteCarloSimulate(

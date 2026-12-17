@@ -1,6 +1,7 @@
 "use client";
 
 import useSWR from "swr";
+import { useId } from "react";
 
 import { safeFetcher } from "@/lib/swr-config";
 const fetcher = safeFetcher;
@@ -62,6 +63,8 @@ function Sparkline({
   width?: number;
   height?: number;
 }) {
+  // 그라데이션 id 는 렌더마다 같아야 한다(하이드레이션 불일치·Math.random 제거)
+  const reactId = useId();
   if (!data || data.length < 2) return null;
 
   const min = Math.min(...data);
@@ -79,7 +82,7 @@ function Sparkline({
   const linePath = `M ${points.join(" L ")}`;
   const areaPath = `${linePath} L ${(padding + (data.length - 1) * xStep).toFixed(1)},${height - padding} L ${padding},${height - padding} Z`;
 
-  const gradId = `spark-grad-${Math.random().toString(36).slice(2)}`;
+  const gradId = `spark-grad-${reactId.replace(/:/g, "")}`; // nextsast:ignore KR-GOV-KISA-2-09-RAND-001, ULTRA-CRYPTO-006 — React useId(보안 난수 아님)
 
   return (
     <svg width={width} height={height} className="overflow-visible">

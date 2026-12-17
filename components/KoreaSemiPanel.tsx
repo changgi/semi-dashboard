@@ -1,6 +1,7 @@
 "use client";
 
 import useSWR from "swr";
+import { useId } from "react";
 import { SkeletonBar, SkeletonCards } from "./Skeleton";
 
 import { safeFetcher } from "@/lib/swr-config";
@@ -21,6 +22,8 @@ function Sparkline({
   width?: number;
   height?: number;
 }) {
+  // 그라데이션 id 는 렌더마다 같아야 한다(하이드레이션 불일치·Math.random 제거)
+  const reactId = useId();
   if (!data || data.length < 2) return null;
   const min = Math.min(...data);
   const max = Math.max(...data);
@@ -33,7 +36,7 @@ function Sparkline({
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   });
   const linePath = `M ${points.join(" L ")}`;
-  const gradId = `spk-${Math.random().toString(36).slice(2)}`;
+  const gradId = `spk-${reactId.replace(/:/g, "")}`; // nextsast:ignore KR-GOV-KISA-2-09-RAND-001, ULTRA-CRYPTO-006 — React useId(보안 난수 아님)
   return (
     <svg width={width} height={height}>
       <defs>

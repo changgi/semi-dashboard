@@ -96,7 +96,7 @@ export function SkeletonChart({ height = 200 }: { height?: number }) {
           <SkeletonBar
             key={i}
             className="flex-1 opacity-30"
-            style={{ height: `${20 + Math.random() * 60}%` }}
+            style={{ height: `${20 + ((i * 37) % 61)}%` }}
           />
         ))}
       </div>

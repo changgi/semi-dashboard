@@ -11,6 +11,8 @@
  *   const res = await retryFetch(url, options, { maxRetries: 3 });
  */
 
+import { randomUnit } from "./secure-random";
+
 type RetryOptions = {
   maxRetries?: number;
   baseDelayMs?: number;
@@ -39,7 +41,7 @@ function isTransientError(err: unknown): boolean {
 function expBackoff(attempt: number, base = 500, max = 8000): number {
   const delay = Math.min(max, base * Math.pow(2, attempt));
   // Jitter ±25%
-  const jitter = delay * 0.25 * (Math.random() * 2 - 1);
+  const jitter = delay * 0.25 * (randomUnit() * 2 - 1);
   return Math.max(100, delay + jitter);
 }
 

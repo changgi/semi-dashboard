@@ -33,7 +33,7 @@ export const DASHBOARD_SECTIONS: DashboardSection[] = [
   { id: "segment-etf",       icon: "🎛️", label: "Segment + ETF",    description: "세그먼트 + ETF",          group: "analysis", defaultVisible: true },
 
   // 매크로 & 예측
-  { id: "macro",             icon: "🌍", label: "Macro Dashboard", description: "매크로 14지표",            group: "analysis", defaultVisible: true },
+  { id: "macro",             icon: "🌍", label: "Macro Dashboard", description: "매크로 14지표",            group: "analysis", defaultVisible: true }, // nextsast:ignore ULTRA-ATTCK-005 — 거시경제 패널 이름(매크로 문서 아님)
   { id: "macro-charts",      icon: "📈", label: "Macro Charts",    description: "매크로 차트 + 예측",       group: "analysis", defaultVisible: true },
   { id: "correlation",       icon: "🔗", label: "Correlation",     description: "상관관계 히트맵",          group: "analysis", defaultVisible: false },
   { id: "forecast-accuracy", icon: "🎯", label: "Forecast Accuracy", description: "예측 정확도 검증",       group: "analysis", defaultVisible: true },
