@@ -39,12 +39,22 @@ env:
   # 이 날짜 이전 마이그레이션은 워크플로가 생기기 전에 손으로 적용된 것 → baseline 대상
   LEGACY_BASELINE_UNTIL: "20261201000000"
 
+permissions:
+  contents: read
+
 jobs:
   migrate:
     name: Apply Migrations
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # gitleaks 가 이번 푸시의 커밋만 보도록 전체 이력
+
+      - name: 시크릿 스캔 (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Supabase CLI
         uses: supabase/setup-cli@v1
