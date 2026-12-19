@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "_note": "게이트 결함 주입 자기시험 스펙 — semi-dashboard. '결함이 있을 때 빨강 / 없을 때 초록'을 한 쌍으로 둔다. 실행: python3 scripts/gate_selftest.py (scripts/ 기준 ../ 가 저장소 뿌리). 실측(2026-12-19): npm test 24 통과 · npm run type-check 0오류 · npm run lint 0오류(경고 3).",
+  "root": "..",
+  "timeout": 300,
+  "cases": [
+    {
+      "id": "clean-tests",
+      "why": "망가뜨리지 않은 상태에서 보안 회귀 시험 24개(owner gate · 라우트 가드 · secure random)가 초록인가",
+      "mutations": [],
+      "gate": "npm test",
+      "expect": { "exit": "zero" }
+    },
+    {
+      "id": "owner-gate-cross-site",
+      "why": "다른 사이트에서 온 요청을 거부하던 판정이 열리면 owner-gate 시험이 0이 아닌 코드로 멈추는가",
+      "mutations": [
+        { "file": "lib/owner-gate.ts", "find": "if (site === \"cross-site\" || site === \"same-site\") return { allow: false, reason: \"cross-site\" };", "replace": "if (site === \"cross-site\" || site === \"same-site\") return { allow: true, reason: \"cross-site\" };" }
+      ],
+      "gate": "npm test",
+      "expect": { "exit": "nonzero" }
+    },
+    {
+      "id": "route-without-gate",
+      "why": "개인 자산 테이블을 만지면서 denyUnlessOwner 게이트를 빠뜨린 라우트가 생기면 구조 시험이 멈추는가",
+      "mutations": [
+        { "file": "app/api/gate-selftest-probe/route.ts", "write": "export async function GET() {\n  return db.from(\"portfolio_holdings\").select(\"*\");\n}\n" }
+      ],
+      "gate": "npm test",
+      "expect": { "exit": "nonzero", "output_has": ["게이트 없는 라우트"] }
+    },
+    {
+      "id": "secure-random-mathrandom",
+      "why": "secure-random 이 crypto.getRandomValues 대신 Math.random 으로 되돌아가면 소스 검사가 멈추는가",
+      "mutations": [
+        { "file": "lib/secure-random.ts", "find": "c.getRandomValues(buf);", "replace": "buf[0] = Math.floor(Math.random() * TWO_POW_32);" }
+      ],
+      "gate": "npm test",
+      "expect": { "exit": "nonzero" }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "updated": "2026-12-19",
+  "note": "문서에 적힌 수치의 '지금 값'과 '지난 값'. 지난 값이 현재 주장으로 남아 있으면 scripts/verify_doc_sync.py 가 잡는다. 값은 README 와 저장소 실물에서 다시 잰 것만 적는다(2026-12-19).",
+  "scan": [
+    "README.md"
+  ],
+  "history_window_lines": 6,
+  "history_markers": [
+    "\\b20\\d{2}-\\d{2}-\\d{2}\\b",
+    "\\b20\\d{2}\\.\\s?\\d{2}\\.\\s?\\d{2}\\b",
+    "\\b20\\d{2}년\\s?\\d{1,2}월",
+    "\\b[0-9a-f]{7,40}\\b"
+  ],
+  "keep_marker": "doc-sync:keep",
+  "exempt_files": {},
+  "history_files": {},
+  "facts": [
+    {
+      "id": "workflows",
+      "project": "semi-dashboard",
+      "label": "GitHub Actions 워크플로 파일 수",
+      "value": "3",
+      "as_of": "2026-12-19",
+      "source": "README 「워크플로는 세 개」 ↔ .github/workflows/*.yml 파일 수 (deploy-prebuilt · deploy · migrate)",
+      "stale": [
+        "워크플로는 두 개",
+        "워크플로 2개",
+        "워크플로 두 개",
+        "워크플로는 네 개",
+        "워크플로 4개"
+      ],
+      "severity": "fail",
+      "why": "워크플로 파일을 더하거나 지우면 README 의 개수와 어긋난다(deploy.yml · migrate.yml 은 비활성이지만 파일은 저장소에 남아 있다).",
+      "probe": {
+        "kind": "file_count",
+        "path": ".github/workflows/*.yml"
+      }
+    },
+    {
+      "id": "tests-passed",
+      "project": "semi-dashboard",
+      "label": "보안 회귀 시험 수",
+      "value": "24",
+      "as_of": "2026-12-19",
+      "source": "README 검사 명령의 「보안 회귀 시험 24개」 ↔ tests/*.test.ts 의 test( 개수 (owner-gate 14 · route-guard-coverage 7 · secure-random 3) = npm test 24 통과",
+      "stale": [
+        "보안 회귀 시험 18개",
+        "보안 회귀 시험 21개",
+        "보안 회귀 시험 22개",
+        "보안 회귀 시험 23개",
+        "18 passed",
+        "21 passed",
+        "22 passed",
+        "23 passed"
+      ],
+      "severity": "fail",
+      "why": "시험을 더하거나 지우면서 README 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import pathlib,re;print(sum(len(re.findall(r'(?m)^test\\(', p.read_text(encoding='utf-8'))) for p in pathlib.Path('tests').glob('*.test.ts')))\"",
+        "timeout": 60
+      }
+    },
+    {
+      "id": "next-major",
+      "project": "semi-dashboard",
+      "label": "Next.js 주 버전",
+      "value": "15",
+      "as_of": "2026-12-19",
+      "source": "README 배지 Next.js-15 · 아키텍처 Next.js 15 ↔ package.json dependencies.next(^15.1.0)",
+      "stale": [
+        "Next.js 14",
+        "Next.js-14",
+        "Next 14"
+      ],
+      "severity": "fail",
+      "why": "Next 를 올리면 README 배지·아키텍처 문구가 옛 주 버전으로 남는다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import json;print(json.load(open('package.json'))['dependencies']['next'].lstrip('^').split('.')[0])\"",
+        "timeout": 30
+      }
+    }
+  ]
+}

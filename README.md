@@ -266,6 +266,14 @@ semi-dashboard/
 npm run lint        # eslint . (ESLint 9 flat config: eslint.config.mjs)
 npm run type-check  # tsc --noEmit
 npm run build       # next build
+npm test            # 보안 회귀 시험 24개 (owner gate · 라우트 가드 · secure random) — tsx --test tests/*.test.ts
+```
+
+### 게이트 (자기시험 · 문서 수치)
+
+```bash
+python3 scripts/gate_selftest.py            # 게이트 자기시험 — 결함을 넣어 실제로 멈추는지(4케이스)
+python3 scripts/verify_doc_sync.py --gate   # 문서–코드 수치 동기화 — 지난 값이 현재 주장으로 남으면 실패
 ```
 
 `next lint`는 Next 16에서 제거되므로 ESLint CLI를 직접 씁니다. 한글 카피의 따옴표 표기는
