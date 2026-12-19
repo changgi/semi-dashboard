@@ -53,6 +53,12 @@ jobs:
       - name: 보안 회귀 시험 (owner gate · 라우트 가드 · secure random)
         run: npm test
 
+      - name: 게이트 자기시험 — 결함을 넣어 실제로 멈추는지 확인
+        run: python3 scripts/gate_selftest.py
+
+      - name: 문서–코드 수치 동기화 — 지난 값이 현재 주장으로 남지 않았는지
+        run: python3 scripts/verify_doc_sync.py --gate
+
       - name: 시크릿 스캔 (gitleaks)
         uses: gitleaks/gitleaks-action@v2
         env:
