@@ -1,0 +1,84 @@
+{
+  "schema": "verify-recipe.v1",
+  "project": "semi-dashboard",
+  "stack": "nextjs",
+  "build": [
+    "npm ci --no-audit --no-fund",
+    "npm run build"
+  ],
+  "launch": {
+    "command": "npm run start -- -p 3000",
+    "port": 3000,
+    "health_url": "http://127.0.0.1:3000/api/health",
+    "ready_timeout_s": 60
+  },
+  "checks": [
+    {
+      "name": "tests-passed-24",
+      "command": "npm test",
+      "expect": {
+        "exit_code": 0,
+        "contains": "# pass 24"
+      }
+    },
+    {
+      "name": "type-check",
+      "command": "npm run type-check",
+      "expect": {
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "expect": {
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "home-200",
+      "command": "curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/",
+      "expect": {
+        "exit_code": 0,
+        "contains": "200"
+      }
+    },
+    {
+      "name": "welcome-200",
+      "command": "curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/welcome",
+      "expect": {
+        "exit_code": 0,
+        "contains": "200"
+      }
+    },
+    {
+      "name": "health-200",
+      "command": "curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/api/health",
+      "expect": {
+        "exit_code": 0,
+        "contains": "200"
+      }
+    },
+    {
+      "name": "portfolio-unauthorized",
+      "command": "curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/api/portfolio",
+      "expect": {
+        "exit_code": 0,
+        "contains": "401"
+      }
+    },
+    {
+      "name": "doc-sync-gate",
+      "command": "python3 scripts/verify_doc_sync.py --gate",
+      "expect": {
+        "exit_code": 0
+      }
+    }
+  ],
+  "budgets": {
+    "ready_ms": 5000,
+    "ci_p90_minutes": 5
+  },
+  "timeout_s": 900,
+  "skip_policy": "fail"
+}
